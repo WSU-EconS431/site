@@ -14,7 +14,7 @@ submit.
 | Period | Chat assistants (explain, debug) | Inline autocomplete | Agentic tools that edit and run code for you | Disclosure |
 |---|---|---|---|---|
 | Weeks 1–5 (fundamentals, data) | Allowed | **Off** | Not for problem sets | AI usage note on every problem set |
-| Weeks 6–13 (numerical methods, applications) | Allowed | Allowed | Not for problem sets | AI usage note on every problem set |
+| Weeks 6–13 (numerical methods, applications) | Allowed | Allowed | Allowed, documented | AI usage note on every problem set |
 | Weeks 14–16 and capstone | Allowed | Allowed | Allowed, documented | Usage note, plus one AI error your team caught and corrected, in the presentation |
 | In-class labs | Same rules as that week | Same rules as that week | Same rules as that week | — |
 | Midterm Part A (paper) and Lab 7's warm-up | Not allowed | — | — | — |
