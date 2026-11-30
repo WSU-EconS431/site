@@ -40,6 +40,6 @@ Readings come from two free QuantEcon lecture series:
 | 12 | Oligopoly and game theory | | |
 | 13 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | |
 | **Module 5** | **Estimation, AI-assisted analysis, and agent-based modeling** | | |
-| 14 | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | |
-| 15 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | |
-| 16 | Capstone presentations and wrap-up | | |
+| 14 | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | [Week 14](weeks/week14.ipynb) |
+| 15 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | [Week 15](weeks/week15.ipynb) |
+| 16 | Capstone presentations and wrap-up | | [Capstone page](capstone.qmd) |

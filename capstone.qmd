@@ -1,0 +1,157 @@
+---
+title: "Capstone project"
+---
+
+The capstone is a team project worth **30% of your grade**. Your team picks an economic
+question that has a number for an answer, builds a model in Python to answer it using data or
+published estimates, checks that the code is right, and presents the answer. It brings
+together everything in the course: data (Module 2), numerical methods (Module 3),
+microeconomic models (Module 4), and estimation and simulation (Module 5).
+
+The [Syllabus](syllabus.qmd) is the official statement of the capstone's weights and policies.
+**Due dates are in Canvas.**
+
+## Timeline
+
+| Week | What happens | Weight |
+|---|---|---|
+| 5 | Teams of 2–3 form (you choose, or ask to be placed). Your team's private repository, `capstone-<team>`, appears on GitHub. | |
+| 7 | **Proposal** (`proposal.md`): one page | 5% |
+| 12 | **Progress check-in** (`checkin.md` and a notebook that runs), plus a 10-minute meeting with the instructor | 5% |
+| 16 | **Final repository and written summary** (`project.ipynb`, `summary.md`, `AI_DISCLOSURE.md`) | 12% |
+| 16 | **Presentation** | 8% |
+
+Each deliverable is submitted the usual way: commit and push, then paste the commit link into
+the Canvas assignment. Capstone deliverables aren't accepted late without an arrangement made
+in advance.
+
+## Choosing a question
+
+A good capstone question is **narrow**, has a **number for an answer**, and can be answered
+with the tools from this course in the time you have. Most projects are one of three kinds:
+
+- **Market structure:** how do prices, output, and welfare compare under competition,
+  Cournot or Bertrand oligopoly, and monopoly in a real market? What would a merger do?
+- **Tax or welfare analysis:** who bears a tax, how large is its deadweight loss, or what
+  does a subsidy, price ceiling, or quota cost, using demand and supply elasticities you
+  estimate or take from published studies?
+- **A small general-equilibrium economy:** linked markets, an exchange economy, or an
+  input-output model, and how a shock spreads through it.
+
+Two more kinds build on Module 5:
+
+- **Estimate, then simulate:** estimate an elasticity or a choice model from data
+  (Week 14), then use it in a model to evaluate a policy.
+- **An agent-based version of a textbook model:** what changes when agents are heterogeneous,
+  interact locally, or follow rules of thumb (Week 15)?
+
+**Examples of the right size:** "How much of Washington's cigarette tax is paid by
+smokers?" "How much would prices rise if two of the four largest US airlines on a route
+merged, in a Cournot model calibrated to published market shares?" "How do Washington
+apple export prices respond to a 25% tariff in a two-country model?" Too big: "What causes
+inflation?" Too small: re-running a lecture example with different numbers.
+
+**Data.** Use public data: for example [FRED](https://fred.stlouisfed.org), the
+[Bureau of Labor Statistics](https://www.bls.gov/data/), [USDA ERS](https://www.ers.usda.gov/data-products/),
+the [World Bank](https://data.worldbank.org) (the `wbgapi` package is in the course
+environment), or the [Census Bureau](https://data.census.gov). Or calibrate a model from
+published estimates and cite them. Keep data files under 50 MB, record the source and download
+date of every file in `data/README.md`, and never commit private or licensed data.
+
+## Your team repository
+
+The instructor creates `capstone-<team>` in the course organization when teams are set. It's
+private to your team and the instructor and opens in a codespace exactly like your course
+repo, with the same Python packages. It starts with these files:
+
+| File | What it is |
+|---|---|
+| `README.md` | Team, question, and how to run the project |
+| `proposal.md` | Week 7 proposal template |
+| `checkin.md` | Week 12 check-in template |
+| `project.ipynb` | The analysis, with suggested sections |
+| `summary.md` | The written summary |
+| `AI_DISCLOSURE.md` | AI usage disclosure |
+| `data/README.md` | Where each data file came from |
+
+**Working together in Git.** Each member opens their own codespace on the team repo. Pull
+before you start and push when you stop. Two people editing the same notebook at the same
+time cause merge conflicts that are painful in notebooks, so agree who is editing
+`project.ipynb` at any moment, or work in your own scratch notebook and copy finished pieces
+in. If you need a package that isn't installed, ask on Discussions.
+
+## Deliverables
+
+### Proposal (5%), Week 7
+
+One page in `proposal.md`, following its template: the question, why it matters, the model
+and data (with sources), the method, **the check** you'll use to know your code is right, the
+main figure you expect to make, a plan with who does what, and risks with a fallback. You'll
+get written feedback within a week; most proposals are asked to narrow the question.
+
+### Progress check-in (5%), Week 12
+
+`checkin.md` (about half a page) plus a `project.ipynb` that runs and shows at least one draft
+result figure. Sign up in Canvas for a 10-minute team meeting with the instructor that week
+and come with your questions.
+
+### Final repository and written summary (12%), Week 16
+
+- **`project.ipynb`** runs from top to bottom (**Restart**, then **Run All**) in a fresh
+  codespace, with a Markdown cell before each step explaining it, labeled figures, and
+  LaTeX for the model.
+- **`summary.md`**: one to two pages for an economist who won't open the notebook. State the
+  question and the answer, with the number, in the first paragraph. Include the main figure.
+- **`AI_DISCLOSURE.md`**: the tools you used, for what, and how you checked the output, plus
+  **one AI error your team caught and corrected** (the prompt, the wrong output, how you
+  noticed, the fix). If you used no AI, describe one error of your own that a check caught.
+- **`data/README.md`** complete, and **`README.md`** says how to run the project.
+- **Contribution statement:** each member submits their own short statement in Canvas (not in
+  the repo): what you did, what each teammate did, and whether the split was fair. Team
+  members may receive different grades if their contributions differ substantially.
+
+### Presentation (8%), Week 16
+
+About **8 minutes plus 3 minutes of questions** per team (the exact length is set once teams
+are known; the time and room are in Canvas). Present from your notebook or from slides made
+with any tool. Every member speaks. Cover:
+
+1. The question and the answer, with the number, in the first minute.
+2. The model and where its numbers came from.
+3. The main figure, explained.
+4. The check that convinced you the code is right.
+5. The AI error you caught and corrected.
+6. The most important limitation.
+
+## How it's graded
+
+Each part is scored on the rubric below; points convert to the part's weight.
+
+**Proposal (10 points).** A focused question with a numerical answer (3); a feasible model
+and data, with sources (3); a method and a credible check (2); a plan, division of work, and
+risks (2).
+
+**Check-in (10 points).** The notebook runs and shows a draft result (5); an honest status and
+a realistic plan for what's left (3); prepared for the meeting, with questions (2).
+
+**Final repository and summary (24 points).**
+
+| Criterion | Points |
+|---|---|
+| The notebook runs from top to bottom in a fresh codespace | 4 |
+| Economics: the model fits the question and is implemented correctly | 6 |
+| The check: a known case, comparison, or simulation shows the code is right | 3 |
+| Results and sensitivity: clear, labeled figures; the answer's dependence on key assumptions | 4 |
+| `summary.md`: clear writing, answer up front, honest limitations | 4 |
+| AI disclosure with a caught error; data sources documented | 3 |
+
+**Presentation (16 points).** Question and answer stated up front (4); the main figure
+explained clearly (4); the check and the AI error (3); timing, organization, and every member
+speaking (3); answers to questions (2).
+
+## AI use
+
+AI tools, including agentic tools that write and run code, are allowed throughout the
+capstone, documented in `AI_DISCLOSURE.md` (see [Policies](policies.qmd)). Every member must be
+able to explain every part of the project; expect a question in the presentation about code
+your team didn't write by hand.

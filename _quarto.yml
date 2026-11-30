@@ -22,6 +22,8 @@ website:
         text: Schedule
       - href: syllabus.qmd
         text: Syllabus
+      - href: capstone.qmd
+        text: Capstone
       - text: Setup
         menu:
           - href: setup.qmd
