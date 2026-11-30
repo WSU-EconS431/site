@@ -16,7 +16,8 @@ submit.
 | Weeks 1–5 (fundamentals, data) | Allowed | **Off** | Not for problem sets | AI usage note on every problem set |
 | Weeks 6–13 (numerical methods, applications) | Allowed | Allowed | Not for problem sets | AI usage note on every problem set |
 | Weeks 14–16 and capstone | Allowed | Allowed | Allowed, documented | Usage note, plus one AI error your team caught and corrected, in the presentation |
-| Midterm and in-class exams | Not allowed | Off | Not allowed | — |
+| In-class labs | Same rules as that week | Same rules as that week | Not allowed | One line under your partner's name, if you used AI |
+| Lab 7 (practice midterm), midterm, and in-class exams | Not allowed | Off | Not allowed | — |
 
 **Why autocomplete is off at first:** in the first five weeks, autocomplete writes
 the syntax you're supposed to be learning. A chat assistant explaining an error
