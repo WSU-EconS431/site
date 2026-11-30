@@ -17,8 +17,8 @@ submit.
 | Weeks 6–13 (numerical methods, applications) | Allowed | Allowed | Not for problem sets | AI usage note on every problem set |
 | Weeks 14–16 and capstone | Allowed | Allowed | Allowed, documented | Usage note, plus one AI error your team caught and corrected, in the presentation |
 | In-class labs | Same rules as that week | Same rules as that week | Same rules as that week | — |
-| Midterm Part A (paper) and Lab 7's paper part | Not allowed | — | — | — |
-| Midterm Part B (codespace) and Lab 7's codespace part | Allowed | Allowed | Allowed | AI usage note at the end |
+| Midterm Part A (paper) and Lab 7's warm-up | Not allowed | — | — | — |
+| Midterm Part B (codespace) and the rest of Lab 7 | Allowed | Allowed | Allowed | AI usage note at the end |
 
 **Why autocomplete is off at first:** in the first five weeks, autocomplete writes
 the syntax you're supposed to be learning. A chat assistant explaining an error
@@ -64,9 +64,9 @@ done), or 0. Push your own copy before class ends and name your partner at the t
 Canvas submission and no make-up; the three dropped labs cover absences. The Syllabus lists which
 weeks have labs.
 
-The **midterm** (Week 8, one class session) has two parts. Part A is a short code-reading part on
-paper, with no devices and no AI; you won't write code from memory. Part B is a notebook in your
+The **midterm** (Week 8, one class session) has two parts. Part A (30 points) is a short code-reading part on
+paper, with no devices and no AI; you won't write code from memory. Part B (70 points) is a notebook in your
 codespace with your own data, where AI, documentation, and the web are allowed (with an AI usage
 note), and you're graded on setting up the problem, checking results, and interpreting them.
-Messaging or help from other people is not allowed. The Week 7 lab is a practice run under the
-same rules. Make-up rules are in the Syllabus.
+Messaging or help from other people is not allowed. The Week 7 lab is a practice run: a short
+no-computer warm-up, then a notebook in pairs with AI allowed. Make-up rules are in the Syllabus.
