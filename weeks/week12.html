@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Week 12: Oligopoly and game theory – ECONS 431 Computational Economics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ECONS 431 Computational Economics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../capstone.html"> 
+<span class="menu-text">Capstone</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-setup" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Setup</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-setup">    
+        <li>
+    <a class="dropdown-item" href="../setup.html">
+ <span class="dropdown-text">Setup guide (Codespaces)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../setup-local.html">
+ <span class="dropdown-text">Work on your own computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../setup-faq.html">
+ <span class="dropdown-text">Setup FAQ</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../policies.html"> 
+<span class="menu-text">Policies</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#games-as-payoff-matrices" id="toc-games-as-payoff-matrices" class="nav-link active" data-scroll-target="#games-as-payoff-matrices">1. Games as payoff matrices</a></li>
+  <li><a href="#mixed-strategies" id="toc-mixed-strategies" class="nav-link" data-scroll-target="#mixed-strategies">2. Mixed strategies</a></li>
+  <li><a href="#cournot-duopoly-best-responses-and-equilibrium" id="toc-cournot-duopoly-best-responses-and-equilibrium" class="nav-link" data-scroll-target="#cournot-duopoly-best-responses-and-equilibrium">3. Cournot duopoly: best responses and equilibrium</a></li>
+  <li><a href="#best-response-dynamics" id="toc-best-response-dynamics" class="nav-link" data-scroll-target="#best-response-dynamics">4. Best-response dynamics</a></li>
+  <li><a href="#more-firms-from-monopoly-to-competition" id="toc-more-firms-from-monopoly-to-competition" class="nav-link" data-scroll-target="#more-firms-from-monopoly-to-competition">5. More firms: from monopoly to competition</a></li>
+  <li><a href="#stackelberg-moving-first" id="toc-stackelberg-moving-first" class="nav-link" data-scroll-target="#stackelberg-moving-first">6. Stackelberg: moving first</a></li>
+  <li><a href="#bertrand-with-differentiated-products" id="toc-bertrand-with-differentiated-products" class="nav-link" data-scroll-target="#bertrand-with-differentiated-products">7. Bertrand with differentiated products</a></li>
+  <li><a href="#can-collusion-last-the-repeated-game" id="toc-can-collusion-last-the-repeated-game" class="nav-link" data-scroll-target="#can-collusion-last-the-repeated-game">8. Can collusion last? The repeated game</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Week 12: Oligopoly and game theory</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week12.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week12.ipynb">View on GitHub</a></p>
+<p>When a few firms share a market, each one’s best choice depends on what the others do. Game theory gives the solution concept, <strong>Nash equilibrium</strong>: a set of choices where nobody wants to change given what everyone else is doing. This week you find equilibria of small games by brute force, then of oligopoly models (Cournot, Bertrand, Stackelberg) by combining Week 6’s optimizers into best-response functions and solving for the point where they meet.</p>
+<p><strong>After this week you can:</strong></p>
+<ul>
+<li>store a game as payoff matrices and find its pure-strategy Nash equilibria by checking best responses</li>
+<li>solve for a mixed-strategy equilibrium of a 2×2 game, and check it with the <code>quantecon</code> game theory tools</li>
+<li>compute best-response functions with <code>minimize_scalar</code> and a Cournot equilibrium with <code>root</code></li>
+<li>iterate best responses and see when they converge (a one-dimensional dynamic system)</li>
+<li>compare Cournot, Stackelberg, Bertrand, and collusion, and find the discount factor that sustains collusion</li>
+</ul>
+<div id="b757a1a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:15.779220Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:15.778962Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.627074Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.625970Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, minimize, root</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quantecon.game_theory <span class="im">import</span> NormalFormGame, Player, pure_nash_brute, support_enumeration</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="games-as-payoff-matrices" class="level2">
+<h2 class="anchored" data-anchor-id="games-as-payoff-matrices">1. Games as payoff matrices</h2>
+<p>Two gas stations choose a <strong>High</strong> or <strong>Low</strong> price. Rows are station 1’s choices, columns are station 2’s; <code>A[i, j]</code> is station 1’s profit and <code>B[i, j]</code> is station 2’s when 1 plays row <code>i</code> and 2 plays column <code>j</code>.</p>
+<p>A pair of choices <span class="math inline">\((i, j)\)</span> is a <strong>pure-strategy Nash equilibrium</strong> if <code>i</code> is a best row against column <code>j</code> <em>and</em> <code>j</code> is a best column against row <code>i</code>. With small games we can just check every cell.</p>
+<div id="09125e8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.630426Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.630079Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.635440Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.634211Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>actions <span class="op">=</span> [<span class="st">"High"</span>, <span class="st">"Low"</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">2</span>],</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">14</span>, <span class="dv">5</span>]])           <span class="co"># station 1's profit</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> A.T                           <span class="co"># symmetric game: station 2's profit</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pure_nash(A, B):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""All pure-strategy Nash equilibria (row, column) of the bimatrix game (A, B)."""</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    eq <span class="op">=</span> []</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">0</span>]):</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">1</span>]):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> A[i, j] <span class="op">==</span> A[:, j].<span class="bu">max</span>() <span class="kw">and</span> B[i, j] <span class="op">==</span> B[i, :].<span class="bu">max</span>():</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                eq.append((i, j))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> eq</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(actions[i], actions[j]) <span class="cf">for</span> i, j <span class="kw">in</span> pure_nash(A, B)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[('Low', 'Low')]</code></pre>
+</div>
+</div>
+<p>Both stations pricing Low is the only equilibrium, even though both would earn more at (High, High): a <strong>prisoner’s dilemma</strong>. Each station’s Low price is a best response whatever the other does (a <em>dominant strategy</em>).</p>
+<p>Not every game has one equilibrium. In a <strong>coordination</strong> game, two firms choosing a technology standard both gain from matching:</p>
+<div id="c3e97838" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.637503Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.637323Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.642118Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.640119Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">0</span>],</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>B2 <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">0</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>, <span class="dv">5</span>]])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"coordination game equilibria:"</span>, pure_nash(A2, B2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>coordination game equilibria: [(0, 0), (1, 1)]</code></pre>
+</div>
+</div>
+</section>
+<section id="mixed-strategies" class="level2">
+<h2 class="anchored" data-anchor-id="mixed-strategies">2. Mixed strategies</h2>
+<p>Some games have no pure equilibrium. A tax authority chooses to <strong>Audit</strong> or <strong>Not</strong>; a firm chooses to <strong>Comply</strong> or <strong>Cheat</strong>. If the authority always audits, the firm complies, so the authority wants to stop auditing, so the firm cheats, and so on. In a <strong>mixed-strategy</strong> equilibrium each player randomizes so that the <em>other</em> player is indifferent between their actions.</p>
+<div id="78adc252" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.644245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.643970Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.648643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.647491Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rows: authority (Audit, Not); columns: firm (Comply, Cheat)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>A3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>,  <span class="dv">4</span>],      <span class="co"># authority: audit cost 1; catching a cheater recovers 5</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>               [ <span class="dv">0</span>, <span class="op">-</span><span class="dv">5</span>]])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>B3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">8</span>],      <span class="co"># firm: tax 2 if comply; tax plus fine 8 if caught</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>               [<span class="op">-</span><span class="dv">2</span>,  <span class="dv">0</span>]])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pure equilibria:"</span>, pure_nash(A3, B3))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pure equilibria: []</code></pre>
+</div>
+</div>
+<p>Let <span class="math inline">\(s\)</span> be the probability the authority audits and <span class="math inline">\(f\)</span> the probability the firm complies. The firm is indifferent when its expected payoffs from Comply and Cheat are equal, <span class="math inline">\(s\,B_{00} + (1-s)B_{10} = s\,B_{01} + (1-s)B_{11}\)</span>, which is one linear equation in <span class="math inline">\(s\)</span>; similarly for <span class="math inline">\(f\)</span>. Solve both:</p>
+<div id="d7f58a6e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.651091Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.650903Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:19.995978Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:19.993843Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> (B3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">/</span> (B3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">+</span> B3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> (A3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>]) <span class="op">/</span> (A3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">+</span> A3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"authority audits with probability </span><span class="sc">{</span>s<span class="sc">:.3f}</span><span class="ss">; firm complies with probability </span><span class="sc">{</span>f<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># quantecon: each Player's payoff array is indexed [own action, opponent's action]</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> NormalFormGame((Player(A3), Player(B3.T)))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"quantecon support enumeration:"</span>, support_enumeration(g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>authority audits with probability 0.250; firm complies with probability 0.900
+quantecon support enumeration: [(array([0.25, 0.75]), array([0.9, 0.1]))]</code></pre>
+</div>
+</div>
+<p>A surprising feature: the audit probability is set by the <strong>firm’s</strong> payoffs, not the authority’s. A larger fine lowers the equilibrium audit rate rather than raising compliance. <code>quantecon</code> also has <code>pure_nash_brute</code> and solvers for larger games; for the oligopoly models below, though, players choose quantities or prices from a continuum, and we need optimizers instead of a table.</p>
+</section>
+<section id="cournot-duopoly-best-responses-and-equilibrium" class="level2">
+<h2 class="anchored" data-anchor-id="cournot-duopoly-best-responses-and-equilibrium">3. Cournot duopoly: best responses and equilibrium</h2>
+<p>Two firms choose quantities <span class="math inline">\(q_1, q_2\)</span>; the price is <span class="math inline">\(P = 120 - (q_1 + q_2)\)</span>, and firm <span class="math inline">\(i\)</span> has constant marginal cost <span class="math inline">\(c_i\)</span>, with <span class="math inline">\(c_1 = 12\)</span> and <span class="math inline">\(c_2 = 24\)</span>. Firm 1’s <strong>best response</strong> to <span class="math inline">\(q_2\)</span> is the <span class="math inline">\(q_1\)</span> that maximizes <span class="math inline">\(\bigl(P(q_1 + q_2) - c_1\bigr) q_1\)</span>. Write it with <code>minimize_scalar</code>: it then works for any demand or cost function.</p>
+<div id="074a283d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:19.998755Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:19.998574Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.005348Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.003770Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>a, c1, c2 <span class="op">=</span> <span class="fl">120.0</span>, <span class="fl">12.0</span>, <span class="fl">24.0</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="kw">lambda</span> Q: np.maximum(a <span class="op">-</span> Q, <span class="dv">0</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> profit(qi, qj, ci):</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (price(qi <span class="op">+</span> qj) <span class="op">-</span> ci) <span class="op">*</span> qi</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> br(qj, ci):</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Best response of a firm with marginal cost ci to the rival's quantity qj."""</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> minimize_scalar(<span class="kw">lambda</span> q: <span class="op">-</span>profit(q, qj, ci), bounds<span class="op">=</span>(<span class="dv">0</span>, a), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"firm 1's best response to q2 = 0: </span><span class="sc">{</span>br(<span class="dv">0</span>, c1)<span class="sc">:.3f}</span><span class="ss"> (monopoly);  to q2 = 40: </span><span class="sc">{</span>br(<span class="dv">40</span>, c1)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>firm 1's best response to q2 = 0: 54.000 (monopoly);  to q2 = 40: 34.000</code></pre>
+</div>
+</div>
+<p>An equilibrium is a pair where each quantity is a best response to the other: <span class="math inline">\(q_1 = BR_1(q_2)\)</span> and <span class="math inline">\(q_2 = BR_2(q_1)\)</span>. That is a system of two equations, so <code>root</code> (Week 6) solves it from a starting guess.</p>
+<div id="f33340af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.007429Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.007161Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.016078Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.014067Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sol <span class="op">=</span> root(<span class="kw">lambda</span> q: [q[<span class="dv">0</span>] <span class="op">-</span> br(q[<span class="dv">1</span>], c1), q[<span class="dv">1</span>] <span class="op">-</span> br(q[<span class="dv">0</span>], c2)], x0<span class="op">=</span>[<span class="dv">30</span>, <span class="dv">30</span>])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>q1s, q2s <span class="op">=</span> sol.x</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cournot: q1 = </span><span class="sc">{</span>q1s<span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>q2s<span class="sc">:.4f}</span><span class="ss">, price = </span><span class="sc">{</span>price(q1s <span class="op">+</span> q2s)<span class="sc">:.4f}</span><span class="ss">, success </span><span class="sc">{</span>sol<span class="sc">.</span>success<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"formula: q1 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c1 <span class="op">+</span> c2) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c2 <span class="op">+</span> c1) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"profits: </span><span class="sc">{</span>profit(q1s, q2s, c1)<span class="sc">:.2f}</span><span class="ss"> and </span><span class="sc">{</span>profit(q2s, q1s, c2)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cournot: q1 = 40.0000, q2 = 28.0000, price = 52.0000, success True
+formula: q1 = 40.0000, q2 = 28.0000
+profits: 1600.00 and 784.00</code></pre>
+</div>
+</div>
+</section>
+<section id="best-response-dynamics" class="level2">
+<h2 class="anchored" data-anchor-id="best-response-dynamics">4. Best-response dynamics</h2>
+<p>Another way to find the equilibrium: start anywhere, let each firm best-respond to the other’s last choice, and repeat. This is a <strong>dynamic system</strong> <span class="math inline">\(q_{t+1} = BR(q_t)\)</span> like those in FC 26: it converges to the equilibrium (a fixed point) when the best-response functions are flat enough (here each has slope <span class="math inline">\(-1/2\)</span>).</p>
+<div id="5fd33188" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.018690Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.018460Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.218514Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.216207Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> [q.copy()]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> np.array([br(q[<span class="dv">1</span>], c1), br(q[<span class="dv">0</span>], c2)])</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    path.append(q.copy())</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> np.array(path)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(path[:<span class="dv">6</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">80</span>, <span class="dv">100</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>ax.plot([br(x, c1) <span class="cf">for</span> x <span class="kw">in</span> grid], grid, label<span class="op">=</span><span class="st">"firm 1's best response $BR_1(q_2)$"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ax.plot(grid, [br(x, c2) <span class="cf">for</span> x <span class="kw">in</span> grid], label<span class="op">=</span><span class="st">"firm 2's best response $BR_2(q_1)$"</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.plot(path[:, <span class="dv">0</span>], path[:, <span class="dv">1</span>], <span class="st">"k.--"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="st">"best-response path"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>ax.plot(q1s, q2s, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, ms<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$q_1$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$q_2$"</span>)<span class="op">;</span> ax.set_xlim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[ 0.     0.   ]
+ [54.    48.   ]
+ [30.    21.   ]
+ [43.5   33.   ]
+ [37.5   26.25 ]
+ [40.875 29.25 ]]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week12_files/figure-html/cell-9-output-2.png" width="447" height="405" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="more-firms-from-monopoly-to-competition" class="level2">
+<h2 class="anchored" data-anchor-id="more-firms-from-monopoly-to-competition">5. More firms: from monopoly to competition</h2>
+<p>With <span class="math inline">\(N\)</span> identical firms (cost <span class="math inline">\(c = 12\)</span>), the symmetric Cournot equilibrium has each firm best-responding to the others’ total output, <span class="math inline">\(q = BR\bigl((N-1)q\bigr)\)</span>: one equation in one unknown, for <code>brentq</code>… or <code>root</code>. As <span class="math inline">\(N\)</span> grows the price falls toward marginal cost.</p>
+<div id="2eeb72c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.221260Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.220920Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.366652Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.365444Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cournot_price(N, c<span class="op">=</span><span class="fl">12.0</span>):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> root(<span class="kw">lambda</span> q: q[<span class="dv">0</span>] <span class="op">-</span> br((N <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> q[<span class="dv">0</span>], c), x0<span class="op">=</span>[<span class="fl">10.0</span>]).x[<span class="dv">0</span>]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price(N <span class="op">*</span> q)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">21</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>prices_N <span class="op">=</span> [cournot_price(N) <span class="cf">for</span> N <span class="kw">in</span> Ns]</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="fl">3.3</span>))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>ax.plot(Ns, prices_N, <span class="st">"o-"</span>)<span class="op">;</span> ax.axhline(<span class="dv">12</span>, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"marginal cost"</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"number of firms $N$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Cournot price"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"price with 1, 2, 5, 20 firms:"</span>, [<span class="bu">round</span>(<span class="bu">float</span>(cournot_price(N)), <span class="dv">2</span>) <span class="cf">for</span> N <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week12_files/figure-html/cell-10-output-1.png" width="476" height="310" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>price with 1, 2, 5, 20 firms: [66.0, 48.0, 30.0, 17.14]</code></pre>
+</div>
+</div>
+</section>
+<section id="stackelberg-moving-first" class="level2">
+<h2 class="anchored" data-anchor-id="stackelberg-moving-first">6. Stackelberg: moving first</h2>
+<p>If firm 1 commits to its quantity first and firm 2 then best-responds, firm 1 chooses <span class="math inline">\(q_1\)</span> knowing that firm 2 will produce <span class="math inline">\(BR_2(q_1)\)</span>. That is a nested optimization, like Week 6’s revenue-maximizing tax: the follower’s problem is solved inside the leader’s objective.</p>
+<div id="f6ac5efc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.369482Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.369241Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.376713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.374352Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>lead <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> q1: <span class="op">-</span>profit(q1, br(q1, c2), c1), bounds<span class="op">=</span>(<span class="dv">0</span>, a), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>q1L <span class="op">=</span> lead.x<span class="op">;</span> q2F <span class="op">=</span> br(q1L, c2)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Stackelberg: leader </span><span class="sc">{</span>q1L<span class="sc">:.3f}</span><span class="ss">, follower </span><span class="sc">{</span>q2F<span class="sc">:.3f}</span><span class="ss">, price </span><span class="sc">{</span>price(q1L <span class="op">+</span> q2F)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"profits: leader </span><span class="sc">{</span>profit(q1L, q2F, c1)<span class="sc">:.2f}</span><span class="ss"> (Cournot </span><span class="sc">{</span>profit(q1s, q2s, c1)<span class="sc">:.2f}</span><span class="ss">), follower </span><span class="sc">{</span>profit(q2F, q1L, c2)<span class="sc">:.2f}</span><span class="ss"> (Cournot </span><span class="sc">{</span>profit(q2s, q1s, c2)<span class="sc">:.2f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Stackelberg: leader 60.000, follower 18.000, price 42.000
+profits: leader 1800.00 (Cournot 1600.00), follower 324.00 (Cournot 784.00)</code></pre>
+</div>
+</div>
+<p>Moving first is an advantage: by committing to a large quantity, the leader pushes the follower to produce less.</p>
+</section>
+<section id="bertrand-with-differentiated-products" class="level2">
+<h2 class="anchored" data-anchor-id="bertrand-with-differentiated-products">7. Bertrand with differentiated products</h2>
+<p>Now firms choose <strong>prices</strong>. If the products were identical, the cheaper firm would take the whole market and prices would fall to marginal cost (the Bertrand paradox). With differentiated products, firm <span class="math inline">\(i\)</span> sells <span class="math inline">\(q_i = 100 - 2p_i + 1.5p_j\)</span>, and both have marginal cost 10. The same recipe works: best responses with <code>minimize_scalar</code>, equilibrium with <code>root</code>. Compare with <strong>collusion</strong>, where the firms choose both prices to maximize joint profit (<code>minimize</code>).</p>
+<p>One trap: above the <strong>choke price</strong> <span class="math inline">\((100 + 1.5p_j)/2\)</span> firm <span class="math inline">\(i\)</span> sells nothing and its profit is flat at zero. If the search interval reaches far into that flat region, the bounded optimizer can wander there and report a useless answer, so the bounds stop at the choke price.</p>
+<div id="026b9b86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.379342Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.379122Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.390741Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.389290Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">10.0</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>demand_i <span class="op">=</span> <span class="kw">lambda</span> pi, pj: np.maximum(<span class="dv">100</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> pi <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> pj, <span class="dv">0</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>prof_b <span class="op">=</span> <span class="kw">lambda</span> pi, pj: (pi <span class="op">-</span> c) <span class="op">*</span> demand_i(pi, pj)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>choke <span class="op">=</span> <span class="kw">lambda</span> pj: (<span class="dv">100</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> pj) <span class="op">/</span> <span class="dv">2</span>               <span class="co"># above this price firm i sells nothing</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>br_p <span class="op">=</span> <span class="kw">lambda</span> pj: minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>prof_b(p, pj), bounds<span class="op">=</span>(c, choke(pj)), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>pb <span class="op">=</span> root(<span class="kw">lambda</span> p: [p[<span class="dv">0</span>] <span class="op">-</span> br_p(p[<span class="dv">1</span>]), p[<span class="dv">1</span>] <span class="op">-</span> br_p(p[<span class="dv">0</span>])], x0<span class="op">=</span>[<span class="dv">50</span>, <span class="dv">50</span>]).x</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>coll <span class="op">=</span> minimize(<span class="kw">lambda</span> p: <span class="op">-</span>(prof_b(p[<span class="dv">0</span>], p[<span class="dv">1</span>]) <span class="op">+</span> prof_b(p[<span class="dv">1</span>], p[<span class="dv">0</span>])), x0<span class="op">=</span>[<span class="dv">50</span>, <span class="dv">50</span>])</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Bertrand: prices </span><span class="sc">{</span>pb<span class="sc">.</span><span class="bu">round</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="ss">, profit each </span><span class="sc">{</span>prof_b(pb[<span class="dv">0</span>], pb[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Collusion: prices </span><span class="sc">{</span>coll<span class="sc">.</span>x<span class="sc">.</span><span class="bu">round</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="ss">, profit each </span><span class="sc">{</span>prof_b(coll.x[<span class="dv">0</span>], coll.x[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bertrand: prices [48. 48.], profit each 2888.00
+Collusion: prices [105. 105.], profit each 4512.50</code></pre>
+</div>
+</div>
+</section>
+<section id="can-collusion-last-the-repeated-game" class="level2">
+<h2 class="anchored" data-anchor-id="can-collusion-last-the-repeated-game">8. Can collusion last? The repeated game</h2>
+<p>Collusion is not an equilibrium of the one-shot game: each firm gains by undercutting. If the game repeats forever and a deviation triggers a return to competition (the <strong>grim trigger</strong>), colluding forever is worth <span class="math inline">\(\pi_C/(1-\delta)\)</span> and deviating once is worth <span class="math inline">\(\pi_D + \delta\,\pi_N/(1-\delta)\)</span>, where <span class="math inline">\(\delta\)</span> is the discount factor. Collusion lasts if</p>
+<p><span class="math display">\[\delta \;\ge\; \delta^* = \frac{\pi_D - \pi_C}{\pi_D - \pi_N}.\]</span></p>
+<div id="d0e63ed9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.395447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.395180Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.400561Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.399162Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pi_C <span class="op">=</span> prof_b(coll.x[<span class="dv">0</span>], coll.x[<span class="dv">1</span>])          <span class="co"># collude</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>p_dev <span class="op">=</span> br_p(coll.x[<span class="dv">1</span>])                        <span class="co"># best one-time deviation against the collusive price</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pi_D <span class="op">=</span> prof_b(p_dev, coll.x[<span class="dv">1</span>])</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>pi_N <span class="op">=</span> prof_b(pb[<span class="dv">0</span>], pb[<span class="dv">1</span>])                    <span class="co"># Bertrand forever after</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"collude </span><span class="sc">{</span>pi_C<span class="sc">:.1f}</span><span class="ss">, deviate </span><span class="sc">{</span>pi_D<span class="sc">:.1f}</span><span class="ss">, punish </span><span class="sc">{</span>pi_N<span class="sc">:.1f}</span><span class="ss">: critical discount factor </span><span class="sc">{</span>(pi_D <span class="op">-</span> pi_C) <span class="op">/</span> (pi_D <span class="op">-</span> pi_N)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>collude 4512.5, deviate 7050.8, punish 2888.0: critical discount factor 0.610</code></pre>
+</div>
+</div>
+<p>Patient firms (a high <span class="math inline">\(\delta\)</span>: frequent interaction, a long horizon) can sustain collusion; that is why competition authorities worry about markets with few firms, frequent price changes, and transparent prices.</p>
+</section>
+<section id="working-with-an-ai-assistant" class="level2">
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">9. Working with an AI assistant</h2>
+<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to find an equilibrium:</p>
+<blockquote class="blockquote">
+<p>Here are two payoff matrices A (row player) and B (column player). Write Python that lists every pure-strategy Nash equilibrium, and explain how it checks each cell. Then write a Cournot model with inverse demand P = 120 - Q and marginal costs 12 and 24, and solve for the equilibrium with scipy.</p>
+</blockquote>
+<p>Before you trust what comes back, check:</p>
+<ul>
+<li>Check one equilibrium by hand: can either player gain by switching, holding the other fixed?</li>
+<li>For Cournot, is each quantity a best response to the other (<span class="math inline">\(q_1 = BR_1(q_2)\)</span> and <span class="math inline">\(q_2 = BR_2(q_1)\)</span>)?</li>
+<li>Does a symmetric version reproduce the textbook formula <span class="math inline">\(q = (a - c)/3b\)</span>?</li>
+<li>If you use <code>quantecon</code>, are the payoff arrays in its convention (each player’s own action first)?</li>
+</ul>
+<p>Common slips: swapping row and column payoffs, using the closed-form Cournot formula when costs are not linear, and best-response searches that wander into regions where demand is zero (Section 7’s choke price).</p>
+</section>
+<section id="in-class-lab" class="level2">
+<h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
+<p>The exercises for this week are in <strong>Lab 12</strong>. It appears in the <code>lab12</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs. Capstone teams also have their <strong>progress check-in</strong> this week.</p>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
+<li><strong>Problem Set 12</strong> (equilibria of matrix games, Cournot and Stackelberg with different costs, best-response dynamics, and collusion) is in the <code>probset12</code> folder of your repo.</li>
+<li>Next week: general equilibrium, many goods, and networks.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/wsu-econs431\.github\.io\/site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>ECONS 431 · Washington State University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Grades are in Canvas.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

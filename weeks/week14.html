@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Week 14: Estimation: regression, maximum likelihood, and prediction – ECONS 431 Computational Economics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ECONS 431 Computational Economics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../capstone.html"> 
+<span class="menu-text">Capstone</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-setup" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Setup</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-setup">    
+        <li>
+    <a class="dropdown-item" href="../setup.html">
+ <span class="dropdown-text">Setup guide (Codespaces)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../setup-local.html">
+ <span class="dropdown-text">Work on your own computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../setup-faq.html">
+ <span class="dropdown-text">Setup FAQ</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../policies.html"> 
+<span class="menu-text">Policies</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#engels-law-a-first-regression" id="toc-engels-law-a-first-regression" class="nav-link active" data-scroll-target="#engels-law-a-first-regression">1. Engel’s law: a first regression</a></li>
+  <li><a href="#elasticities-from-logs-and-robust-standard-errors" id="toc-elasticities-from-logs-and-robust-standard-errors" class="nav-link" data-scroll-target="#elasticities-from-logs-and-robust-standard-errors">2. Elasticities from logs, and robust standard errors</a></li>
+  <li><a href="#does-ols-find-the-truth-a-simulation-check" id="toc-does-ols-find-the-truth-a-simulation-check" class="nav-link" data-scroll-target="#does-ols-find-the-truth-a-simulation-check">3. Does OLS find the truth? A simulation check</a></li>
+  <li><a href="#panel-data-and-fixed-effects-with-pyfixest" id="toc-panel-data-and-fixed-effects-with-pyfixest" class="nav-link" data-scroll-target="#panel-data-and-fixed-effects-with-pyfixest">4. Panel data and fixed effects with <code>pyfixest</code></a></li>
+  <li><a href="#maximum-likelihood" id="toc-maximum-likelihood" class="nav-link" data-scroll-target="#maximum-likelihood">5. Maximum likelihood</a></li>
+  <li><a href="#prediction-and-a-first-look-at-machine-learning" id="toc-prediction-and-a-first-look-at-machine-learning" class="nav-link" data-scroll-target="#prediction-and-a-first-look-at-machine-learning">6. Prediction and a first look at machine learning</a></li>
+  <li><a href="#ai-assisted-analysis" id="toc-ai-assisted-analysis" class="nav-link" data-scroll-target="#ai-assisted-analysis">7. AI-assisted analysis</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Week 14: Estimation: regression, maximum likelihood, and prediction</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week14.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week14.ipynb">View on GitHub</a></p>
+<p>Until now the parameters of every model came from us: a demand slope, an elasticity, a cost curve. This week we go the other way and <strong>estimate</strong> parameters from data, so a model can say something about a real market. The same tools then check whether an estimate deserves to be believed.</p>
+<p><strong>After this week you can:</strong></p>
+<ul>
+<li>fit a regression with <code>statsmodels</code> formulas and read its coefficients, standard errors, confidence intervals, and <span class="math inline">\(R^2\)</span></li>
+<li>estimate an elasticity with a log-log regression and use robust standard errors</li>
+<li>estimate panel regressions with fixed effects in <code>pyfixest</code>, and say what the fixed effects absorb</li>
+<li>write a likelihood, maximize it with <code>scipy.optimize</code>, and check the answer against <code>statsmodels</code></li>
+<li>tell a <strong>prediction</strong> question from a <strong>causal</strong> question, and measure out-of-sample fit with a train/test split</li>
+<li>use an AI assistant for analysis and check what it gives you</li>
+</ul>
+<p>You don’t need to memorize the commands. Keep this notebook as a reference, and ask an AI assistant for code when you need it. What you do need is to know which tool fits the question, what its output means, and how to check that the code did what you meant.</p>
+<div id="2426c930" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:44.752302Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:44.752000Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.370302Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.368949Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyfixest <span class="im">as</span> pf</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="engels-law-a-first-regression" class="level2">
+<h2 class="anchored" data-anchor-id="engels-law-a-first-regression">1. Engel’s law: a first regression</h2>
+<p>Ernst Engel noticed in 1857 that poorer households spend a larger <em>share</em> of their income on food. In economic terms, food is a <strong>necessity</strong>: its income elasticity is below 1. The <code>engel</code> data that ships with <code>statsmodels</code> has annual household income and food expenditure for 235 Belgian working-class households (both in Belgian francs). Nothing to download: the data are inside the package.</p>
+<div id="3478d989" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.372822Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.372409Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.398855Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.397410Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>engel <span class="op">=</span> sm.datasets.engel.load_pandas().data</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(engel.shape)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>engel.describe().<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(235, 2)</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">income</th>
+<th data-quarto-table-cell-role="th">foodexp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>235.0</td>
+<td>235.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>982.5</td>
+<td>624.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>519.2</td>
+<td>276.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>377.1</td>
+<td>242.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>638.9</td>
+<td>429.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>884.0</td>
+<td>582.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>1164.0</td>
+<td>743.9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>4957.8</td>
+<td>2032.7</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>A regression fits a line <span class="math inline">\(\text{foodexp}_i = \beta_0 + \beta_1\,\text{income}_i + u_i\)</span> by choosing <span class="math inline">\(\beta_0, \beta_1\)</span> to make the sum of squared residuals <span class="math inline">\(\sum_i u_i^2\)</span> as small as possible: <strong>ordinary least squares (OLS)</strong>. Before using a package, do it with the tools you have. In matrix form, the OLS coefficients solve <span class="math inline">\((X^\top X)\,\hat\beta = X^\top y\)</span>, a linear system like those in Week 7, where <span class="math inline">\(X\)</span> has a column of ones (for <span class="math inline">\(\beta_0\)</span>) and a column of incomes.</p>
+<div id="0567fa9a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.401296Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.401034Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.406299Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.405322Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(engel)), engel[<span class="st">"income"</span>]])</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> engel[<span class="st">"foodexp"</span>].to_numpy()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>beta_hat <span class="op">=</span> np.linalg.solve(X.T <span class="op">@</span> X, X.T <span class="op">@</span> y)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"OLS by hand: intercept = </span><span class="sc">%.3f</span><span class="st">, slope = </span><span class="sc">%.4f</span><span class="st">"</span> <span class="op">%</span> <span class="bu">tuple</span>(beta_hat))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>OLS by hand: intercept = 147.475, slope = 0.4852</code></pre>
+</div>
+</div>
+<p><code>statsmodels</code> gives the same numbers, plus everything needed to judge them. A <strong>formula</strong> like <code>"foodexp ~ income"</code> reads “regress foodexp on income”; the intercept is included automatically.</p>
+<div id="2bb9b4b0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.408226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.408017Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.422988Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.421700Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> smf.ols(<span class="st">"foodexp ~ income"</span>, data<span class="op">=</span>engel).fit()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fit.summary().tables[<span class="dv">1</span>])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"R-squared: </span><span class="sc">{</span>fit<span class="sc">.</span>rsquared<span class="sc">:.3f}</span><span class="ss">,  n = </span><span class="sc">{</span><span class="bu">int</span>(fit.nobs)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>==============================================================================
+                 coef    std err          t      P&gt;|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept    147.4754     15.957      9.242      0.000     116.037     178.914
+income         0.4852      0.014     33.772      0.000       0.457       0.513
+==============================================================================
+R-squared: 0.830,  n = 235</code></pre>
+</div>
+</div>
+<p>How to read the table, using the <code>income</code> row:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>coef</code></td>
+<td>Each extra franc of income goes with about 0.49 more francs of food spending.</td>
+</tr>
+<tr class="even">
+<td><code>std err</code></td>
+<td>How much the estimate would vary across samples like this one.</td>
+</tr>
+<tr class="odd">
+<td><code>t</code> and the p-value</td>
+<td>The test of “the true slope is zero”. A <span class="math inline">\(t\)</span> this large means we can rule that out.</td>
+</tr>
+<tr class="even">
+<td><code>[0.025  0.975]</code></td>
+<td>A 95% confidence interval for the slope.</td>
+</tr>
+</tbody>
+</table>
+<p>The pieces are also attributes, which is how you use them in code: <code>fit.params</code>, <code>fit.bse</code> (standard errors), <code>fit.conf_int()</code>, <code>fit.rsquared</code>, <code>fit.resid</code>, <code>fit.fittedvalues</code>.</p>
+<div id="158c33ff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.425627Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.425377Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.432121Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.430937Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fit.params.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fit.conf_int().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Intercept    147.4754
+income         0.4852
+dtype: float64
+                  0         1
+Intercept  116.0368  178.9140
+income       0.4569    0.5135</code></pre>
+</div>
+</div>
+</section>
+<section id="elasticities-from-logs-and-robust-standard-errors" class="level2">
+<h2 class="anchored" data-anchor-id="elasticities-from-logs-and-robust-standard-errors">2. Elasticities from logs, and robust standard errors</h2>
+<p>A slope in francs per franc isn’t an elasticity. Regress <strong>logs on logs</strong> and the slope <em>is</em> the elasticity: <span class="math inline">\(\ln(\text{foodexp}) = \beta_0 + \beta_1 \ln(\text{income}) + u\)</span> means a 1% rise in income goes with a <span class="math inline">\(\beta_1\)</span>% rise in food spending. Formulas accept functions such as <code>np.log</code> directly.</p>
+<div id="e6ab4177" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.434342Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.434055Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.446711Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.445626Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fit_log <span class="op">=</span> smf.ols(<span class="st">"np.log(foodexp) ~ np.log(income)"</span>, data<span class="op">=</span>engel).fit()</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fit_log.params.<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Intercept         0.5451
+np.log(income)    0.8559
+dtype: float64</code></pre>
+</div>
+</div>
+<p>An income elasticity around 0.86 is below 1: food is a necessity, as Engel said.</p>
+<p><strong>Robust standard errors.</strong> The usual standard errors assume the spread of the errors <span class="math inline">\(u_i\)</span> is the same for every household. Plot the data and that’s clearly false here: richer households vary much more.</p>
+<div id="65fd8ae2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.448943Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.448710Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.735937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.734745Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.6</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ax1.scatter(engel[<span class="st">"income"</span>], engel[<span class="st">"foodexp"</span>], s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(engel[<span class="st">"income"</span>].<span class="bu">min</span>(), engel[<span class="st">"income"</span>].<span class="bu">max</span>(), <span class="dv">100</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>ax1.plot(grid, fit.params[<span class="st">"Intercept"</span>] <span class="op">+</span> fit.params[<span class="st">"income"</span>] <span class="op">*</span> grid, color<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"Household income"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Food expenditure"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"OLS fit"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ax2.scatter(engel[<span class="st">"income"</span>], fit.resid, s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ax2.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Household income"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">"Residual"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Residuals fan out: heteroskedasticity"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week14_files/figure-html/cell-8-output-1.png" width="853" height="336" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>When the spread changes with <span class="math inline">\(x\)</span> (<strong>heteroskedasticity</strong>), the coefficients are still fine but the usual standard errors are wrong. <strong>Heteroskedasticity-robust</strong> standard errors fix that; ask for them with <code>cov_type="HC1"</code>. They are a safe default for cross-section data.</p>
+<div id="901e4538" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.739921Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.739598Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:46.752725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:46.751340Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fit_rob <span class="op">=</span> smf.ols(<span class="st">"foodexp ~ income"</span>, data<span class="op">=</span>engel).fit(cov_type<span class="op">=</span><span class="st">"HC1"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"coef"</span>: fit.params, <span class="st">"usual se"</span>: fit.bse, <span class="st">"robust se"</span>: fit_rob.bse}).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               coef  usual se  robust se
+Intercept  147.4754   15.9571    46.6478
+income       0.4852    0.0144     0.0520</code></pre>
+</div>
+</div>
+<p>Same coefficients, a different (here larger) standard error on the slope. <strong>Rule of thumb for this course:</strong> use <code>cov_type="HC1"</code> for cross-section regressions unless you have a reason not to.</p>
+</section>
+<section id="does-ols-find-the-truth-a-simulation-check" class="level2">
+<h2 class="anchored" data-anchor-id="does-ols-find-the-truth-a-simulation-check">3. Does OLS find the truth? A simulation check</h2>
+<p>In Week 8 you used simulation to see how an estimate varies from sample to sample. Do the same for OLS: make up data from a model whose parameters we <em>know</em>, estimate, and repeat. If OLS works, the estimates center on the truth, and their spread matches the standard error <code>statsmodels</code> reports.</p>
+<div id="425010d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:46.754973Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:46.754768Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.045415Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.044246Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">431</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>true_b0, true_b1, n <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">0.5</span>, <span class="dv">200</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> one_sample():</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">10</span>, n)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> true_b0 <span class="op">+</span> true_b1 <span class="op">*</span> x <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">2</span>, n)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> smf.ols(<span class="st">"y ~ x"</span>, data<span class="op">=</span>pd.DataFrame({<span class="st">"x"</span>: x, <span class="st">"y"</span>: y})).fit()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>slopes <span class="op">=</span> np.array([one_sample().params[<span class="st">"x"</span>] <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)])</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean of 1000 slope estimates: </span><span class="sc">{</span>slopes<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (truth </span><span class="sc">{</span>true_b1<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sd across samples: </span><span class="sc">{</span>slopes<span class="sc">.</span>std()<span class="sc">:.4f}</span><span class="ss">;  se reported in one sample: </span><span class="sc">{</span>one_sample()<span class="sc">.</span>bse[<span class="st">'x'</span>]<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mean of 1000 slope estimates: 0.5010 (truth 0.5)
+sd across samples: 0.0478;  se reported in one sample: 0.0504</code></pre>
+</div>
+</div>
+<p><strong>When OLS does <em>not</em> find the truth: omitted variables.</strong> Suppose a firm’s sales depend on its price <em>and</em> on its quality, and higher-quality firms also charge more. Regress sales on price alone and the price coefficient soaks up part of the quality effect.</p>
+<div id="23013ef3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.047707Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.047498Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.063498Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.062483Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">2000</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>quality <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="dv">1</span>, n)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">10</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> quality <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">1</span>, n)             <span class="co"># better products cost more</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>sales <span class="op">=</span> <span class="dv">100</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> price <span class="op">+</span> <span class="dv">8</span> <span class="op">*</span> quality <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">5</span>, n)  <span class="co"># true price effect: -3</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>firms <span class="op">=</span> pd.DataFrame({<span class="st">"sales"</span>: sales, <span class="st">"price"</span>: price, <span class="st">"quality"</span>: quality})</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>short <span class="op">=</span> smf.ols(<span class="st">"sales ~ price"</span>, data<span class="op">=</span>firms).fit()</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">long</span> <span class="op">=</span> smf.ols(<span class="st">"sales ~ price + quality"</span>, data<span class="op">=</span>firms).fit()</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"price coefficient, quality omitted:  </span><span class="sc">{</span>short<span class="sc">.</span>params[<span class="st">'price'</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"price coefficient, quality included: </span><span class="sc">{</span><span class="bu">long</span><span class="sc">.</span>params[<span class="st">'price'</span>]<span class="sc">:.3f}</span><span class="ss">   (truth -3)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>price coefficient, quality omitted:  0.179
+price coefficient, quality included: -2.973   (truth -3)</code></pre>
+</div>
+</div>
+<p>Leaving quality out makes the price effect vanish (the estimate is even slightly <em>positive</em>, as if higher prices raised sales), and a bigger sample doesn’t help: the estimate converges to the wrong number. This <strong>omitted variable bias</strong> is why a regression coefficient is a <em>causal</em> effect only when nothing left in the error term moves with <span class="math inline">\(x\)</span>. Randomized experiments guarantee that; with observational data you have to argue it.</p>
+</section>
+<section id="panel-data-and-fixed-effects-with-pyfixest" class="level2">
+<h2 class="anchored" data-anchor-id="panel-data-and-fixed-effects-with-pyfixest">4. Panel data and fixed effects with <code>pyfixest</code></h2>
+<p><strong>Panel data</strong> follow the same units over time. The Grunfeld data (also built into <code>statsmodels</code>) has annual gross investment, market value, and capital stock for 11 large US firms, 1935–1954: a classic test of how a firm’s investment responds to its value. Firms differ in many ways we don’t observe (management, industry, technology). A <strong>firm fixed effect</strong> gives each firm its own intercept, so the slope comes only from changes <em>within</em> a firm over time; a <strong>year fixed effect</strong> does the same for shocks that hit every firm in a year, like a recession.</p>
+<div id="5f3389c1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.065794Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.065604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.078180Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.077180Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>grun <span class="op">=</span> sm.datasets.grunfeld.load_pandas().data</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>grun[<span class="st">"year"</span>] <span class="op">=</span> grun[<span class="st">"year"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grun.groupby(<span class="st">"firm"</span>)[<span class="st">"invest"</span>].mean().sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>).head(<span class="dv">4</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>grun.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>firm
+General Motors      608.0
+US Steel            410.5
+General Electric    102.3
+Chrysler             86.1
+Name: invest, dtype: float64</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">invest</th>
+<th data-quarto-table-cell-role="th">value</th>
+<th data-quarto-table-cell-role="th">capital</th>
+<th data-quarto-table-cell-role="th">firm</th>
+<th data-quarto-table-cell-role="th">year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>317.6</td>
+<td>3078.5</td>
+<td>2.8</td>
+<td>General Motors</td>
+<td>1935</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>391.8</td>
+<td>4661.7</td>
+<td>52.6</td>
+<td>General Motors</td>
+<td>1936</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>410.6</td>
+<td>5387.1</td>
+<td>156.9</td>
+<td>General Motors</td>
+<td>1937</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>257.7</td>
+<td>2792.2</td>
+<td>209.2</td>
+<td>General Motors</td>
+<td>1938</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>330.8</td>
+<td>4313.2</td>
+<td>203.4</td>
+<td>General Motors</td>
+<td>1939</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><code>pyfixest</code> reads formulas like <code>statsmodels</code>, with the fixed effects after a bar: <code>"invest ~ value + capital | firm + year"</code>. It absorbs them without printing a coefficient for every firm and year. With panel data, standard errors should allow errors to be correlated within a firm over time: <strong>cluster</strong> by firm with <code>vcov={"CRV1": "firm"}</code>.</p>
+<div id="8000d92f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.080205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.080017Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.517511Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.516207Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pooled <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>fe_firm <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital | firm"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>fe_both <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital | firm + year"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>pf.etable([pooled, fe_firm, fe_both])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div id="zewrxmeeoa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#zewrxmeeoa table {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#zewrxmeeoa thead, tbody, tfoot, tr, td, th { border-style: none; }
+ tr { background-color: transparent; }
+#zewrxmeeoa p { margin: 0; padding: 0; }
+ #zewrxmeeoa .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: hidden; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #zewrxmeeoa .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #zewrxmeeoa .gt_title { color: #333333; font-size: 16px; font-weight: initial; padding-top: 6px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
+ #zewrxmeeoa .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 5px; padding-bottom: 7px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
+ #zewrxmeeoa .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #zewrxmeeoa .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #zewrxmeeoa .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
+ #zewrxmeeoa .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: normal; text-transform: inherit; border-left-style: none; border-left-width: 0px; border-left-color: white; border-right-style: none; border-right-width: 0px; border-right-color: white; vertical-align: bottom; padding-top: 2px; padding-bottom: 7px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
+ #zewrxmeeoa .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: normal; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #zewrxmeeoa .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #zewrxmeeoa .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #zewrxmeeoa .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; vertical-align: bottom; padding-top: 2px; padding-bottom: 2px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #zewrxmeeoa .gt_spanner_row { border-bottom-style: hidden; }
+ #zewrxmeeoa .gt_group_heading { padding-top: 0px; padding-bottom: 0px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 0px; font-weight: initial; text-transform: inherit; border-top-style: solid; border-top-width: 0.25px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; border-left-style: none; border-left-width: 1px; border-left-color: white; border-right-style: none; border-right-width: 1px; border-right-color: white; vertical-align: middle; text-align: left; }
+ #zewrxmeeoa .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 0px; font-weight: initial; border-top-style: solid; border-top-width: 0.25px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; vertical-align: middle; }
+ #zewrxmeeoa .gt_from_md> :first-child { margin-top: 0; }
+ #zewrxmeeoa .gt_from_md> :last-child { margin-bottom: 0; }
+ #zewrxmeeoa .gt_row { padding-top: 2px; padding-bottom: 2px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: none; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 0px; border-left-color: white; border-right-style: none; border-right-width: 0px; border-right-color: white; vertical-align: middle; overflow-x: hidden; }
+ #zewrxmeeoa .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: initial; text-transform: inherit; border-right-style: hidden; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
+ #zewrxmeeoa .gt_indent_1 { text-indent: 5px; }
+ #zewrxmeeoa .gt_indent_2 { text-indent: calc(5px * 2); }
+ #zewrxmeeoa .gt_indent_3 { text-indent: calc(5px * 3); }
+ #zewrxmeeoa .gt_indent_4 { text-indent: calc(5px * 4); }
+ #zewrxmeeoa .gt_indent_5 { text-indent: calc(5px * 5); }
+ #zewrxmeeoa .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
+ #zewrxmeeoa .gt_row_group_first td { border-top-width: 0.25px; }
+ #zewrxmeeoa .gt_row_group_first th { border-top-width: 0.25px; }
+ #zewrxmeeoa .gt_striped { color: #333333; background-color: #F4F4F4; }
+ #zewrxmeeoa .gt_table_body { border-top-style: solid; border-top-width: 0px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: black; }
+ #zewrxmeeoa .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #zewrxmeeoa .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
+ #zewrxmeeoa .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
+ #zewrxmeeoa .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
+ #zewrxmeeoa .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
+ #zewrxmeeoa .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
+ #zewrxmeeoa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zewrxmeeoa .gt_sourcenote { font-size: 10px; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #zewrxmeeoa .gt_left { text-align: left; }
+ #zewrxmeeoa .gt_center { text-align: center; }
+ #zewrxmeeoa .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #zewrxmeeoa .gt_font_normal { font-weight: normal; }
+ #zewrxmeeoa .gt_font_bold { font-weight: bold; }
+ #zewrxmeeoa .gt_font_italic { font-style: italic; }
+ #zewrxmeeoa .gt_super { font-size: 65%; }
+ #zewrxmeeoa .gt_footnotes { color: font-color(#FFFFFF); background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zewrxmeeoa .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #zewrxmeeoa .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #zewrxmeeoa .gt_sourcenote { font-size: 10px; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #zewrxmeeoa .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #zewrxmeeoa .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ 
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
+<th colspan="3" id="invest" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><span class="gt_column_spanner">invest</span></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(1)</th>
+<th id="1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(2)</th>
+<th id="2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(3)</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="coef" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">coef</th>
+</tr>
+<tr class="even">
+<th id="stub-1" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">value</th>
+<td class="gt_row gt_center" headers="coef stub-1 invest 0">0.115***<br>
+(0.016)</td>
+<td class="gt_row gt_center" headers="coef stub-1 invest 1">0.110***<br>
+(0.015)</td>
+<td class="gt_row gt_center" headers="coef stub-1 invest 2">0.117***<br>
+(0.011)</td>
+</tr>
+<tr class="odd">
+<th id="stub-2" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">capital</th>
+<td class="gt_row gt_center" headers="coef stub-2 invest 0">0.228*<br>
+(0.085)</td>
+<td class="gt_row gt_center" headers="coef stub-2 invest 1">0.310***<br>
+(0.052)</td>
+<td class="gt_row gt_center" headers="coef stub-2 invest 2">0.351***<br>
+(0.048)</td>
+</tr>
+<tr class="even">
+<th id="stub-3" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Intercept</th>
+<td class="gt_row gt_center" headers="coef stub-3 invest 0">-38.410<br>
+(18.136)</td>
+<td class="gt_row gt_center" headers="coef stub-3 invest 1"></td>
+<td class="gt_row gt_center" headers="coef stub-3 invest 2"></td>
+</tr>
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="fe" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">fe</th>
+</tr>
+<tr class="even">
+<th id="stub-4" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">firm</th>
+<td class="gt_row gt_center" headers="fe stub-4 invest 0">-</td>
+<td class="gt_row gt_center" headers="fe stub-4 invest 1">x</td>
+<td class="gt_row gt_center" headers="fe stub-4 invest 2">-</td>
+</tr>
+<tr class="odd">
+<th id="stub-5" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">year</th>
+<td class="gt_row gt_center" headers="fe stub-5 invest 0">-</td>
+<td class="gt_row gt_center" headers="fe stub-5 invest 1">-</td>
+<td class="gt_row gt_center" headers="fe stub-5 invest 2">-</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<th colspan="4" id="stats" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">stats</th>
+</tr>
+<tr class="odd">
+<th id="stub-6" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Observations</th>
+<td class="gt_row gt_center" headers="stats stub-6 invest 0">220</td>
+<td class="gt_row gt_center" headers="stats stub-6 invest 1">220</td>
+<td class="gt_row gt_center" headers="stats stub-6 invest 2">220</td>
+</tr>
+<tr class="even">
+<th id="stub-7" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">R<sup>2</sup></th>
+<td class="gt_row gt_center" headers="stats stub-7 invest 0">0.818</td>
+<td class="gt_row gt_center" headers="stats stub-7 invest 1">0.946</td>
+<td class="gt_row gt_center" headers="stats stub-7 invest 2">0.953</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="4" class="gt_sourcenote"><span class="gt_from_md">Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001. Format of coefficient cell: Coefficient (Std. Error)</span></td>
+</tr>
+</tfoot>
+
+</table>
+
+
+</div>
+</div>
+</div>
+<p><code>etable</code> lines the models up side by side: coefficients with standard errors in parentheses and stars for significance, and the fixed effects listed at the bottom. To use the numbers in code, <code>fe_both.coef()</code>, <code>fe_both.se()</code>, <code>fe_both.confint()</code>, and <code>fe_both.tidy()</code> (a DataFrame) work as you’d expect.</p>
+<p>Adding firm effects raises the <code>capital</code> coefficient noticeably and shrinks its standard error: the pooled regression mixed the within-firm relationship with permanent differences between firms. Adding year effects moves the estimates less. <strong>Reading the coefficient:</strong> within a firm, a $1 rise in market value goes with about $0.12 more investment that year, holding capital fixed. Only 11 firms means only 11 clusters, which is on the low side for clustered standard errors; treat them as rough.</p>
+<div id="955b5718" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.519835Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.519600Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.526944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.525719Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fe_both.tidy().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Estimate  Std. Error  t value  Pr(&gt;|t|)    2.5%   97.5%
+Coefficient                                                         
+value          0.1167      0.0115  10.1679       0.0  0.0911  0.1423
+capital        0.3514      0.0479   7.3394       0.0  0.2447  0.4581</code></pre>
+</div>
+</div>
+</section>
+<section id="maximum-likelihood" class="level2">
+<h2 class="anchored" data-anchor-id="maximum-likelihood">5. Maximum likelihood</h2>
+<p>OLS minimizes squared errors. <strong>Maximum likelihood estimation (MLE)</strong> is more general: write down the probability of the data as a function of the parameters (the <strong>likelihood</strong>) and choose the parameters that make the observed data most probable. It’s the tool when the outcome is a yes/no choice, a count, or anything a straight line fits badly, and it’s just an optimization problem, so the Week 6 tools solve it.</p>
+<p><strong>A discrete choice.</strong> A store shows each of 1,000 shoppers a randomly chosen price for a product, and each shopper buys or doesn’t. Shoppers’ willingness to pay varies; we model the probability of buying at price <span class="math inline">\(p\)</span> as the <strong>logit</strong> <span class="math display">\[
+\Pr(\text{buy} \mid p) = \frac{1}{1 + e^{-(\alpha + \beta p)}},
+\]</span> with <span class="math inline">\(\beta &lt; 0\)</span> so higher prices mean fewer buyers. That <em>is</em> a demand curve: the share who buy at each price. We simulate the data from known <span class="math inline">\(\alpha = 4\)</span> and <span class="math inline">\(\beta = -0.5\)</span> so we can check the estimates.</p>
+<div id="1cac5699" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.528884Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.528692Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.533944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.532803Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2027</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> rng.uniform(<span class="dv">2</span>, <span class="dv">14</span>, <span class="dv">1000</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>p_buy <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(<span class="dv">4</span> <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> price)))</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>shop <span class="op">=</span> pd.DataFrame({<span class="st">"price"</span>: price, <span class="st">"buy"</span>: (rng.uniform(size<span class="op">=</span><span class="dv">1000</span>) <span class="op">&lt;</span> p_buy).astype(<span class="bu">int</span>)})</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(shop[<span class="st">"buy"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>), <span class="st">"of shoppers bought"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.494 of shoppers bought</code></pre>
+</div>
+</div>
+<p>Each shopper contributes <span class="math inline">\(\Pr(\text{buy})\)</span> to the likelihood if they bought and <span class="math inline">\(1 - \Pr(\text{buy})\)</span> if not. Multiplying 1,000 small numbers underflows, so we add <strong>logs</strong> instead and <em>minimize the negative</em> log-likelihood: <span class="math display">\[
+-\ln L(\alpha, \beta) = -\sum_i \Bigl[ y_i \ln \Pr_i + (1 - y_i)\ln(1 - \Pr_i) \Bigr].
+\]</span></p>
+<div id="0d70d56b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.535956Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.535783Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.548401Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.547458Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> neg_loglik(theta, p, y):</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> theta</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    prob <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(a <span class="op">+</span> b <span class="op">*</span> p)))</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    prob <span class="op">=</span> np.clip(prob, <span class="fl">1e-12</span>, <span class="dv">1</span> <span class="op">-</span> <span class="fl">1e-12</span>)       <span class="co"># avoid log(0)</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span>np.<span class="bu">sum</span>(y <span class="op">*</span> np.log(prob) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y) <span class="op">*</span> np.log(<span class="dv">1</span> <span class="op">-</span> prob))</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize(neg_loglik, x0<span class="op">=</span>[<span class="fl">0.0</span>, <span class="fl">0.0</span>], args<span class="op">=</span>(shop[<span class="st">"price"</span>].to_numpy(), shop[<span class="st">"buy"</span>].to_numpy()),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>               method<span class="op">=</span><span class="st">"Nelder-Mead"</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"success:"</span>, res.success, <span class="st">" estimates:"</span>, res.x.<span class="bu">round</span>(<span class="dv">4</span>), <span class="st">" (truth 4, -0.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>success: True  estimates: [ 4.0443 -0.5051]  (truth 4, -0.5)</code></pre>
+</div>
+</div>
+<p>We used <code>method="Nelder-Mead"</code>, which needs no derivatives. With the default method, <code>minimize</code> reaches the same numbers here but reports <code>success: False</code> (“precision loss”), which is a reason to check the answer another way, not to trust it blindly.</p>
+<p><code>statsmodels</code> has the logit built in, and its answer should match ours. It also reports standard errors, which come from the curvature of the log-likelihood at the maximum.</p>
+<div id="6c7d5e86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.552238Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.551946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.567510Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.566429Z&quot;}}" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>logit <span class="op">=</span> smf.logit(<span class="st">"buy ~ price"</span>, data<span class="op">=</span>shop).fit(disp<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(logit.params.<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"our MLE matches:"</span>, np.allclose(res.x, logit.params, atol<span class="op">=</span><span class="fl">1e-3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Intercept    4.0443
+price       -0.5051
+dtype: float64
+our MLE matches: True</code></pre>
+</div>
+</div>
+<p>Now the estimates <em>are</em> a demand curve. The fitted share who buy at each price, times the number of shoppers, is quantity demanded, and from there the Week 6 tools find the revenue-maximizing price:</p>
+<div id="006e8494" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.569763Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.569531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.703625Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.702745Z&quot;}}" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>a_hat, b_hat <span class="op">=</span> logit.params</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> <span class="kw">lambda</span> p: <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(a_hat <span class="op">+</span> b_hat <span class="op">*</span> p)))</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> np.linspace(<span class="dv">2</span>, <span class="dv">14</span>, <span class="dv">200</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> pd.cut(shop[<span class="st">"price"</span>], np.arange(<span class="dv">2</span>, <span class="dv">15</span>, <span class="dv">1</span>))</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>binned <span class="op">=</span> shop.groupby(bins, observed<span class="op">=</span><span class="va">True</span>).agg(price<span class="op">=</span>(<span class="st">"price"</span>, <span class="st">"mean"</span>), buy<span class="op">=</span>(<span class="st">"buy"</span>, <span class="st">"mean"</span>))</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>ax.scatter(binned[<span class="st">"price"</span>], binned[<span class="st">"buy"</span>], label<span class="op">=</span><span class="st">"share who bought (data, by $1 bins)"</span>)</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>ax.plot(prices, share(prices), color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"fitted logit"</span>)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Price"</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share who buy"</span>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> minimize(<span class="kw">lambda</span> p: <span class="op">-</span>p[<span class="dv">0</span>] <span class="op">*</span> share(p[<span class="dv">0</span>]), x0<span class="op">=</span>[<span class="fl">5.0</span>], bounds<span class="op">=</span>[(<span class="dv">2</span>, <span class="dv">14</span>)])</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"revenue-maximizing price: </span><span class="sc">{</span>best<span class="sc">.</span>x[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, share buying </span><span class="sc">{</span>share(best.x[<span class="dv">0</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week14_files/figure-html/cell-18-output-1.png" width="517" height="331" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>revenue-maximizing price: 6.41, share buying 0.691</code></pre>
+</div>
+</div>
+</section>
+<section id="prediction-and-a-first-look-at-machine-learning" class="level2">
+<h2 class="anchored" data-anchor-id="prediction-and-a-first-look-at-machine-learning">6. Prediction and a first look at machine learning</h2>
+<p>Regression answers two different kinds of question:</p>
+<ul>
+<li><strong>Causal:</strong> <em>if</em> the price rose by $1, how much would sales fall? The coefficient matters, and omitted variables (Section 3) can ruin it.</li>
+<li><strong>Prediction:</strong> given what we know about this household, what will it spend on food? Only the accuracy of the prediction matters, not any single coefficient.</li>
+</ul>
+<p><strong>Machine learning</strong> is mostly about prediction. Its central idea: judge a model by how well it predicts data it <strong>hasn’t seen</strong>. A flexible enough model can fit the data it was trained on almost perfectly and still predict new data badly (<strong>overfitting</strong>). The standard check is to hold back part of the data as a <strong>test set</strong>, fit on the rest, and compare errors. Here we predict log food spending from log income with polynomials of increasing degree using <code>scikit-learn</code>:</p>
+<div id="4edb110a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.707660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.707462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.736534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.735303Z&quot;}}" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.log(engel[[<span class="st">"income"</span>]].to_numpy())</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.log(engel[<span class="st">"foodexp"</span>].to_numpy())</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>x_train, x_test, y_train, y_test <span class="op">=</span> train_test_split(x, y, test_size<span class="op">=</span><span class="fl">0.3</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> degree <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>]:</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    poly <span class="op">=</span> PolynomialFeatures(degree)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    Z_train, Z_test <span class="op">=</span> poly.fit_transform(x_train), poly.transform(x_test)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> LinearRegression().fit(Z_train, y_train)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"degree"</span>: degree,</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"train MSE"</span>: mean_squared_error(y_train, model.predict(Z_train)),</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"test MSE"</span>: mean_squared_error(y_test, model.predict(Z_test))})</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"degree"</span>).<span class="bu">round</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">train MSE</th>
+<th data-quarto-table-cell-role="th">test MSE</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">degree</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>0.01661</td>
+<td>0.02459</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>0.01661</td>
+<td>0.02462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>0.01632</td>
+<td>0.03537</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>0.01626</td>
+<td>0.04270</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>0.01607</td>
+<td>0.11053</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>0.01611</td>
+<td>0.56361</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Training error falls (apart from round-off) as the polynomial gets more flexible, but test error rises, sharply for the highest degrees, which chase noise in the training households. The straight line in logs (degree 1) predicts about as well as anything here. The <code>scikit-learn</code> pattern is the same for every model, from this one to random forests and neural networks: <code>model.fit(X_train, y_train)</code>, then <code>model.predict(X_test)</code>, then score on the test set.</p>
+<p><strong>For this course:</strong> use regression coefficients for economic questions and say why you believe they’re causal (or say that they aren’t); use a train/test split whenever the claim is “this model predicts well.”</p>
+</section>
+<section id="ai-assisted-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assisted-analysis">7. AI-assisted analysis</h2>
+<p>AI tools (chat assistants, autocomplete, and agentic tools that write and run code) are part of how you work in this course, and you document how you used them (see the <a href="https://wsu-econs431.github.io/site/syllabus.html">Syllabus</a> and <a href="https://wsu-econs431.github.io/site/policies.html">Policies</a>). AI tools are fast at writing analysis code, and they make mistakes that look exactly like correct code. Your job shifts from typing to <strong>checking</strong>.</p>
+<p>Here is code an AI assistant produced when asked for “the income elasticity of food spending in the engel data, with a regression”:</p>
+<div id="96422c9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.738572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.738399Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.743310Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.742767Z&quot;}}" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># AI-generated code, run as given</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>X_ai <span class="op">=</span> engel[<span class="st">"income"</span>]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>y_ai <span class="op">=</span> engel[<span class="st">"foodexp"</span>]</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>ai_fit <span class="op">=</span> sm.OLS(y_ai, X_ai).fit()</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Income elasticity of food spending:"</span>, <span class="bu">round</span>(ai_fit.params[<span class="st">"income"</span>], <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Income elasticity of food spending: 0.603</code></pre>
+</div>
+</div>
+<p>It runs, it prints a plausible number, and it’s wrong twice:</p>
+<ol type="1">
+<li><strong>No intercept.</strong> <code>sm.OLS</code> (unlike formulas) does not add a constant; you need <code>sm.add_constant(X)</code>. Without one, the line is forced through the origin.</li>
+<li><strong>Not an elasticity.</strong> A regression in levels gives francs per franc. The elasticity needs logs (Section 2), or the slope times <span class="math inline">\(\bar{x}/\bar{y}\)</span>.</li>
+</ol>
+<p>The correct number is the 0.86 from Section 2. Errors like these are why the capstone asks your team to report one AI error you caught.</p>
+<p><strong>A checklist for AI-written analysis code:</strong></p>
+<ol type="1">
+<li><strong>Read every line</strong> before running it. Can you say what each line does?</li>
+<li><strong>Check the specification</strong> against the question: right variables, logs where you mean percentages, intercept included, the right sample.</li>
+<li><strong>Check against something you know:</strong> a number computed another way (by hand, as in Section 1), a known answer from simulated data (Sections 3 and 5), or a plot.</li>
+<li><strong>Check the standard errors:</strong> robust for cross-sections, clustered for panels.</li>
+<li><strong>Watch for invented functions or arguments.</strong> If an attribute doesn’t exist, the AI may have made it up; check the documentation rather than asking the AI again.</li>
+<li><strong>Record it</strong> in your AI usage note: what you asked, what you used, and how you checked it.</li>
+</ol>
+</section>
+<section id="in-class-lab" class="level2">
+<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
+<p>The exercises for this week are in <strong>Lab 14</strong>. It appears in the <code>lab14</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/simple_linear_regression.html">12. Simple Linear Regression Model</a> and <a href="https://intro.quantecon.org/mle_intro.html">13. Maximum Likelihood Estimation</a>. For reference: <a href="https://www.statsmodels.org/stable/example_formulas.html">statsmodels formulas</a> and the <a href="https://py-econometrics.github.io/pyfixest/quickstart.html">pyfixest quickstart</a>.</li>
+<li><strong>Problem Set 14</strong> (the price elasticity of demand for medical care from the RAND Health Insurance Experiment, a logit by maximum likelihood, fixed effects in a panel, and checking AI-written code) is in the <code>probset14</code> folder of your repo. It’s the last problem set.</li>
+<li>Next week: agent-based models, and the agent-based model lab.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/wsu-econs431\.github\.io\/site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>ECONS 431 · Washington State University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Grades are in Canvas.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
