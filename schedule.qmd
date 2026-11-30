@@ -34,11 +34,11 @@ Readings come from two free QuantEcon lecture series:
 | 7 | Linear algebra and Markov chains | [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html); [FC 40. Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | [Week 7](weeks/week07.ipynb) |
 | 8 | Randomness and simulation; midterm | [FC 10. LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | [Week 8](weeks/week08.ipynb) |
 | **Module 4** | **Microeconomic applications** | | |
-| 9 | Consumer theory, computationally | | |
-| 10 | Producer theory, competitive markets, and welfare | | |
-| 11 | Monopoly and price discrimination | | |
-| 12 | Oligopoly and game theory | | |
-| 13 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | |
+| 9 | Consumer theory, computationally | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) (consumer surplus) | [Week 9](weeks/week09.ipynb) |
+| 10 | Producer theory, competitive markets, and welfare | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) (producer surplus and welfare); [FC 45. Linear Programming](https://intro.quantecon.org/lp_intro.html) (first example) | [Week 10](weeks/week10.ipynb) |
+| 11 | Monopoly and price discrimination | The Week 11 notebook (no QuantEcon chapter) | [Week 11](weeks/week11.ipynb) |
+| 12 | Oligopoly and game theory | [FC 26. Dynamics in One Dimension](https://intro.quantecon.org/scalar_dynam.html) | [Week 12](weeks/week12.ipynb) |
+| 13 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | [Week 13](weeks/week13.ipynb) |
 | **Module 5** | **Estimation, AI-assisted analysis, and agent-based modeling** | | |
 | 14 | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | |
 | 15 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | |
