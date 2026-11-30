@@ -39,3 +39,9 @@ blockquote { border-left: .25rem solid $wsu-crimson; }
 
 .nav-footer { border-top: 4px solid $wsu-crimson; padding: 1.2rem 0; }
 .nav-footer a { color: #fff; }
+
+// Home page: row of quick-link buttons under the summary.
+.home-menu { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.25rem; }
+.home-menu p { display: contents; }
+.btn-outline-secondary { color: $wsu-gray; border-color: $wsu-gray-mid; }
+.btn-outline-secondary:hover { background-color: $wsu-gray-light; color: $wsu-crimson; border-color: $wsu-gray; }
