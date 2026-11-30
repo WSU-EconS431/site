@@ -1,4 +1,4 @@
-# ECONS 431 course website
+ch change# ECONS 431 course website
 
 Source for the course site at https://wsu-econs431.github.io/site/ ,
 built with [Quarto](https://quarto.org).
