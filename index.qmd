@@ -11,9 +11,8 @@ Computational tools for solving and analyzing economic models: programming in Py
 **Week 1: Course introduction and setup.** Read the [Week 1 notebook](weeks/week01.ipynb) set up your codespace in Thursday's Lab 1 (lab01) with the [Setup guide](setup.qmd), and start Problem Set 1 (probset01), due Monday of Week 2 at 11:59:59 pm.
 
 ### Start here
-
-1.  **Set up GitHub and codespace** with the [Setup guide](setup.qmd) before the second class session. It runs in your web browser, so there's nothing to install.
-2.  **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then post on Discussions.
+1.  **Set up your codespace** with the [Setup guide](setup.qmd) before the second class session. It runs in your web browser, so there's nothing to install.
+2.  **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then post on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 3.  **Each week**, the [Schedule](schedule.qmd) links that week's readings and lecture notebooks.
 
 ## Where things live
@@ -23,7 +22,7 @@ Computational tools for solving and analyzing economic models: programming in Py
 | Lecture notes, notebooks, readings, setup help | This site |
 | Problem sets, labs, and exams (each appears once it's released) | Your private repo: `WSU-EconS431/2027sp-<your-username>` |
 | Due dates, submissions, grades, announcements | Canvas |
-| Questions about code | Course Discussions on GitHub |
+| Questions about code | [Course Discussions on GitHub](https://github.com/WSU-EconS431/econs431-discussions/discussions) |
 | Syllabus: official policies, grading, and the semester plan | [Syllabus](syllabus.qmd) |
 | AI rules and how to submit work, in brief | [Policies](policies.qmd) |
 
