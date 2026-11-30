@@ -4,12 +4,16 @@ subtitle: "Spring Semester 2027 · Tu/Th 10:35–11:50 am · Hulbert 27"
 toc: false
 ---
 
-![](images/palouse.svg){.hero-img fig-alt="Rolling wheat hills of the Palouse at sunset"}
-
+::: {.home-intro}
+::: {.home-intro-text}
 Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.
 
 ::: {.home-note}
 **New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Stuck? See the [Setup FAQ](setup-faq.qmd). Due dates, submissions, and grades are in Canvas; questions about code go to [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
+:::
+:::
+
+![Palouse Falls](images/palouse-falls.jpg){.home-photo fig-alt="Palouse Falls with a rainbow in the spray"}
 :::
 
 ## This week and past weeks {#feed}
