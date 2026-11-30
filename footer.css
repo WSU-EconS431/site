@@ -1,0 +1,8 @@
+/* Footer ribbon: Palouse hills artwork, with the footer text on the dark sky at the top. */
+.nav-footer {
+  background: #4D4D4D url("images/palouse.svg") center bottom / cover no-repeat;
+  border-top: 4px solid #A60F2D;
+  padding: .9rem 0 6.5rem;
+  align-items: flex-start;
+}
+.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
