@@ -5,7 +5,7 @@ subtitle: "ECONS 431 Computational Economics · Spring 2027"
 
 ::: {.callout-warning}
 ## Draft
-Still to settle before the first day of class: the academic integrity sanction (marked **[TBD]**), where capstone presentations go (Week 16 falls in finals week), and the midterm details. Delete this box once they are in.
+Still to settle before the first day of class: where capstone presentations go (Week 16 falls in finals week), and the midterm details. Delete this box once they are in.
 :::
 
 This syllabus is the official statement of course policies. Readings and lecture notebooks are on the [course website's Schedule](https://wsu-econs431.github.io/site/schedule.html); due dates, submissions, and grades are in Canvas.
@@ -152,14 +152,14 @@ We are all expected to engage in courteous, respectful discussion, including on 
 | Weeks 1–5 | Allowed | Off | Not for problem sets |
 | Weeks 6–13 | Allowed | Allowed | Not for problem sets |
 | Weeks 14–16 and capstone | Allowed | Allowed | Allowed, documented |
-| In-class labs | Same rules as that week | Same rules as that week | Not allowed |
+| In-class labs | Same rules as that week | Same rules as that week | Same rules as that week |
 | Lab 7 (practice midterm), midterm, and in-class exams | Not allowed | Off | Not allowed |
 
 **Why the phases:** early on, autocomplete writes the syntax you're there to learn, while a chat assistant explaining an error message teaches it.
 
-**Labs.** In-class labs follow the chat and autocomplete rules for their week, but not agentic tools: the point of a lab is that you and your partner write the code. Lab 7 is a practice midterm, so it follows the midterm rules. If you used an AI assistant in a lab, add one line under your partner's name saying which tool and what for.
+**Labs.** In-class labs follow the rules for their week. Lab 7 is a practice midterm, so it follows the midterm rules.
 
-**Disclosure.** Every problem set ends with an AI usage note: the tool, what you asked, what you used and where, and how you checked it. "None" is a fine answer. The capstone requires the same disclosure, plus one AI error your team caught and corrected. Undisclosed AI use, or AI use that breaks the rules above, is a violation of academic integrity (see below).
+**Disclosure.** Every problem set ends with an AI usage note: the tool, what you asked, what you used and where, and how you checked it. "None" is a fine answer. The capstone requires the same disclosure, plus one AI error your team caught and corrected. Using AI where an assignment says not to, or passing off AI output as your own work without disclosing it, is a violation of academic integrity (see below). A thin or unclear usage note is a reason for a conversation, not a violation.
 
 **Spot checks.** Each week a few students, chosen at random, walk me through one cell of their submission for about three minutes. Difficulty explaining your own work is a reason for a closer look at it, not proof of a violation.
 
@@ -169,7 +169,7 @@ We are all expected to engage in courteous, respectful discussion, including on 
 
 You are responsible for reading WSU's [Academic Integrity Policy](https://communitystandards.wsu.edu/policies-and-reporting/academic-integrity-policy/), which is based on [Washington State law](https://apps.leg.wa.gov/wac/default.aspx?cite=504-26-202). If you cheat in your work in this class you will:
 
-- **[TBD: academic sanction. Suggested: receive a zero on the assignment for a first violation; fail the course for a second violation or for any violation on the midterm]**.
+- Receive a zero on the assignment involved. I decide each case on its own assignment, and I treat something as a violation only when the case is clear.
 - Be reported to the [Center for Community Standards](https://communitystandards.wsu.edu/).
 - Have the right to appeal my decision.
 - Not be able to drop the course or withdraw from the course until the appeals process is finished.
