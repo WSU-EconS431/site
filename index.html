@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9a4d005a58be8fa6a30a639bf0d3afa8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,6 +76,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="footer.css">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -107,31 +108,12 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./capstone.html"> 
-<span class="menu-text">Capstone</span></a>
-  </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-setup" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Setup</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-setup">    
-        <li>
-    <a class="dropdown-item" href="./setup.html">
- <span class="dropdown-text">Setup guide (Codespaces)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./setup-local.html">
- <span class="dropdown-text">Work on your own computer</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./setup-faq.html">
- <span class="dropdown-text">Setup FAQ</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
     <a class="nav-link" href="./policies.html"> 
 <span class="menu-text">Policies</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/WSU-EconS431/econs431-discussions/discussions"> 
+<span class="menu-text">Discussions</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -170,68 +152,35 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.</p>
-<div class="home-menu">
-<p><a href="./schedule.html" class="btn btn-primary">Schedule</a> <a href="./syllabus.html" class="btn btn-outline-secondary">Syllabus</a> <a href="./setup.html" class="btn btn-outline-secondary">Setup guide</a> <a href="./setup-faq.html" class="btn btn-outline-secondary">Setup FAQ</a> <a href="./policies.html" class="btn btn-outline-secondary">Policies</a></p>
-</div>
-<p><strong>New here?</strong> Set up GitHub and your codespace with the <a href="./setup.html">Setup guide</a> by Thursday’s class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas.</p>
 <section id="feed" class="level2">
 <h2 class="anchored" data-anchor-id="feed">This week and past weeks</h2>
-<p>The newest week is at the top. Each week lists what we do in class, what to read, and which problem set is out. Exact due dates are in Canvas.</p>
+<p>The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released. Questions about code? Ask on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</p>
 <!--
 To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
 and change the number, dates, topic, and links. Keep older weeks as they are.
+Weeks with no lab or problem set simply omit that button (e.g. no Lab 8).
 Week N starts on the Monday shown in schedule.qmd; spring break (Mar 15-19)
 falls between Weeks 9 and 10.
+Buttons: use .btn-primary for the class notebook, .btn-outline-secondary for the rest.
+Lab and problem-set buttons link to the repo list; students open their own 2027sp-<username> repo.
 -->
 <section id="week-01" class="level3">
 <h3 class="anchored" data-anchor-id="week-01">Week 1 · Jan 11–15: Course introduction and setup</h3>
+<div class="week-buttons">
+<p><a href="./weeks/week01.html" class="btn btn-primary">Class notebook 1</a> <a href="./setup.html" class="btn btn-outline-secondary">Lab 1: setup</a> <a href="https://github.com/orgs/WSU-EconS431/repositories" class="btn btn-outline-secondary">Problem Set 1</a> <a href="https://python-programming.quantecon.org/about_py.html" class="btn btn-outline-secondary">Reading: PP 1</a></p>
+</div>
+<div class="home-note">
+<p><strong>New here?</strong> Set up GitHub and your codespace with the <a href="./setup.html">Setup guide</a> by Thursday (bring a laptop, Chromebook, or tablet with a keyboard). Stuck? See the <a href="./setup-faq.html">Setup FAQ</a>. Due dates, submissions, and grades are in Canvas.</p>
+</div>
 <ul>
-<li><strong>Tuesday:</strong> course overview and your first look at Python on an economic model. Lecture notebook: <a href="./weeks/week01.html">Week 1</a>.</li>
-<li><strong>Thursday: Lab 1 (lab01).</strong> We set up codespaces together. Bring a laptop, Chromebook, or tablet with a keyboard, and follow the <a href="./setup.html">Setup guide</a>.</li>
-<li><strong>Read:</strong> <a href="https://python-programming.quantecon.org/about_py.html">PP 1. About These Lectures</a>. Keep the <a href="https://www.markdownguide.org/cheat-sheet/">Markdown Guide cheat sheet</a> handy.</li>
-<li><strong>Problem Set 1 (probset01)</strong> is already in your repo. It’s due Monday of Week 2 at 11:59:59 pm.</li>
-<li><strong>Stuck?</strong> Check the <a href="./setup-faq.html">Setup FAQ</a>, then ask in class or on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</li>
+<li><strong>Tuesday:</strong> course overview and your first look at Python on an economic model.</li>
+<li><strong>Thursday:</strong> Lab 1. We set up codespaces together in class.</li>
+<li><strong>Problem Set 1</strong> is already in your repo (folder <code>probset01</code>). Due Monday of Week 2 at 11:59:59 pm.</li>
+<li>Keep the <a href="https://www.markdownguide.org/cheat-sheet/">Markdown Guide cheat sheet</a> handy.</li>
 </ul>
-</section>
-</section>
-<section id="where-things-live" class="level2">
-<h2 class="anchored" data-anchor-id="where-things-live">Where things live</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>What</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Lecture notes, notebooks, readings, setup help</td>
-<td>This site</td>
-</tr>
-<tr class="even">
-<td>Problem sets, labs, and exams (each appears once it’s released)</td>
-<td>Your private repo: <code>WSU-EconS431/2027sp-&lt;your-username&gt;</code></td>
-</tr>
-<tr class="odd">
-<td>Due dates, submissions, grades, announcements</td>
-<td>Canvas</td>
-</tr>
-<tr class="even">
-<td>Questions about code</td>
-<td><a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Course Discussions on GitHub</a></td>
-</tr>
-<tr class="odd">
-<td>Syllabus: official policies, grading, and the semester plan</td>
-<td><a href="./syllabus.html">Syllabus</a></td>
-</tr>
-<tr class="even">
-<td>AI rules and how to submit work, in brief</td>
-<td><a href="./policies.html">Policies</a></td>
-</tr>
-</tbody>
-</table>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -718,8 +667,8 @@ falls between Weeks 9 and 10.
 <p>ECONS 431 · Washington State University</p>
 </div>   
     <div class="nav-footer-center">
-      &nbsp;
-    </div>
+<p><a href="./setup-faq.html">Setup FAQ</a></p>
+</div>
     <div class="nav-footer-right">
 <p>Grades are in Canvas.</p>
 </div>
