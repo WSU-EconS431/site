@@ -26,7 +26,7 @@ This syllabus is the official statement of course policies. Readings and lecture
 
 **Catalog description.** Computational tools for solving a broad range of microeconomic and macroeconomic models from partial and general equilibrium models to dynamic models, growth modeling, neural nets, and portfolio models.
 
-**This offering.** We build models in Python, starting from a supply-and-demand market and ending with an agent-based model. Along the way you'll work with real economic data, solve models numerically, analyze market structure and welfare, and estimate economic relationships. No programming experience is assumed.
+**This offering.** We build models in Python, starting from a supply-and-demand market and ending with an agent-based model. Along the way you'll work with real economic data, solve models numerically, analyze market structure and welfare, and estimate economic relationships. No programming experience is assumed, and you won't be asked to memorize Python commands: you'll learn to write, read, run, check, and adapt code, often with an AI assistant's help, and to explain what it does and what it tells you about the economics.
 
 ## Instructor
 
