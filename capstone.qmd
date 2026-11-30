@@ -19,7 +19,7 @@ The [Syllabus](syllabus.qmd) is the official statement of the capstone's weights
 | 7 | **Proposal** (`proposal.md`): one page | 5% |
 | 12 | **Progress check-in** (`checkin.md` and a notebook that runs), plus a 10-minute meeting with the instructor | 5% |
 | 16 | **Final repository and written summary** (`project.ipynb`, `summary.md`, `AI_DISCLOSURE.md`) | 12% |
-| 16 | **Presentation** | 8% |
+| Finals week | **Presentation**, in the course's final exam slot | 8% |
 
 Each deliverable is submitted the usual way: commit and push, then paste the commit link into
 the Canvas assignment. Capstone deliverables aren't accepted late without an arrangement made
@@ -110,10 +110,11 @@ and come with your questions.
   the repo): what you did, what each teammate did, and whether the split was fair. Team
   members may receive different grades if their contributions differ substantially.
 
-### Presentation (8%), Week 16
+### Presentation (8%), finals week
 
-About **8 minutes plus 3 minutes of questions** per team (the exact length is set once teams
-are known; the time and room are in Canvas). Present from your notebook or from slides made
+Presentations take place in the course's **final exam slot** during finals week (the date, time,
+and room are in Canvas). About **8 minutes plus 3 minutes of questions** per team; the exact
+length is set once teams are known. Present from your notebook or from slides made
 with any tool. Every member speaks. Cover:
 
 1. The question and the answer, with the number, in the first minute.
