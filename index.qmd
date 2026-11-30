@@ -4,44 +4,38 @@ subtitle: "Spring Semester 2027 · Tu/Th 10:35–11:50 am · Hulbert 27"
 toc: false
 ---
 
+![](images/palouse.svg){.hero-img fig-alt="Rolling wheat hills of the Palouse at sunset"}
+
 Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.
 
-::: {.home-menu}
-[Schedule](schedule.qmd){.btn .btn-primary}
-[Syllabus](syllabus.qmd){.btn .btn-outline-secondary}
-[Setup guide](setup.qmd){.btn .btn-outline-secondary}
-[Setup FAQ](setup-faq.qmd){.btn .btn-outline-secondary}
-[Policies](policies.qmd){.btn .btn-outline-secondary}
+::: {.home-note}
+**New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Stuck? See the [Setup FAQ](setup-faq.qmd). Due dates, submissions, and grades are in Canvas; questions about code go to [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 :::
-
-**New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday's class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas.
 
 ## This week and past weeks {#feed}
 
-The newest week is at the top. Each week lists what we do in class, what to read, and which problem set is out. Exact due dates are in Canvas.
+The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released.
 
 <!--
 To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
 and change the number, dates, topic, and links. Keep older weeks as they are.
+Weeks with no lab or problem set simply omit that button (e.g. no Lab 8).
 Week N starts on the Monday shown in schedule.qmd; spring break (Mar 15-19)
 falls between Weeks 9 and 10.
+Buttons: use .btn-primary for the class notebook, .btn-outline-secondary for the rest.
+Lab and problem-set buttons link to the repo list; students open their own 2027sp-<username> repo.
 -->
 
 ### Week 1 · Jan 11–15: Course introduction and setup {#week-01}
 
-- **Tuesday:** course overview and your first look at Python on an economic model. Lecture notebook: [Week 1](weeks/week01.ipynb).
-- **Thursday: Lab 1 (lab01).** We set up codespaces together. Bring a laptop, Chromebook, or tablet with a keyboard, and follow the [Setup guide](setup.qmd).
-- **Read:** [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html). Keep the [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/) handy.
-- **Problem Set 1 (probset01)** is already in your repo. It's due Monday of Week 2 at 11:59:59 pm.
-- **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then ask in class or on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
+::: {.week-buttons}
+[Class notebook 1](weeks/week01.ipynb){.btn .btn-primary}
+[Lab 1: setup](setup.qmd){.btn .btn-outline-secondary}
+[Problem Set 1](https://github.com/orgs/WSU-EconS431/repositories){.btn .btn-outline-secondary}
+[Reading: PP 1](https://python-programming.quantecon.org/about_py.html){.btn .btn-outline-secondary}
+:::
 
-## Where things live
-
-| What | Where |
-|------------------------------------|------------------------------------|
-| Lecture notes, notebooks, readings, setup help | This site |
-| Problem sets, labs, and exams (each appears once it's released) | Your private repo: `WSU-EconS431/2027sp-<your-username>` |
-| Due dates, submissions, grades, announcements | Canvas |
-| Questions about code | [Course Discussions on GitHub](https://github.com/WSU-EconS431/econs431-discussions/discussions) |
-| Syllabus: official policies, grading, and the semester plan | [Syllabus](syllabus.qmd) |
-| AI rules and how to submit work, in brief | [Policies](policies.qmd) |
+- **Tuesday:** course overview and your first look at Python on an economic model.
+- **Thursday:** Lab 1. We set up codespaces together in class.
+- **Problem Set 1** is already in your repo (folder `probset01`). Due Monday of Week 2 at 11:59:59 pm.
+- Keep the [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/) handy.
