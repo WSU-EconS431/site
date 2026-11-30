@@ -207,7 +207,7 @@ Topics may shift slightly; any change will be announced in Canvas. PP is Python 
 | 12 | Apr 5–9 | 4 | Oligopoly and game theory | [FC 26. Dynamics in One Dimension](https://intro.quantecon.org/scalar_dynam.html) (fixed points and stability) | Lab 12 (lab12) | Problem Set 12 (probset12); capstone progress check-in |
 | 13 | Apr 12–16 | 4 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | Lab 13 (lab13) | Problem Set 13 (probset13) |
 | 14 | Apr 19–23 | 5. Estimation, AI-assisted analysis, and agent-based modeling | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | Lab 14 (lab14) | Problem Set 14 (probset14) |
-| 15 | Apr 26–30 | 5 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | Agent-based model lab | Agent-based model lab |
+| 15 | Apr 26–30 | 5 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | Agent-based model lab (abmlab15) | Agent-based model lab, continued |
 | 16 | May 3–7 (finals week) | 5 | Capstone presentations and wrap-up | — | None | Capstone presentation, repository, and written summary |
 
 *This syllabus may be updated during the term; changes will be announced in Canvas, and this page always shows the current version.*
