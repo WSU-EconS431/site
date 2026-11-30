@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f0d9818cb2e32c9f83978a56599e686a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -245,7 +245,7 @@ window.Quarto = {
 </header>
 
 
-<p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week03.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week03.ipynb">View on GitHub</a></p>
+<p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week03.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week03.ipynb">Open in Colab</a></p>
 <p>Last week every calculation happened one number at a time inside a loop. Economic models usually need the same calculation at thousands of prices, quantities, or parameter values. <strong>NumPy</strong> arrays do that in one line, much faster, in code that reads like the algebra. <strong>Matplotlib</strong> then turns the results into figures.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -462,8 +462,8 @@ How many: 4</code></pre>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"vectorized: </span><span class="sc">{</span>t_vec<span class="sc">:.4f}</span><span class="ss"> s  (</span><span class="sc">{</span>t_loop <span class="op">/</span> t_vec<span class="sc">:.0f}</span><span class="ss">x faster)"</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same answer:"</span>, np.isclose(total, total_vec))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>loop:       0.565 s
-vectorized: 0.0135 s  (42x faster)
+<pre><code>loop:       0.205 s
+vectorized: 0.0090 s  (23x faster)
 same answer: True</code></pre>
 </div>
 </div>
@@ -537,7 +537,7 @@ same answer: True</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week03_files/figure-html/cell-17-output-1.png" width="511" height="377" class="figure-img"></p>
+<p><img src="week03_files/figure-html/cell-17-output-1.png" width="513" height="385" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -558,7 +558,7 @@ same answer: True</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week03_files/figure-html/cell-18-output-1.png" width="855" height="334" class="figure-img"></p>
+<p><img src="week03_files/figure-html/cell-18-output-1.png" width="854" height="334" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -608,7 +608,7 @@ Demand at P = 30: 49</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week03_files/figure-html/cell-20-output-2.png" width="511" height="377" class="figure-img"></p>
+<p><img src="week03_files/figure-html/cell-20-output-2.png" width="513" height="385" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -623,7 +623,7 @@ Demand at P = 30: 49</code></pre>
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/numpy.html">10. NumPy</a> and <a href="https://python-programming.quantecon.org/matplotlib.html">11. Matplotlib</a>.</li>
-<li><strong>PS03</strong> (vectorized market and plot) is in the <code>ps03</code> folder of your repo.</li>
+<li><strong>Problem Set 3</strong> (vectorized market and plot) is in the <code>probset03</code> folder of your repo.</li>
 <li>Module 1 ends here. Week 4 starts working with real economic data in pandas.</li>
 </ul>
 

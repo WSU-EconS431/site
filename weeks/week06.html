@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f0d9818cb2e32c9f83978a56599e686a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -244,7 +244,7 @@ window.Quarto = {
 </header>
 
 
-<p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week06.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week06.ipynb">View on GitHub</a></p>
+<p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week06.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week06.ipynb">Open in Colab</a></p>
 <p>Most economic models have an equilibrium that solves an equation or a choice that maximizes an objective, and most realistic versions have no tidy formula. In Week 2 you wrote <strong>bisection</strong> to solve an equation by repeatedly halving a bracket, and in Week 3 you searched a <strong>grid</strong> for a maximum. This week you use SciPy’s professional versions of both, and learn what to check afterward.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -334,7 +334,7 @@ bisection: root 4.97219122, 47 iterations</code></pre>
 <span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 1</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> brentq(excess, <span class="ansi-green-fg">10</span>, <span class="ansi-green-fg">100</span>)       <span style="font-style:italic;color:rgb(95,135,135)"># excess demand is negative at both ends: no bracket</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\EconS431\instructor\.venv\Lib\site-packages\scipy\optimize\_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">/home/user/site/.venv/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
 <span class="ansi-green-fg">    856</span>     <span style="font-weight:bold;color:rgb(0,135,0)">raise</span> <span style="font-weight:bold;color:rgb(215,95,95)">ValueError</span>(<span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">rtol too small (</span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg"> &lt; </span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>_rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg">)</span><span class="ansi-yellow-fg">"</span>)
 <span class="ansi-green-fg">    857</span> f = _wrap_nan_raise(f)
 <span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">858</span> r = <span class="ansi-black-fg ansi-yellow-bg">_zeros</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_brentq</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">f</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">a</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">b</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">xtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">rtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">maxiter</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">args</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">full_output</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">disp</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
@@ -388,7 +388,7 @@ residual: 0.0</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week06_files/figure-html/cell-9-output-1.png" width="856" height="327" class="figure-img"></p>
+<p><img src="week06_files/figure-html/cell-9-output-1.png" width="854" height="326" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -523,7 +523,7 @@ start    3: peak at x =  2.644, f = 1.969</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week06_files/figure-html/cell-15-output-2.png" width="514" height="325" class="figure-img"></p>
+<p><img src="week06_files/figure-html/cell-15-output-2.png" width="514" height="334" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -546,7 +546,7 @@ start    3: peak at x =  2.644, f = 1.969</code></pre>
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/scipy.html">12. SciPy</a>.</li>
-<li><strong>PS06</strong> (a market with a tax, a monopoly, a consumer’s choice) is in the <code>ps06</code> folder of your repo.</li>
+<li><strong>Problem Set 6</strong> (a market with a tax, a monopoly, a consumer’s choice) is in the <code>probset06</code> folder of your repo.</li>
 <li>Next week: linear algebra and Markov chains.</li>
 </ul>
 

@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f0d9818cb2e32c9f83978a56599e686a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -182,8 +182,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#one-time-setup" id="toc-one-time-setup" class="nav-link active" data-scroll-target="#one-time-setup">One-time setup</a></li>
+  <li><a href="#student-benefits" id="toc-student-benefits" class="nav-link" data-scroll-target="#student-benefits">Get GitHub student benefits</a></li>
   <li><a href="#each-time" id="toc-each-time" class="nav-link" data-scroll-target="#each-time">Each time you work</a></li>
-  <li><a href="#every-problem-set" id="toc-every-problem-set" class="nav-link" data-scroll-target="#every-problem-set">Every problem set</a></li>
+  <li><a href="#every-problem-set-and-lab" id="toc-every-problem-set-and-lab" class="nav-link" data-scroll-target="#every-problem-set-and-lab">Every problem set and lab</a></li>
   <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road</a></li>
   </ul>
 </nav>
@@ -219,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>GitHub</strong>: the website that stores your course work online. Each student gets a private repository (“repo”) there, a folder only you and the instructor can see. New problem sets arrive in it. To hand in work, you use Git to save it to your repo, then submit the link to it in Canvas.</p>
 <ul>
 <li>Sign up at <a href="https://github.com">github.com</a> with any username (it doesn’t need to be your real name), and add your WSU email to the account.</li>
-<li>Apply for GitHub Education student benefits at <a href="https://education.github.com">education.github.com</a>. Approval can take a few days; it gives you free GitHub Copilot and free Codespaces hours.</li>
+<li>Apply for GitHub Education student benefits: see <a href="#student-benefits">Get GitHub student benefits</a> below. It takes about 10 minutes, and approval can take a few days, so start in Week 1. Your codespace works while you wait.</li>
 <li>GitHub will ask you to set up two-factor sign-in. Keep that phone or app handy: you’ll need a code when you sign in on a lab computer.</li>
 <li>Enter your GitHub username in the Canvas “GitHub username” survey, so your course repo can be created.</li>
 </ul></li>
@@ -232,13 +233,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Check it.</strong> Open a terminal: click the <strong>☰</strong> menu at the top left, then <strong>Terminal &gt; New Terminal</strong> (or press <strong>Ctrl+`</strong>). Run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python check_setup.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Every line should start with <code>[OK]</code>.</p></li>
-<li><p><strong>Do PS01.</strong> In the file list on the left, open <code>ps01/ps01.ipynb</code>. If the notebook asks you to <strong>Select Kernel</strong> (top right), choose <strong>Python Environments</strong>, then the one in <code>.venv</code>. Complete it, then:</p>
+<li><p><strong>Do Lab 1 (lab01)</strong> in class on Thursday of Week 1. In the file list on the left, open <code>lab01/lab01.ipynb</code>. If the notebook asks you to <strong>Select Kernel</strong> (top right), choose <strong>Python Environments</strong>, then the one in <code>.venv</code>. Complete it, then:</p>
 <ul>
-<li>In <strong>Source Control</strong> (the branching icon on the left), type a short message such as “PS01 done” in the box and click <strong>Commit</strong>. Every commit needs a message.</li>
-<li>Click <strong>Sync Changes</strong> to push it to GitHub.</li>
-<li>On your repo’s GitHub page, open the commit, copy its URL, and paste it into the PS01 assignment in Canvas.</li>
+<li>In <strong>Source Control</strong> (the branching icon on the left), type a short message such as “Lab 1 done” in the box and click <strong>Commit</strong>. Every commit needs a message.</li>
+<li>Click <strong>Sync Changes</strong> to push it to GitHub. Labs have nothing to submit in Canvas.</li>
 </ul></li>
+<li><p><strong>Then do Problem Set 1 (probset01),</strong> also already in your repo. It’s due Monday of Week 2 at 11:59:59 pm: commit, push, then open the commit on your repo’s GitHub page, copy its URL, and paste it into the Problem Set 1 assignment in Canvas.</p></li>
 </ol>
+</section>
+<section id="student-benefits" class="level2">
+<h2 class="anchored" data-anchor-id="student-benefits">Get GitHub student benefits</h2>
+<p>GitHub Education is free for students. It gives you GitHub Pro, which raises your free Codespaces time from about 60 to about 90 hours a month, and GitHub Copilot Student. You don’t need it to start: your codespace works while your application is reviewed.</p>
+<p>The <strong>Join GitHub Education</strong> button on <a href="https://education.github.com">education.github.com</a> leads to the same application as the steps below.</p>
+<ol type="1">
+<li><strong>Add your WSU email first.</strong> On GitHub, click your profile picture (top right) &gt; <strong>Settings</strong> &gt; <strong>Emails</strong>. Add your <code>@wsu.edu</code> address, then click the link in the email GitHub sends you to verify it.</li>
+<li><strong>Check your name.</strong> Under <strong>Settings</strong> &gt; <strong>Public profile</strong>, put your real first and last name in <strong>Name</strong>, as it appears on your WSU documents. (Your <em>username</em> can still be anything.) If GitHub asks for billing information during the application, use the same name. Nothing is charged.</li>
+<li><strong>Start the application.</strong> Go to <a href="https://github.com/settings/education/benefits">github.com/settings/education/benefits</a> (or <strong>Settings</strong> &gt; <strong>Education benefits</strong>) and click <strong>Start an application</strong>.</li>
+<li><strong>Fill it in.</strong> Choose <strong>Student</strong>, select <strong>Washington State University</strong>, and pick your <code>@wsu.edu</code> email.</li>
+<li><strong>Show proof that you’re enrolled,</strong> if asked. GitHub asks you to take a photo with your camera rather than upload a file. Use a document that shows your full name, “Washington State University”, and a current date, such as your class schedule or an enrollment verification from myWSU. A Cougar Card works only if it shows a current date. Photographing the document on a screen or on paper is fine, as long as it’s sharp.</li>
+<li><strong>Submit.</strong> For the best chance, apply on campus with your browser allowed to share your location, and with any VPN turned off.</li>
+<li><strong>Wait for two emails.</strong> Approval usually takes a few days, longer at the start of a semester. The benefits themselves can take up to 3 more days to appear. You can check the status on the same <a href="https://github.com/settings/education/benefits">Education benefits</a> page.</li>
+</ol>
+<p><strong>If you’re turned down,</strong> the email says why, most often a name that doesn’t match or a blurry or undated document. Fix that one thing, then apply again with a new photo.</p>
+<p><strong>Copilot:</strong> once you’re approved, you can turn on Copilot Student from the same Education benefits page. In course codespaces, Copilot’s autocomplete stays off through Week 5 (see <a href="./policies.html">Policies</a>); Copilot Chat is fine to use.</p>
 </section>
 <section id="each-time" class="level2">
 <h2 class="anchored" data-anchor-id="each-time">Each time you work</h2>
@@ -251,14 +268,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Your monthly allowance:</strong> your GitHub account includes about 60 hours of codespace time a month, or 90 once your student benefits are approved. That’s plenty for this course if you stop your codespace when you’re done. You can see your usage under <strong>Settings &gt; Billing</strong> on GitHub.</p>
 </section>
-<section id="every-problem-set" class="level2">
-<h2 class="anchored" data-anchor-id="every-problem-set">Every problem set</h2>
+<section id="every-problem-set-and-lab" class="level2">
+<h2 class="anchored" data-anchor-id="every-problem-set-and-lab">Every problem set and lab</h2>
+<p>Problem sets and labs arrive in your repo as folders numbered by week: Week 4 brings <code>probset04/</code> (Problem Set 4) and <code>lab04/</code> (Lab 4). A week without one skips its number.</p>
 <ol type="1">
-<li><strong>Pull</strong> (Source Control &gt; <strong>Sync Changes</strong>). The new <code>psNN/</code> folder appears.</li>
-<li><strong>Work</strong> in <code>psNN/psNN.ipynb</code>, and commit whenever something works.</li>
-<li><strong>Restart &amp; Run All.</strong> If it doesn’t run from top to bottom, it isn’t finished.</li>
-<li><strong>Fill in the AI usage note</strong> at the bottom.</li>
-<li><strong>Commit, push (Sync Changes), copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
+<li><strong>Pull</strong> (Source Control &gt; <strong>Sync Changes</strong>). The new <code>probsetNN/</code> or <code>labNN/</code> folder appears.</li>
+<li><strong>Work</strong> in the notebook inside it (<code>probsetNN/probsetNN.ipynb</code> or <code>labNN/labNN.ipynb</code>), and commit whenever something works.</li>
+<li><strong>Labs:</strong> commit and push (Sync Changes) before class ends. There is nothing to submit in Canvas.</li>
+<li><strong>Problem sets:</strong> click <strong>Restart</strong>, then <strong>Run All</strong>. If it doesn’t run from top to bottom, it isn’t finished. Fill in the <strong>AI usage note</strong> at the bottom.</li>
+<li><strong>Problem sets:</strong> commit, push (Sync Changes), <strong>copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
 </ol>
 </section>
 <section id="rules" class="level2">
@@ -267,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Your repo is private. Never make it public or share it, even after the course, unless an assignment says it may be shared.</li>
 <li>Use relative paths (<code>data/prices.csv</code>), never full paths like <code>C:\Users\...</code> or <code>/workspaces/...</code>. Your code must run on the instructor’s machine.</li>
 <li>Don’t commit <code>.venv/</code> or big data files. GitHub rejects files over 100 MB, and your repo’s <code>.gitignore</code> handles the common cases.</li>
-<li>Don’t change <code>pyproject.toml</code> or <code>uv.lock</code>. If you think you need another package, ask on Discussions.</li>
+<li>Don’t change <code>pyproject.toml</code> or <code>uv.lock</code>. If you think you need another package, ask on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</li>
 <li><strong>Asking for help:</strong> see <a href="./setup-faq.html#getting-help">Getting help</a>.</li>
 </ul>
 

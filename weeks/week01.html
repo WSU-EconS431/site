@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f0d9818cb2e32c9f83978a56599e686a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,10 +111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -320,8 +317,8 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="how-a-week-works">How a week works</h3>
 <ol type="1">
 <li><strong>In class,</strong> we work through the week’s lecture notebook, like this one, with live coding, then practice in a short lab.</li>
-<li><strong>A problem set</strong> appears in your GitHub repository, in a folder named for the week (<code>ps02</code> in Week 2, and so on).</li>
-<li><strong>You complete it</strong> in your codespace, push it to GitHub, and paste the commit link into Canvas by the due date.</li>
+<li><strong>A problem set</strong> appears in your GitHub repository on Monday, in a folder named for the week (<code>probset02</code> in Week 2, and so on).</li>
+<li><strong>You complete it</strong> in your codespace, push it to GitHub, and paste the commit link into Canvas by 11:59:59 pm the following Monday.</li>
 </ol>
 <p>Readings come from two free online textbooks by QuantEcon, listed week by week on the <a href="https://wsu-econs431.github.io/site/schedule.html">Schedule</a>.</p>
 </section>
@@ -366,7 +363,7 @@ window.Quarto = {
 <li><strong><a href="https://wsu-econs431.github.io/site/syllabus.html">Syllabus</a>:</strong> the official course policies, grading, and schedule</li>
 <li><strong><a href="https://wsu-econs431.github.io/site/schedule.html">Schedule</a>:</strong> readings and lecture notebooks by week</li>
 <li><strong>Canvas:</strong> due dates, submissions, grades, and announcements</li>
-<li><strong>Discussions on GitHub:</strong> questions about code</li>
+<li><strong><a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions on GitHub</a>:</strong> questions about code</li>
 </ul>
 <p>The rest of this notebook is a first taste of the course: a model you already know, solved, drawn, and changed in Python, and then written up with Markdown and LaTeX.</p>
 </section>
@@ -407,7 +404,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week01_files/figure-html/cell-3-output-1.png" width="511" height="357" class="figure-img"></p>
+<p><img src="week01_files/figure-html/cell-3-output-1.png" width="513" height="362" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -737,7 +734,7 @@ P^* &amp;= \frac{a - c}{b + d} = \frac{100 - 10}{2 + 1} = 30
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week01_files/figure-html/cell-6-output-1.png" width="511" height="380" class="figure-img"></p>
+<p><img src="week01_files/figure-html/cell-6-output-1.png" width="513" height="385" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -773,11 +770,12 @@ P^* &amp;= \frac{a - c}{b + d} = \frac{100 - 10}{2 + 1} = 30
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
-<li>Complete the <a href="../setup.html">Setup guide</a> and PS01.</li>
+<li><strong>Thursday, Lab 1 (lab01):</strong> set up your codespace in class with the <a href="../setup.html">Setup guide</a>.</li>
+<li><strong>Problem Set 1 (probset01)</strong> is in your repo once your codespace is set up. It is due Monday of Week 2 at 11:59:59 pm.</li>
 <li>Read the <a href="https://wsu-econs431.github.io/site/syllabus.html">Syllabus</a>.</li>
 <li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/about_py.html">1. About These Lectures</a>.</li>
-<li>Keep Quarto’s <a href="https://quarto.org/docs/authoring/markdown-basics.html">Markdown Basics</a> page handy. It covers everything in “Writing it up” and more.</li>
-<li>Bring a laptop, Chromebook, or tablet with a keyboard to the second session. We’ll set up codespaces together.</li>
+<li>Keep a Markdown reference handy: the <a href="https://www.markdownguide.org/cheat-sheet/">Markdown Guide cheat sheet</a> for text, lists, links, tables, and code, and GitHub’s page on <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions">writing mathematical expressions</a> for LaTeX math. On the cheat sheet, the <em>basic</em> syntax works everywhere; a few <em>extended</em> items (footnotes, definition lists, highlighting, subscript and superscript) may not show up in a notebook.</li>
+<li>Bring a laptop, Chromebook, or tablet with a keyboard to the second session (Lab 1). We’ll set up codespaces together.</li>
 </ul>
 
 

@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f0d9818cb2e32c9f83978a56599e686a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4a8e11e51424b3d7545b1b9eb43db8f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#steps" id="toc-steps" class="nav-link active" data-scroll-target="#steps">Steps</a></li>
-  <li><a href="#every-problem-set-in-positron" id="toc-every-problem-set-in-positron" class="nav-link" data-scroll-target="#every-problem-set-in-positron">Every problem set in Positron</a></li>
+  <li><a href="#every-problem-set-and-lab-in-positron" id="toc-every-problem-set-and-lab-in-positron" class="nav-link" data-scroll-target="#every-problem-set-and-lab-in-positron">Every problem set and lab in Positron</a></li>
   </ul>
 </nav>
     </div>
@@ -246,14 +246,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 git clone https://github.com/WSU-EconS431/2027sp-&lt;your-username&gt;.git</code></pre>
 <p>The first clone opens a GitHub sign-in window; choose the browser option. Then open the new folder: <strong>File &gt; Open Folder</strong> &gt; <code>EconS431/2027sp-&lt;your-username&gt;</code>.</p></li>
 <li><p><strong>Build the environment.</strong> In a Positron terminal inside your repo, run <code>uv sync</code>. Then click the interpreter name at the top right and choose the Python from <code>.venv</code> (labeled <strong>econs431</strong>). If Positron offers to create an environment, decline: <code>uv sync</code> builds the course one.</p></li>
-<li><p><strong>Check it.</strong> Run <code>uv run python check_setup.py</code>. Every line should start with <code>[OK]</code>. Then open <code>ps01/ps01.ipynb</code>, choose the same <strong>econs431</strong> kernel at the top right of the notebook, complete it, commit, push, and submit the commit link in Canvas.</p></li>
+<li><p><strong>Check it.</strong> Run <code>uv run python check_setup.py</code>. Every line should start with <code>[OK]</code>. Then open <code>lab01/lab01.ipynb</code>, choose the same <strong>econs431</strong> kernel at the top right of the notebook, complete it, commit, and push. Problem Set 1 (<code>probset01</code>) is next.</p></li>
 </ol>
 </section>
-<section id="every-problem-set-in-positron" class="level2">
-<h2 class="anchored" data-anchor-id="every-problem-set-in-positron">Every problem set in Positron</h2>
+<section id="every-problem-set-and-lab-in-positron" class="level2">
+<h2 class="anchored" data-anchor-id="every-problem-set-and-lab-in-positron">Every problem set and lab in Positron</h2>
 <ol type="1">
-<li><strong>Pull</strong> in Positron (Source Control &gt; <strong>…</strong> &gt; Pull). The new <code>psNN/</code> folder appears.</li>
-<li><strong>Work</strong> in <code>psNN/psNN.ipynb</code>, and commit whenever something works.</li>
+<li><strong>Pull</strong> in Positron (Source Control &gt; <strong>…</strong> &gt; Pull). The new <code>probsetNN/</code> or <code>labNN/</code> folder appears (numbered by week).</li>
+<li><strong>Work</strong> in the notebook inside it, and commit whenever something works. For a lab, commit and push before class ends; the steps below are for problem sets.</li>
 <li><strong>Restart &amp; Run All.</strong> If it doesn’t run from top to bottom, it isn’t finished.</li>
 <li><strong>Fill in the AI usage note</strong> at the bottom.</li>
 <li><strong>Push, copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
