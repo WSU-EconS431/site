@@ -3,11 +3,6 @@ title: "Syllabus"
 subtitle: "ECONS 431 Computational Economics · Spring 2027"
 ---
 
-::: {.callout-warning}
-## Draft
-Still to settle before the first day of class: where capstone presentations go (Week 16 falls in finals week). Delete this box once it is in.
-:::
-
 This syllabus is the official statement of course policies. Readings and lecture notebooks are on the [course website's Schedule](https://wsu-econs431.github.io/site/schedule.html); due dates, submissions, and grades are in Canvas.
 
 **Students are responsible for reading and understanding all university-wide policies and resources pertaining to all courses.** They are in the [University Syllabus](https://syllabus.wsu.edu/university-syllabus/).
@@ -102,7 +97,7 @@ Each week has a **lecture notebook** on the course website, which we work throug
 
 **Capstone project.** Teams form in Week 5 and propose a question in Week 7, usually a market-structure comparison, a tax or welfare analysis, or a small general-equilibrium economy, using public data or a calibrated model. Each team checks in during Week 12 and presents in Week 16. The final submission is a team repository with the project notebook, a 1–2 page written summary, and an AI usage disclosure. The presentation includes one AI-generated error the team caught and corrected. Team members may receive different grades if their contributions differ substantially; each member submits a short contribution statement.
 
-**Final exam.** There is no final exam. Capstone presentations take place in Week 16.
+**Final exam.** There is no final exam. Capstone presentations take place during our scheduled final exam period in finals week (Week 16); the time and room will be in Canvas.
 
 ### Letter grades
 
@@ -209,6 +204,6 @@ Topics may shift slightly; any change will be announced in Canvas. PP is Python 
 | 13 | Apr 12–16 | 4 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | Lab 13 (lab13) | Problem Set 13 (probset13) |
 | 14 | Apr 19–23 | 5. Estimation, AI-assisted analysis, and agent-based modeling | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | Lab 14 (lab14) | Problem Set 14 (probset14) |
 | 15 | Apr 26–30 | 5 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | Agent-based model lab (abmlab15) | No problem set; finish the agent-based model lab |
-| 16 | May 3–7 (finals week) | 5 | Capstone presentations and wrap-up | — | None | Capstone presentation, repository, and written summary |
+| 16 | May 3–7 (finals week) | 5 | Capstone presentations, in our final exam period | — | None | Capstone presentation, repository, and written summary |
 
 *This syllabus may be updated during the term; changes will be announced in Canvas, and this page always shows the current version.*
