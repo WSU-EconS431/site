@@ -14,7 +14,7 @@ Computational tools for solving and analyzing economic models: programming in Py
 [Policies](policies.qmd){.btn .btn-outline-secondary}
 :::
 
-**New here?** Set up your codespace with the [Setup guide](setup.qmd) in Thursday's class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas.
+**New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday's class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas.
 
 ## This week and past weeks {#feed}
 
@@ -33,7 +33,7 @@ falls between Weeks 9 and 10.
 - **Thursday: Lab 1 (lab01).** We set up codespaces together. Bring a laptop, Chromebook, or tablet with a keyboard, and follow the [Setup guide](setup.qmd).
 - **Read:** [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html). Keep the [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/) handy.
 - **Problem Set 1 (probset01)** is already in your repo. It's due Monday of Week 2 at 11:59:59 pm.
-- **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then ask in class or on Discussions.
+- **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then ask in class or on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
 ## Where things live
 
@@ -42,6 +42,6 @@ falls between Weeks 9 and 10.
 | Lecture notes, notebooks, readings, setup help | This site |
 | Problem sets, labs, and exams (each appears once it's released) | Your private repo: `WSU-EconS431/2027sp-<your-username>` |
 | Due dates, submissions, grades, announcements | Canvas |
-| Questions about code | Course Discussions on GitHub |
+| Questions about code | [Course Discussions on GitHub](https://github.com/WSU-EconS431/econs431-discussions/discussions) |
 | Syllabus: official policies, grading, and the semester plan | [Syllabus](syllabus.qmd) |
 | AI rules and how to submit work, in brief | [Policies](policies.qmd) |
