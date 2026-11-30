@@ -156,7 +156,7 @@ We are all expected to engage in courteous, respectful discussion, including on 
 | Midterm Part A (paper) and Lab 7's warm-up | Not allowed | — | — |
 | Midterm Part B (codespace) and the rest of Lab 7 | Allowed, with usage note | Allowed | Allowed, with usage note |
 
-**Why the phases:** early on, autocomplete writes the syntax you're there to learn, while a chat assistant explaining an error message teaches it.
+**Why the phases:** "inline autocomplete" here means AI suggestions that appear as gray text while you type (GitHub Copilot's completions). They write code you never asked for, so early on they let you skip the two skills this course is built on: saying clearly what you want the code to do, and reading what comes back. A chat assistant makes you do both. Ordinary code completion, the list of function and variable names that pops up as you type, isn't AI and stays on all term, so you never need to memorize names.
 
 **Labs.** In-class labs follow the rules for their week. Lab 7 is a practice midterm, with a short no-computer warm-up and AI allowed for the rest.
 

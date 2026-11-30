@@ -20,9 +20,10 @@ submit.
 | Midterm Part A (paper) and Lab 7's warm-up | Not allowed | — | — | — |
 | Midterm Part B (codespace) and the rest of Lab 7 | Allowed | Allowed | Allowed | AI usage note at the end |
 
-**Why autocomplete is off at first:** in the first five weeks, autocomplete writes
-the syntax you're supposed to be learning. A chat assistant explaining an error
-message teaches it.
+**Why AI autocomplete is off at first:** Copilot's gray-text suggestions write code
+you never asked for. For the first five weeks we want you to practice saying what you
+want in a chat prompt and reading what comes back. Ordinary code completion (the
+pop-up list of function and variable names) isn't AI and stays on all term.
 
 **Tools:** Microsoft 365 Copilot Chat is free with your WSU login and is the
 course default. GitHub Copilot is free for verified students through GitHub
