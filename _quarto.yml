@@ -22,16 +22,6 @@ website:
         text: Schedule
       - href: syllabus.qmd
         text: Syllabus
-      - href: capstone.qmd
-        text: Capstone
-      - text: Setup
-        menu:
-          - href: setup.qmd
-            text: Setup guide (Codespaces)
-          - href: setup-local.qmd
-            text: Work on your own computer
-          - href: setup-faq.qmd
-            text: Setup FAQ
       - href: policies.qmd
         text: Policies
   page-footer:

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rolling wheat hills of the Palouse at sunset">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4D4D4D"/><stop offset=".45" stop-color="#A60F2D"/><stop offset="1" stop-color="#F2A65A"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".72" cy=".62" r=".35">
+      <stop offset="0" stop-color="#FFE7B0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#sky)"/>
+  <rect width="1200" height="300" fill="url(#sun)"/>
+  <path d="M0 190 C150 140 300 170 450 150 C600 130 750 175 900 150 C1050 125 1130 150 1200 140 V300 H0Z" fill="#7D0B22" opacity=".55"/>
+  <path d="M0 215 C120 175 260 205 400 185 C560 160 700 215 860 190 C1000 168 1110 195 1200 180 V300 H0Z" fill="#C9954A"/>
+  <path d="M0 245 C150 205 280 240 440 222 C600 204 720 250 900 228 C1040 210 1120 232 1200 222 V300 H0Z" fill="#E0B565"/>
+  <path d="M0 275 C200 245 340 272 520 258 C700 244 860 282 1030 262 C1110 254 1160 262 1200 258 V300 H0Z" fill="#8C9A4B"/>
+  <g stroke="#A67C2E" stroke-width="2" opacity=".35" fill="none">
+    <path d="M0 232 C150 196 280 228 440 210"/><path d="M500 214 C640 200 740 238 900 218"/>
+    <path d="M0 258 C200 232 340 256 520 244"/>
+  </g>
+</svg>
