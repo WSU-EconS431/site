@@ -13,7 +13,7 @@ Computational tools for solving and analyzing economic models: programming in Py
 ### Start here
 
 1.  **Set up your codespace** with the [Setup guide](setup.qmd) before the second class session. It runs in your web browser, so there's nothing to install.
-2.  **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then post on Discussions.
+2.  **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then post on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 3.  **Each week**, the [Schedule](schedule.qmd) links that week's readings and lecture notebooks.
 
 ## Where things live
@@ -23,7 +23,7 @@ Computational tools for solving and analyzing economic models: programming in Py
 | Lecture notes, notebooks, readings, setup help | This site |
 | Problem sets, labs, and exams (each appears once it's released) | Your private repo: `WSU-EconS431/2027sp-<your-username>` |
 | Due dates, submissions, grades, announcements | Canvas |
-| Questions about code | Course Discussions on GitHub |
+| Questions about code | [Course Discussions on GitHub](https://github.com/WSU-EconS431/econs431-discussions/discussions) |
 | Syllabus: official policies, grading, and the semester plan | [Syllabus](syllabus.qmd) |
 | AI rules and how to submit work, in brief | [Policies](policies.qmd) |
 

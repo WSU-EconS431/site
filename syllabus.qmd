@@ -34,7 +34,7 @@ This syllabus is the official statement of course policies. Readings and lecture
 | Student (office) hours | Thursday 12-1 in Computer Lab Hulbert 21 and by appointment |
 | Teaching assistant | None |
 
-**Getting help.** Post questions about code in the course Discussions on GitHub, so classmates with the same question see the answer. Use email for anything personal. I answer within one business day, though not usually in the evening before a deadline, so start early.
+**Getting help.** Post questions about code in the [course Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) on GitHub, so classmates with the same question see the answer. Use email for anything personal. I answer within one business day, though not usually in the evening before a deadline, so start early.
 
 ## Materials and costs
 
@@ -136,7 +136,7 @@ Your course work lives in a private GitHub repository that only you and the cour
 
 ## Classroom expectations
 
-We are all expected to engage in courteous, respectful discussion, including on GitHub Discussions. Bring a charged device to every class. Keep phones and unrelated browser tabs away during live coding and labs; it's hard to catch up after missing a few steps. Behavior that disrupts the learning environment may lead to a request to leave class or referral to the appropriate disciplinary process.
+We are all expected to engage in courteous, respectful discussion, including on [GitHub Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions). Bring a charged device to every class. Keep phones and unrelated browser tabs away during live coding and labs; it's hard to catch up after missing a few steps. Behavior that disrupts the learning environment may lead to a request to leave class or referral to the appropriate disciplinary process.
 
 ## Artificial intelligence (AI) policy
 

@@ -23,7 +23,7 @@ the whole output into any help request.
 Check that you accepted your repo invitation (step 2 of the [Setup guide](setup.qmd)),
 and that you're on **your repo's** page: `https://github.com/WSU-EconS431/2027sp-<your-username>`.
 Use the green **Code** button there, then the **Codespaces** tab. If the repo is
-still greyed out, post on Discussions; it's a course setting the instructor can fix.
+still greyed out, post on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions); it's a course setting the instructor can fix.
 
 ### How do I get back to my codespace?
 
@@ -72,7 +72,7 @@ still there. This is why every work session ends with commit and push.
 
 Your two copies changed in different ways. Always pull when you sit down and push
 when you get up. If a pull still fails, don't force anything; post the message on
-Discussions.
+[Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
 ## Your own computer: installing
 
@@ -246,14 +246,14 @@ right away.
 
 ### Post on Discussions
 
-Include all four of these, so someone can help on the first reply:
+Post in the course [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) on GitHub. Include all four of these, so someone can help on the first reply:
 
 1. Where you're working: Codespaces, or your own Windows or Mac computer.
 2. The setup step you were on.
 3. The **exact** error text, copied as text (not a screenshot).
 4. The full output of `uv run python check_setup.py`, if you can run it.
 
-Answering a classmate's setup question counts toward participation.
+Answering a classmate's question is welcome; it helps you both.
 
 ### Ask an AI assistant (with the right context first)
 
