@@ -6,13 +6,9 @@ toc: false
 
 Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.
 
-::: {.home-note}
-**New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Stuck? See the [Setup FAQ](setup-faq.qmd). Due dates, submissions, and grades are in Canvas; questions about code go to [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
-:::
-
 ## This week and past weeks {#feed}
 
-The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released.
+The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released. Questions about code? Ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
 <!--
 To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
@@ -31,6 +27,10 @@ Lab and problem-set buttons link to the repo list; students open their own 2027s
 [Lab 1: setup](setup.qmd){.btn .btn-outline-secondary}
 [Problem Set 1](https://github.com/orgs/WSU-EconS431/repositories){.btn .btn-outline-secondary}
 [Reading: PP 1](https://python-programming.quantecon.org/about_py.html){.btn .btn-outline-secondary}
+:::
+
+::: {.home-note}
+**New here?** Set up GitHub and your codespace with the [Setup guide](setup.qmd) by Thursday (bring a laptop, Chromebook, or tablet with a keyboard). Stuck? See the [Setup FAQ](setup-faq.qmd). Due dates, submissions, and grades are in Canvas.
 :::
 
 - **Tuesday:** course overview and your first look at Python on an economic model.
