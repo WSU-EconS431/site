@@ -1,20 +1,39 @@
 ---
 title: "ECONS 431 Computational Economics"
-subtitle: "Spring Semester 2027"
+subtitle: "Spring Semester 2027 · Tu/Th 10:35–11:50 am · Hulbert 27"
 toc: false
 ---
 
 Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.
 
-## This week
+::: {.home-menu}
+[Schedule](schedule.qmd){.btn .btn-primary}
+[Syllabus](syllabus.qmd){.btn .btn-outline-secondary}
+[Setup guide](setup.qmd){.btn .btn-outline-secondary}
+[Setup FAQ](setup-faq.qmd){.btn .btn-outline-secondary}
+[Policies](policies.qmd){.btn .btn-outline-secondary}
+:::
 
-**Week 1: Course introduction and setup.** Read the [Week 1 notebook](weeks/week01.ipynb) set up your codespace in Thursday's Lab 1 (lab01) with the [Setup guide](setup.qmd), and start Problem Set 1 (probset01), due Monday of Week 2 at 11:59:59 pm.
+**New here?** Set up your codespace with the [Setup guide](setup.qmd) in Thursday's class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas.
 
-### Start here
+## This week and past weeks {#feed}
 
-1.  **Set up your codespace** with the [Setup guide](setup.qmd) before the second class session. It runs in your web browser, so there's nothing to install.
-2.  **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then post on Discussions.
-3.  **Each week**, the [Schedule](schedule.qmd) links that week's readings and lecture notebooks.
+The newest week is at the top. Each week lists what we do in class, what to read, and which problem set is out. Exact due dates are in Canvas.
+
+<!--
+To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
+and change the number, dates, topic, and links. Keep older weeks as they are.
+Week N starts on the Monday shown in schedule.qmd; spring break (Mar 15-19)
+falls between Weeks 9 and 10.
+-->
+
+### Week 1 · Jan 11–15: Course introduction and setup {#week-01}
+
+- **Tuesday:** course overview and your first look at Python on an economic model. Lecture notebook: [Week 1](weeks/week01.ipynb).
+- **Thursday: Lab 1 (lab01).** We set up codespaces together. Bring a laptop, Chromebook, or tablet with a keyboard, and follow the [Setup guide](setup.qmd).
+- **Read:** [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html). Keep the [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/) handy.
+- **Problem Set 1 (probset01)** is already in your repo. It's due Monday of Week 2 at 11:59:59 pm.
+- **Stuck?** Check the [Setup FAQ](setup-faq.qmd), then ask in class or on Discussions.
 
 ## Where things live
 
@@ -26,4 +45,3 @@ Computational tools for solving and analyzing economic models: programming in Py
 | Questions about code | Course Discussions on GitHub |
 | Syllabus: official policies, grading, and the semester plan | [Syllabus](syllabus.qmd) |
 | AI rules and how to submit work, in brief | [Policies](policies.qmd) |
-
