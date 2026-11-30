@@ -78,7 +78,7 @@ repo, with the same Python packages. It starts with these files:
 before you start and push when you stop. Two people editing the same notebook at the same
 time cause merge conflicts that are painful in notebooks, so agree who is editing
 `project.ipynb` at any moment, or work in your own scratch notebook and copy finished pieces
-in. If you need a package that isn't installed, ask on Discussions.
+in. If you need a package that isn't installed, ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
 ## Deliverables
 
