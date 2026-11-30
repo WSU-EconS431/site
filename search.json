@@ -812,6 +812,13 @@
     "text": "Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.\nNew here? Set up GitHub and your codespace with the Setup guide by Thursday’s class of Week 1 (bring a laptop, Chromebook, or tablet with a keyboard). Due dates, submissions, and grades are in Canvas."
   },
   {
+    "objectID": "index.html#feed",
+    "href": "index.html#feed",
+    "title": "ECONS 431 Computational Economics",
+    "section": "This week and past weeks",
+    "text": "This week and past weeks\nThe newest week is at the top. Each week lists what we do in class, what to read, and which problem set is out. Exact due dates are in Canvas.\n\n\nWeek 1 · Jan 11–15: Course introduction and setup\n\nTuesday: course overview and your first look at Python on an economic model. Lecture notebook: Week 1.\nThursday: Lab 1 (lab01). We set up codespaces together. Bring a laptop, Chromebook, or tablet with a keyboard, and follow the Setup guide.\nRead: PP 1. About These Lectures. Keep the Markdown Guide cheat sheet handy.\nProblem Set 1 (probset01) is already in your repo. It’s due Monday of Week 2 at 11:59:59 pm.\nStuck? Check the Setup FAQ, then ask in class or on Discussions."
+  },
+  {
     "objectID": "index.html#where-things-live",
     "href": "index.html#where-things-live",
     "title": "ECONS 431 Computational Economics",
@@ -858,7 +865,7 @@
     "href": "weeks/week03.html#how-much-faster",
     "title": "Week 3: NumPy arrays, vectorization, and plotting",
     "section": "5. How much faster?",
-    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.170 s\nvectorized: 0.0083 s  (20x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
+    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.175 s\nvectorized: 0.0101 s  (17x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
   },
   {
     "objectID": "weeks/week03.html#searching-a-grid",
