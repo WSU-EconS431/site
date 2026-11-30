@@ -141,5 +141,5 @@ Problem sets and labs arrive in your repo as folders numbered by week: Week 4 br
 - Don't commit `.venv/` or big data files. GitHub rejects files over 100 MB, and
   your repo's `.gitignore` handles the common cases.
 - Don't change `pyproject.toml` or `uv.lock`. If you think you need another
-  package, ask on Discussions.
+  package, ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 - **Asking for help:** see [Getting help](setup-faq.qmd#getting-help).

@@ -3,11 +3,6 @@ title: "Syllabus"
 subtitle: "ECONS 431 Computational Economics · Spring 2027"
 ---
 
-::: {.callout-warning}
-## Draft
-Fill in the remaining **[TBD]** items (office hours, the academic integrity sanction, and any break week) and delete this box before the first day of class.
-:::
-
 This syllabus is the official statement of course policies. Readings and lecture notebooks are on the [course website's Schedule](https://wsu-econs431.github.io/site/schedule.html); due dates, submissions, and grades are in Canvas.
 
 **Students are responsible for reading and understanding all university-wide policies and resources pertaining to all courses.** They are in the [University Syllabus](https://syllabus.wsu.edu/university-syllabus/).
@@ -17,7 +12,7 @@ This syllabus is the official statement of course policies. Readings and lecture
 | Item | Details |
 |---|---|
 | Course | ECONS 431 Computational Economics, 3 credits |
-| Term | Spring 2027 |
+| Term | Spring 2027: classes January 11 to April 30; spring break March 15–19; finals week May 3–7 |
 | Meetings | Tuesday & Thursday 10:35-11:50 am, Hulbert 27 [and when notified, Computer Lab Hulbert 21] |
 | Prerequisite | ECONS 301 |
 | Course website | [wsu-econs431.github.io/site](https://wsu-econs431.github.io/site/) |
@@ -26,7 +21,7 @@ This syllabus is the official statement of course policies. Readings and lecture
 
 **Catalog description.** Computational tools for solving a broad range of microeconomic and macroeconomic models from partial and general equilibrium models to dynamic models, growth modeling, neural nets, and portfolio models.
 
-**This offering.** We build models in Python, starting from a supply-and-demand market and ending with an agent-based model. Along the way you'll work with real economic data, solve models numerically, analyze market structure and welfare, and estimate economic relationships. No programming experience is assumed.
+**This offering.** We build models in Python, starting from a supply-and-demand market and ending with an agent-based model. Along the way you'll work with real economic data, solve models numerically, analyze market structure and welfare, and estimate economic relationships. No programming experience is assumed, and you won't be asked to memorize Python commands: you'll learn to write, read, run, check, and adapt code, often with an AI assistant's help, and to explain what it does and what it tells you about the economics.
 
 ## Instructor
 
@@ -39,7 +34,7 @@ This syllabus is the official statement of course policies. Readings and lecture
 | Student (office) hours | Thursday 12-1 in Computer Lab Hulbert 21 and by appointment |
 | Teaching assistant | None |
 
-**Getting help.** Post questions about code in the course Discussions on GitHub, so classmates with the same question see the answer. Use email for anything personal. I answer within one business day, though not usually in the evening before a deadline, so start early.
+**Getting help.** Post questions about code in the [course Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) on GitHub, so classmates with the same question see the answer. Use email for anything personal. I answer within one business day, though not usually in the evening before a deadline, so start early.
 
 ## Materials and costs
 
@@ -89,7 +84,7 @@ Each week has a **lecture notebook** on the course website, which we work throug
 | Component | Weight | Details |
 |---|---|---|
 | Problem sets (Problem Sets 1–14, in folders probset01–probset14) | 35% | Weekly; each ends with an AI usage note. Your lowest score, other than Problem Set 1, is dropped. |
-| Midterm exam | 15% | Week 8, one class session: a short paper part and a computational part in your codespace. Covers Modules 1–3. No AI. |
+| Midterm exam | 15% | Week 8, one class session: a short code-reading part on paper (no devices) and a computational part in your codespace (AI allowed, with a usage note). Covers Modules 1–3. |
 | In-class labs | 10% | Thirteen labs, done during class (in pairs from Week 2); your ten best count, 1% each. |
 | Agent-based model lab | 10% | Week 15, individually or in pairs. |
 | Capstone project | 30% | Teams of 2–3: proposal (5%), progress check-in (5%), final notebook, repository, and written summary (12%), and presentation (8%). |
@@ -98,11 +93,11 @@ Each week has a **lecture notebook** on the course website, which we work throug
 
 **In-class labs.** The second class session of Weeks 1–7 and 9–14 is a lab: thirteen in all, and your best ten count, 1% each. You work in pairs on a short notebook that appears in your repository when the lab starts (one person types and one navigates, and you switch halfway). Each of you commits your own copy, names your partner at the top of the notebook, and pushes before class ends. There is no Canvas submission. Each lab is scored 2 (a real attempt, pushed by the end of class), 1 (partly done), or 0 (nothing pushed, or the notebook untouched). Labs can't be made up; the three dropped labs cover absences. Lab 1 is setting up your codespace and making your first commit, done individually with help from classmates. There is no lab in Week 8 (the midterm), Week 15 (the agent-based model lab, graded separately), or Week 16 (presentations). Week 7's lab is a practice midterm.
 
-**Midterm exam.** The midterm is in Week 8, in one class session, and covers Modules 1–3. Part A (about 20 minutes, about 30% of the exam) is on paper with no devices: predict what code prints, find a bug, choose a method, or interpret a figure. Part B (about 50 minutes, about 70%) is one notebook in your codespace about a single economic scenario: load and summarize data, make a labeled figure, solve for an equilibrium numerically, run one optimization or simulation, and write a short interpretation. In Part B you may use the course website, your own repository, and your own notes. AI tools, messaging, and getting help from other people are not allowed. The notebook is released to your repository when Part B starts and collected when time is up, so commit and push before the end. The Week 7 lab is a full practice run in the same setup. If you have exam accommodations through the [Access Center](https://access.wsu.edu/), send me your letter early so we can arrange the time you need.
+**Midterm exam.** The midterm is on Tuesday of Week 8 (March 2), in one class session, and covers Modules 1–3. The exam is worth 100 points. Part A (30 points, about 20 minutes) is on paper with no devices and no AI. It is code reading only: predict what code prints, find a bug, choose a method, interpret a figure, or check an AI's answer. You won't write code from memory. Part B (70 points, about 50 minutes) is one notebook in your codespace about a single economic scenario, with data generated for you alone. AI assistants, documentation, and the web are allowed, and the notebook ends with the usual AI usage note. Most Part B points go to your predictions, how you check your results, and how you interpret them. Messaging or getting help from other people is not allowed. The notebook is released to your repository when Part B starts; you commit and push at two marked checkpoints, and it is collected when time is up. The Week 7 lab is the practice midterm: a 5-minute warm-up without a computer, then a Part B-style notebook in pairs with AI allowed. If you have exam accommodations through the [Access Center](https://access.wsu.edu/), send me your letter early so we can arrange the time you need.
 
-**Capstone project.** Teams form in Week 5 and propose a question in Week 7, usually a market-structure comparison, a tax or welfare analysis, or a small general-equilibrium economy, using public data or a calibrated model. Each team checks in during Week 12 and presents in Week 16. The final submission is a team repository with the project notebook, a 1–2 page written summary, and an AI usage disclosure. The presentation includes one AI-generated error the team caught and corrected. Team members may receive different grades if their contributions differ substantially; each member submits a short contribution statement.
+**Capstone project.** Teams form in Week 5 and propose a question in Week 7, usually a market-structure comparison, a tax or welfare analysis, or a small general-equilibrium economy, using public data or a calibrated model. Each team checks in during Week 12 and presents in Week 16. The final submission is a team repository with the project notebook, a 1–2 page written summary, and an AI usage disclosure. The presentation includes one AI-generated error the team caught and corrected. Team members may receive different grades if their contributions differ substantially; each member submits a short contribution statement. Requirements, the timeline, and rubrics are on the [Capstone page](capstone.qmd).
 
-**Final exam.** There is no final exam. Capstone presentations take place in Week 16.
+**Final exam.** There is no final exam. Capstone presentations take place during our scheduled final exam period in finals week (Week 16); the time and room will be in Canvas.
 
 ### Letter grades
 
@@ -141,7 +136,7 @@ Your course work lives in a private GitHub repository that only you and the cour
 
 ## Classroom expectations
 
-We are all expected to engage in courteous, respectful discussion, including on GitHub Discussions. Bring a charged device to every class. Keep phones and unrelated browser tabs away during live coding and labs; it's hard to catch up after missing a few steps. Behavior that disrupts the learning environment may lead to a request to leave class or referral to the appropriate disciplinary process.
+We are all expected to engage in courteous, respectful discussion, including on [GitHub Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions). Bring a charged device to every class. Keep phones and unrelated browser tabs away during live coding and labs; it's hard to catch up after missing a few steps. Behavior that disrupts the learning environment may lead to a request to leave class or referral to the appropriate disciplinary process.
 
 ## Artificial intelligence (AI) policy
 
@@ -150,13 +145,17 @@ We are all expected to engage in courteous, respectful discussion, including on 
 | Period | Chat assistants (explain, debug) | Inline autocomplete | Agentic tools that edit and run code for you |
 |---|---|---|---|
 | Weeks 1–5 | Allowed | Off | Not for problem sets |
-| Weeks 6–13 | Allowed | Allowed | Not for problem sets |
+| Weeks 6–13 | Allowed | Allowed | Allowed, documented |
 | Weeks 14–16 and capstone | Allowed | Allowed | Allowed, documented |
-| Midterm and in-class exams | Not allowed | Off | Not allowed |
+| In-class labs | Same rules as that week | Same rules as that week | Same rules as that week |
+| Midterm Part A (paper) and Lab 7's warm-up | Not allowed | — | — |
+| Midterm Part B (codespace) and the rest of Lab 7 | Allowed, with usage note | Allowed | Allowed, with usage note |
 
-**Why the phases:** early on, autocomplete writes the syntax you're there to learn, while a chat assistant explaining an error message teaches it.
+**Why the phases:** "inline autocomplete" here means AI suggestions that appear as gray text while you type (GitHub Copilot's completions). They write code you never asked for, so early on they let you skip the two skills this course is built on: saying clearly what you want the code to do, and reading what comes back. A chat assistant makes you do both. Ordinary code completion, the list of function and variable names that pops up as you type, isn't AI and stays on all term, so you never need to memorize names.
 
-**Disclosure.** Every problem set ends with an AI usage note: the tool, what you asked, what you used and where, and how you checked it. "None" is a fine answer. The capstone requires the same disclosure, plus one AI error your team caught and corrected. Undisclosed AI use, or AI use that breaks the rules above, is a violation of academic integrity (see below).
+**Labs.** In-class labs follow the rules for their week. Lab 7 is a practice midterm, with a short no-computer warm-up and AI allowed for the rest.
+
+**Disclosure.** Every problem set ends with an AI usage note: the tool, what you asked, what you used and where, and how you checked it. "None" is a fine answer. The capstone requires the same disclosure, plus one AI error your team caught and corrected. Using AI where an assignment says not to, or passing off AI output as your own work without disclosing it, is a violation of academic integrity (see below). A thin or unclear usage note is a reason for a conversation, not a violation.
 
 **Spot checks.** Each week a few students, chosen at random, walk me through one cell of their submission for about three minutes. Difficulty explaining your own work is a reason for a closer look at it, not proof of a violation.
 
@@ -166,7 +165,7 @@ We are all expected to engage in courteous, respectful discussion, including on 
 
 You are responsible for reading WSU's [Academic Integrity Policy](https://communitystandards.wsu.edu/policies-and-reporting/academic-integrity-policy/), which is based on [Washington State law](https://apps.leg.wa.gov/wac/default.aspx?cite=504-26-202). If you cheat in your work in this class you will:
 
-- **[TBD: academic sanction. Suggested: receive a zero on the assignment for a first violation; fail the course for a second violation or for any violation on the midterm]**.
+- Receive a zero on the assignment involved. I decide each case on its own assignment, and I treat something as a violation only when the case is clear.
 - Be reported to the [Center for Community Standards](https://communitystandards.wsu.edu/).
 - Have the right to appeal my decision.
 - Not be able to drop the course or withdraw from the course until the appeals process is finished.
@@ -185,25 +184,26 @@ The [University Syllabus](https://syllabus.wsu.edu/university-syllabus/) covers 
 
 ## Course schedule
 
-Topics may shift slightly; any change will be announced in Canvas. PP is Python Programming for Economics and Finance and FC is A First Course in Quantitative Economics with Python. Lecture notebooks for each week are posted on the course website's [Schedule](https://wsu-econs431.github.io/site/schedule.html). **Due dates are in Canvas.** **[TBD: if the term includes a break, note which week it follows.]**
+Topics may shift slightly; any change will be announced in Canvas. PP is Python Programming for Economics and Finance and FC is A First Course in Quantitative Economics with Python. Lecture notebooks for each week are posted on the course website's [Schedule](https://wsu-econs431.github.io/site/schedule.html). **Due dates are in Canvas.** Spring break (March 15–19) falls between Weeks 9 and 10.
 
-| Week | Module | Topic | Readings | Lab (Thursday) | Problem set (released Monday, due the next Monday) |
-|---|---|---|---|---|---|
-| 1 | 1. Python, Git, and AI-assisted coding foundations | Course introduction; why compute in economics; writing in Markdown and LaTeX; setup; AI policy | [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html); References: [Markdown Guide: Cheat Sheet](https://www.markdownguide.org/cheat-sheet/) and [GitHub: Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) | Lab 1 (lab01): set up your codespace | Problem Set 1 (probset01): setup and first commit |
-| 2 | 1 | Python fundamentals I: variables, control flow, functions, debugging | [PP 3. An Introductory Example](https://python-programming.quantecon.org/python_by_example.html); [PP 4. Functions](https://python-programming.quantecon.org/functions.html); [PP 5. Python Essentials](https://python-programming.quantecon.org/python_essentials.html) | Lab 2 (lab02) | Problem Set 2 (probset02) |
-| 3 | 1 | Python fundamentals II: NumPy arrays, vectorization, plotting | [PP 10. NumPy](https://python-programming.quantecon.org/numpy.html); [PP 11. Matplotlib](https://python-programming.quantecon.org/matplotlib.html) | Lab 3 (lab03) | Problem Set 3 (probset03) |
-| 4 | 2. Data handling and visualization | pandas for economic data | [PP 17. Pandas](https://python-programming.quantecon.org/pandas.html) | Lab 4 (lab04) | Problem Set 4 (probset04) |
-| 5 | 2 | Exploratory data analysis and visualization | [FC 2. Long-Run Growth](https://intro.quantecon.org/long_run_growth.html) | Lab 5 (lab05) | Problem Set 5 (probset05); capstone teams formed |
-| 6 | 3. Numerical methods | Root-finding and optimization | [PP 12. SciPy](https://python-programming.quantecon.org/scipy.html) | Lab 6 (lab06) | Problem Set 6 (probset06) |
-| 7 | 3 | Linear algebra and Markov chains | [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html); [FC 40. Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | Lab 7 (lab07): practice midterm | Problem Set 7 (probset07); capstone proposal |
-| 8 | 3 | Randomness and simulation | [FC 10. LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | None (midterm) | Problem Set 8 (probset08): a short review; **midterm exam** |
-| 9 | 4. Microeconomic applications | Consumer theory, computationally | To be posted | Lab 9 (lab09) | Problem Set 9 (probset09) |
-| 10 | 4 | Producer theory, competitive markets, and welfare | To be posted | Lab 10 (lab10) | Problem Set 10 (probset10) |
-| 11 | 4 | Monopoly and price discrimination | To be posted | Lab 11 (lab11) | Problem Set 11 (probset11) |
-| 12 | 4 | Oligopoly and game theory | To be posted | Lab 12 (lab12) | Problem Set 12 (probset12); capstone progress check-in |
-| 13 | 4 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | Lab 13 (lab13) | Problem Set 13 (probset13) |
-| 14 | 5. Estimation, AI-assisted analysis, and agent-based modeling | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | Lab 14 (lab14) | Problem Set 14 (probset14) |
-| 15 | 5 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | Agent-based model lab | Agent-based model lab |
-| 16 | 5 | Capstone presentations and wrap-up | — | None | Capstone presentation, repository, and written summary |
+| Week | Dates | Module | Topic | Readings | Lab (Thursday) | Problem set (released Monday, due the next Monday) |
+|---|---|---|---|---|---|---|
+| 1 | Jan 11–15 | 1. Python, Git, and AI-assisted coding foundations | Course introduction; why compute in economics; writing in Markdown and LaTeX; setup; AI policy | [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html); References: [Markdown Guide: Cheat Sheet](https://www.markdownguide.org/cheat-sheet/) and [GitHub: Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) | Lab 1 (lab01): set up your codespace | Problem Set 1 (probset01): first Python, about you, Markdown and LaTeX |
+| 2 | Jan 18–22 | 1 | Python fundamentals I: variables, control flow, functions, debugging | [PP 3. An Introductory Example](https://python-programming.quantecon.org/python_by_example.html); [PP 4. Functions](https://python-programming.quantecon.org/functions.html); [PP 5. Python Essentials](https://python-programming.quantecon.org/python_essentials.html) | Lab 2 (lab02) | Problem Set 2 (probset02) |
+| 3 | Jan 25–29 | 1 | Python fundamentals II: NumPy arrays, vectorization, plotting | [PP 10. NumPy](https://python-programming.quantecon.org/numpy.html); [PP 11. Matplotlib](https://python-programming.quantecon.org/matplotlib.html) | Lab 3 (lab03) | Problem Set 3 (probset03) |
+| 4 | Feb 1–5 | 2. Data handling and visualization | pandas for economic data | [PP 17. Pandas](https://python-programming.quantecon.org/pandas.html) | Lab 4 (lab04) | Problem Set 4 (probset04) |
+| 5 | Feb 8–12 | 2 | Exploratory data analysis and visualization | [FC 2. Long-Run Growth](https://intro.quantecon.org/long_run_growth.html) | Lab 5 (lab05) | Problem Set 5 (probset05); capstone teams formed |
+| 6 | Feb 15–19 | 3. Numerical methods | Root-finding and optimization | [PP 12. SciPy](https://python-programming.quantecon.org/scipy.html) | Lab 6 (lab06) | Problem Set 6 (probset06) |
+| 7 | Feb 22–26 | 3 | Linear algebra and Markov chains | [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html); [FC 40. Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | Lab 7 (lab07): practice midterm | Problem Set 7 (probset07); capstone proposal |
+| 8 | Mar 1–5 | 3 | Randomness and simulation | [FC 10. LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | None (midterm) | Problem Set 8 (probset08): a short review; **midterm exam** |
+| 9 | Mar 8–12 | 4. Microeconomic applications | Consumer theory, computationally | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) (consumer surplus) | Lab 9 (lab09) | Problem Set 9 (probset09) |
+| — | Mar 15–19 | | **Spring break, no class** | | | |
+| 10 | Mar 22–26 | 4 | Producer theory, competitive markets, and welfare | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) (producer surplus and welfare); [FC 45. Linear Programming](https://intro.quantecon.org/lp_intro.html) (first example) | Lab 10 (lab10) | Problem Set 10 (probset10) |
+| 11 | Mar 29–Apr 2 | 4 | Monopoly and price discrimination | The Week 11 lecture notebook | Lab 11 (lab11) | Problem Set 11 (probset11) |
+| 12 | Apr 5–9 | 4 | Oligopoly and game theory | [FC 26. Dynamics in One Dimension](https://intro.quantecon.org/scalar_dynam.html) (fixed points and stability) | Lab 12 (lab12) | Problem Set 12 (probset12); capstone progress check-in |
+| 13 | Apr 12–16 | 4 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | Lab 13 (lab13) | Problem Set 13 (probset13) |
+| 14 | Apr 19–23 | 5. Estimation, AI-assisted analysis, and agent-based modeling | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | Lab 14 (lab14) | Problem Set 14 (probset14) |
+| 15 | Apr 26–30 | 5 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | Agent-based model lab (abmlab15) | No problem set; finish the agent-based model lab |
+| 16 | May 3–7 (finals week) | 5 | Capstone presentations, in our final exam period | — | None | Capstone presentation, repository, and written summary |
 
 *This syllabus may be updated during the term; changes will be announced in Canvas, and this page always shows the current version.*
