@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9a4d005a58be8fa6a30a639bf0d3afa8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d15c6f10e6b937cb8bd697c2982eea33.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -146,6 +146,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./policies.html"> 
 <span class="menu-text">Policies</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+        <li>
+    <a class="dropdown-item" href="./workflow.html">
+ <span class="dropdown-text">Workflow</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./setup.html">
+ <span class="dropdown-text">Setup</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/WSU-EconS431/econs431-discussions/discussions"> 
 <span class="menu-text">Discussions</span></a>
@@ -163,7 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="3">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -196,7 +211,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>The course’s default is <a href="./setup.html">GitHub Codespaces</a>, which runs in your web browser with nothing to install. This page sets up the same environment on your own laptop instead, so you can work offline and use Positron, a desktop editor. It’s optional, and you can do it any time.</p>
 <p>You can use both. Your repo on GitHub is the same either way: <strong>pull when you sit down, and push when you get up</strong>, whichever computer you’re on.</p>
-<p><strong>Before you start:</strong> finish steps 1 and 2 of the <a href="./setup.html">Setup guide</a> (GitHub account and repo invitation). You’ll also need about 5 GB of free disk space. If you get stuck, see the <a href="./setup-faq.html">Setup FAQ</a>; you can always keep working in Codespaces in the meantime.</p>
+<p><strong>Before you start:</strong> finish steps 1 and 2 of the <a href="./setup.html">Setup guide</a> (GitHub account and repo invitation). You’ll also need about 5 GB of free disk space. If you get stuck, see the <a href="./setup-faq.html">FAQ</a>; you can always keep working in Codespaces in the meantime.</p>
 <section id="steps" class="level2">
 <h2 class="anchored" data-anchor-id="steps">Steps</h2>
 <ol type="1">
@@ -212,7 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>If Positron asks “Would you like Positron to periodically run git fetch?”, click <strong>Yes</strong>. It checks GitHub for new problem sets without changing your files; a small down-arrow count in the status bar means something new is ready to pull.</li>
 <li>The first time you commit, Positron may ask whether to stage all your changes and commit them directly. Click <strong>Yes</strong> (or <strong>Always</strong>).</li>
 <li>The first time you click <strong>Sync Changes</strong>, Positron asks you to confirm pulling and pushing. Click <strong>OK</strong> (or <strong>OK, Don’t Ask Again</strong>).</li>
-<li>If Positron asks you to sign in to GitHub, your browser will show “Authorize Visual-Studio-Code”. That’s expected: Positron is built on VS Code. If Positron then says sign-in failed, see the <a href="./setup-faq.html">Setup FAQ</a>.</li>
+<li>If Positron asks you to sign in to GitHub, your browser will show “Authorize Visual-Studio-Code”. That’s expected: Positron is built on VS Code. If Positron then says sign-in failed, see the <a href="./setup-faq.html">FAQ</a>.</li>
 <li>If Positron offers to turn on an AI assistant or code completions, skip it for now. AI autocomplete stays off through Week 5 (see <a href="./policies.html">Policies</a>).</li>
 </ul></li>
 <li><p><strong>uv</strong>: a free tool that installs Python and the course packages, so everyone’s setup is identical. To install it, open a terminal: in Positron, choose <strong>Terminal &gt; New Terminal</strong> (on Windows this opens PowerShell; on a Mac, a regular terminal). Then paste the command for your system and press Enter:</p>
@@ -244,7 +259,7 @@ git clone https://github.com/WSU-EconS431/2027sp-&lt;your-username&gt;.git</code
 <li><strong>Fill in the AI usage note</strong> at the bottom.</li>
 <li><strong>Push, copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
 </ol>
-<p>The <a href="./setup.html#rules">rules of the road</a> are the same as in Codespaces.</p>
+<p>The <a href="./workflow.html#rules">rules of the road</a> are the same as in Codespaces.</p>
 
 
 </section>
@@ -733,7 +748,7 @@ git clone https://github.com/WSU-EconS431/2027sp-&lt;your-username&gt;.git</code
 <p>ECONS 431 · Washington State University</p>
 </div>   
     <div class="nav-footer-center">
-<p><a href="./setup-faq.html">Setup FAQ</a></p>
+<p><a href="./setup-faq.html">FAQ</a></p>
 </div>
     <div class="nav-footer-right">
 <p>Grades are in Canvas.</p>

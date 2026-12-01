@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9a4d005a58be8fa6a30a639bf0d3afa8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d15c6f10e6b937cb8bd697c2982eea33.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -146,6 +146,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./policies.html"> 
 <span class="menu-text">Policies</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+        <li>
+    <a class="dropdown-item" href="./workflow.html">
+ <span class="dropdown-text">Workflow</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./setup.html">
+ <span class="dropdown-text">Setup</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/WSU-EconS431/econs431-discussions/discussions"> 
 <span class="menu-text">Discussions</span></a>
@@ -163,15 +178,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="3">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#one-time-setup" id="toc-one-time-setup" class="nav-link active" data-scroll-target="#one-time-setup">One-time setup</a></li>
   <li><a href="#student-benefits" id="toc-student-benefits" class="nav-link" data-scroll-target="#student-benefits">Get GitHub student benefits</a></li>
-  <li><a href="#each-time" id="toc-each-time" class="nav-link" data-scroll-target="#each-time">Each time you work</a></li>
-  <li><a href="#every-problem-set-and-lab" id="toc-every-problem-set-and-lab" class="nav-link" data-scroll-target="#every-problem-set-and-lab">Every problem set and lab</a></li>
-  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road</a></li>
+  <li><a href="#first-run" id="toc-first-run" class="nav-link" data-scroll-target="#first-run">Your first workflow run</a></li>
   </ul>
 </nav>
     </div>
@@ -181,6 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Setup guide</h1>
+<p class="subtitle lead">Lab 1: setup and workflow</p>
 </div>
 
 
@@ -197,7 +211,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>You’ll do your coding in <strong>GitHub Codespaces</strong>: the course’s Python setup, running on GitHub’s computers and shown in your web browser. There’s nothing to install, and it works the same on any laptop, a Chromebook, or a campus lab computer. Do steps 1–5 before the second class session. If you get stuck, see the <a href="./setup-faq.html">Setup FAQ</a>.</p>
+<div class="week-buttons">
+<p><a href="./setup-faq.html" class="btn btn-primary">FAQ: problems and fixes</a> <a href="./workflow.html" class="btn btn-outline-secondary">Computing workflow</a></p>
+</div>
+<p>You’ll do your coding in <strong>GitHub Codespaces</strong>: the course’s Python setup, running on GitHub’s computers and shown in your web browser. There’s nothing to install, and it works the same on any laptop, a Chromebook, or a campus lab computer. Do steps 1–5 before the second class session. This is <strong>Lab 1: setup and workflow</strong>. If you get stuck, see the <a href="./setup-faq.html">FAQ</a>.</p>
 <p>Prefer a desktop editor or working offline? You can also <a href="./setup-local.html">work on your own computer</a>. That’s optional, and you can add it any time.</p>
 <p><strong>Before you start:</strong> an internet connection, a current web browser (Chrome, Edge, Firefox, or Safari), and your phone for GitHub’s sign-in codes.</p>
 <section id="one-time-setup" class="level2">
@@ -243,37 +260,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>If you’re turned down,</strong> the email says why, most often a name that doesn’t match or a blurry or undated document. Fix that one thing, then apply again with a new photo.</p>
 <p><strong>Copilot:</strong> once you’re approved, you can turn on Copilot Student from the same Education benefits page. In course codespaces, Copilot’s autocomplete stays off through Week 5 (see <a href="./policies.html">Policies</a>); Copilot Chat is fine to use.</p>
 </section>
-<section id="each-time" class="level2">
-<h2 class="anchored" data-anchor-id="each-time">Each time you work</h2>
-<ul>
-<li><strong>Open your codespace:</strong> your repo’s page &gt; <strong>Code</strong> &gt; <strong>Codespaces</strong> tab &gt; click the codespace that’s already there. Reuse it; don’t create a new one each time.</li>
-<li><strong>Start by pulling:</strong> in Source Control, click <strong>Sync Changes</strong> (or <strong>⋯ &gt; Pull</strong>) so you have any new problem sets.</li>
-<li><strong>Before you leave: commit and push.</strong> Your work is only safe once it’s on GitHub. A codespace you stop using for a few weeks is deleted, and anything not pushed goes with it.</li>
-<li><strong>Then close the tab.</strong> The codespace stops by itself after 30 idle minutes. To stop it right away, go to <a href="https://github.com/codespaces">github.com/codespaces</a>, click <strong>⋯</strong> next to it, and choose <strong>Stop codespace</strong>.</li>
-<li><strong>On a lab or shared computer,</strong> sign out of GitHub when you’re done.</li>
-</ul>
-<p><strong>Your monthly allowance:</strong> your GitHub account includes about 60 hours of codespace time a month, or 90 once your student benefits are approved. That’s plenty for this course if you stop your codespace when you’re done. You can see your usage under <strong>Settings &gt; Billing</strong> on GitHub.</p>
-</section>
-<section id="every-problem-set-and-lab" class="level2">
-<h2 class="anchored" data-anchor-id="every-problem-set-and-lab">Every problem set and lab</h2>
-<p>Problem sets and labs arrive in your repo as folders numbered by week: Week 4 brings <code>probset04/</code> (Problem Set 4) and <code>lab04/</code> (Lab 4). A week without one skips its number.</p>
+<section id="first-run" class="level2">
+<h2 class="anchored" data-anchor-id="first-run">Your first workflow run</h2>
+<p>The second half of Lab 1 is the routine you’ll use every week. Once your codespace is open and the setup steps above are done:</p>
 <ol type="1">
-<li><strong>Pull</strong> (Source Control &gt; <strong>Sync Changes</strong>). The new <code>probsetNN/</code> or <code>labNN/</code> folder appears.</li>
-<li><strong>Work</strong> in the notebook inside it (<code>probsetNN/probsetNN.ipynb</code> or <code>labNN/labNN.ipynb</code>), and commit whenever something works.</li>
-<li><strong>Labs:</strong> commit and push (Sync Changes) before class ends. There is nothing to submit in Canvas.</li>
-<li><strong>Problem sets:</strong> click <strong>Restart</strong>, then <strong>Run All</strong>. If it doesn’t run from top to bottom, it isn’t finished. Fill in the <strong>AI usage note</strong> at the bottom.</li>
-<li><strong>Problem sets:</strong> commit, push (Sync Changes), <strong>copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
+<li><strong>Pull:</strong> in Source Control, click <strong>Sync Changes</strong>.</li>
+<li><strong>Work:</strong> open the Lab 1 (<code>lab01</code>) notebook in your repo and tick the checklist.</li>
+<li><strong>Commit and push:</strong> commit your change with a short message, then click <strong>Sync Changes</strong> again.</li>
+<li><strong>Close up:</strong> close the browser tab. The codespace stops by itself after 30 idle minutes.</li>
 </ol>
-</section>
-<section id="rules" class="level2">
-<h2 class="anchored" data-anchor-id="rules">Rules of the road</h2>
-<ul>
-<li>Your repo is private. Never make it public or share it, even after the course, unless an assignment says it may be shared.</li>
-<li>Use relative paths (<code>data/prices.csv</code>), never full paths like <code>C:\Users\...</code> or <code>/workspaces/...</code>. Your code must run on the instructor’s machine.</li>
-<li>Don’t commit <code>.venv/</code> or big data files. GitHub rejects files over 100 MB, and your repo’s <code>.gitignore</code> handles the common cases.</li>
-<li>Don’t change <code>pyproject.toml</code> or <code>uv.lock</code>. If you think you need another package, ask on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</li>
-<li><strong>Asking for help:</strong> see <a href="./setup-faq.html#getting-help">Getting help</a>.</li>
-</ul>
+<p>The full routine, including how to hand in problem sets, is on the <a href="./workflow.html">Computing workflow</a> page. Keep it handy.</p>
 
 
 </section>
@@ -762,7 +758,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>ECONS 431 · Washington State University</p>
 </div>   
     <div class="nav-footer-center">
-<p><a href="./setup-faq.html">Setup FAQ</a></p>
+<p><a href="./setup-faq.html">FAQ</a></p>
 </div>
     <div class="nav-footer-right">
 <p>Grades are in Canvas.</p>
