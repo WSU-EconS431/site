@@ -1,0 +1,76 @@
+---
+title: "LaTeX guide"
+subtitle: "Writing math in Markdown cells"
+toc: true
+---
+
+::: {.week-buttons}
+[Markdown guide](writing-markdown.qmd){.btn .btn-primary}
+[GitHub: writing math](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions){.btn .btn-outline-secondary target="_blank" rel="noopener"}
+:::
+
+**LaTeX** is the notation economists, journals, and textbooks use for math. In this course
+you use it inside [Markdown](writing-markdown.qmd) cells. This page collects what the
+Week 1 notebook introduced, in one place.
+
+## Inline and display math
+
+Put math between dollar signs. Single dollar signs give **inline** math, inside a
+sentence. Double dollar signs give **display** math, centered on its own line.
+
+```markdown
+Demand is $Q_d = a - bP$, so the choke price is $a/b$. The equilibrium price is
+
+$$
+P^* = \frac{a - c}{b + d}.
+$$
+```
+
+renders as:
+
+> Demand is $Q_d = a - bP$, so the choke price is $a/b$. The equilibrium price is
+>
+> $$
+> P^* = \frac{a - c}{b + d}.
+> $$
+
+## Symbols you'll use
+
+These cover most of what you'll write this semester:
+
+| You type | You get | Notes |
+|---|---|---|
+| `Q_d`, `Q_{d,i}` | $Q_d$, $Q_{d,i}$ | subscript; braces around anything longer than one character |
+| `P^*`, `x^{10}` | $P^*$, $x^{10}$ | superscript; `x^10` gives $x^10$ |
+| `\frac{a - c}{b + d}` | $\frac{a - c}{b + d}$ | fraction: `\frac{top}{bottom}` |
+| `\alpha`, `\beta`, `\varepsilon`, `\pi`, `\Delta` | $\alpha$, $\beta$, $\varepsilon$, $\pi$, $\Delta$ | Greek letters; capitalize for capitals |
+| `a \cdot b`, `a \times b` | $a \cdot b$, $a \times b$ | multiplication |
+| `\le`, `\ge`, `\ne`, `\approx` | $\le$, $\ge$, $\ne$, $\approx$ | comparisons |
+| `\sqrt{x}`, `e^{-rt}`, `\ln x` | $\sqrt{x}$, $e^{-rt}$, $\ln x$ | roots, exponentials, logs |
+| `\sum_{i=1}^{n} q_i` | $\sum_{i=1}^{n} q_i$ | sums |
+| `\int_0^{Q^*} P(q)\,dq` | $\int_0^{Q^*} P(q)\,dq$ | integrals; `\,` adds a thin space |
+| `\frac{\partial \pi}{\partial q}` | $\frac{\partial \pi}{\partial q}$ | partial derivatives |
+| `\max_{q}\ \pi(q)` | $\max_{q}\ \pi(q)$ | optimization; `\ ` adds a space |
+| `\text{CS}` | $\text{CS}$ | words inside math |
+
+## Five mistakes that break math {#mistakes}
+
+1. **Dollar signs that mean money.** Write `\$12.50`. Some viewers turn the words between two unescaped dollar signs into math.
+2. **Missing braces.** `x^10` gives $x^10$; write `x^{10}`. The same goes for subscripts: `Q_{d1}`.
+3. **Spaces just inside the dollar signs.** Write `$P^*$`, not `$ P^* $`. Some editors forgive the spaces; the course website doesn't.
+4. **Blank lines inside display math.** Everything between the opening `$$` and the closing `$$` must be one block with no empty lines.
+5. **Unmatched braces or misspelled commands**, such as `\frac{a}{b` or `\aplha`. The equation shows up as raw text or a red error message. Read it like a traceback: find the first brace or command that doesn't match.
+
+## AI help
+
+Copilot Chat writes LaTeX well. Describe the equation in words ("consumer surplus as the
+integral from 0 to Q-star of inverse demand minus the price") and paste the result into
+a Markdown cell. Then render it and check every symbol, sign, and fraction against what
+you meant: an equation that renders isn't necessarily the right equation.
+
+## Official reference
+
+[GitHub: Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
+covers the same math syntax as it appears on GitHub.
+
+Stuck on a rendering problem? Check the [FAQ](setup-faq.qmd#notebooks).

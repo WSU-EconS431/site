@@ -1,0 +1,72 @@
+---
+title: "Markdown guide"
+subtitle: "Formatting text in notebooks, READMEs, and GitHub"
+toc: true
+---
+
+::: {.week-buttons}
+[LaTeX guide](writing-latex.qmd){.btn .btn-primary}
+[Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/){.btn .btn-outline-secondary target="_blank" rel="noopener"}
+:::
+
+Code computes an answer; the text around it says what the answer means. In a notebook,
+**Markdown cells** hold that text: headings, lists, tables, links, and (with
+[LaTeX](writing-latex.qmd)) equations. Every problem set asks you to explain results in
+Markdown cells, and that text is what gets read and graded. This page collects what the
+Week 1 notebook introduced, in one place.
+
+## Markdown cells in your codespace
+
+- Add one with the **+ Markdown** button that appears when you hover between cells.
+- To switch a cell's type, click to the left of it (so it's selected but you aren't typing in it), then press **M** for Markdown or **Y** for code.
+- Press **Shift+Enter** to render a Markdown cell. Double-click it to edit again.
+
+## The basics
+
+| You type | You get |
+|---|---|
+| `# Title`, `## Section`, `### Subsection` | headings, largest to smallest |
+| `*italic*` and `**bold**` | *italic* and **bold** |
+| `- item` or `1. item`, one per line | a bulleted or numbered list |
+| `[QuantEcon](https://quantecon.org)` | a link: [QuantEcon](https://quantecon.org) |
+| `` `p_star` `` | code: `p_star` |
+| `![Market diagram](market.png)` | an image saved next to the notebook (Week 3 shows how to save one) |
+| a blank line | a new paragraph |
+
+**Blank lines matter.** Put one before every list, heading, table, and display equation.
+Without it, Markdown can run them into the paragraph above. A single line break inside a
+paragraph is ignored, so you can wrap long lines however you like.
+
+## Tables
+
+Tables use pipes and dashes. A colon on the right of the dashes right-aligns a column,
+which suits numbers:
+
+```markdown
+| Demand intercept $a$ | Price $P^*$ | Quantity $Q^*$ |
+|---:|---:|---:|
+| 90  | 26.67 | 36.67 |
+| 100 | 30.00 | 40.00 |
+| 110 | 33.33 | 43.33 |
+```
+
+| Demand intercept $a$ | Price $P^*$ | Quantity $Q^*$ |
+|---:|---:|---:|
+| 90  | 26.67 | 36.67 |
+| 100 | 30.00 | 40.00 |
+| 110 | 33.33 | 43.33 |
+
+Don't type tables of results by hand. pandas will write the Markdown for you, ready to
+paste into a Markdown cell (see the "Writing it up" section of the
+[Week 1 notebook](weeks/week01.ipynb)).
+
+## Math
+
+Equations go between dollar signs, using LaTeX. See the [LaTeX guide](writing-latex.qmd).
+
+## Official references
+
+- [Markdown Guide: Cheat Sheet](https://www.markdownguide.org/cheat-sheet/) covers text, lists, links, tables, and code. The *basic* syntax works everywhere; a few *extended* items (footnotes, definition lists, highlighting, subscript and superscript) may not show up in a notebook.
+- [GitHub: Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for how Markdown looks on GitHub, such as in a repo's README.
+
+Stuck on a rendering problem? Check the [FAQ](setup-faq.qmd#notebooks).

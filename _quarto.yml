@@ -33,6 +33,10 @@ website:
             text: Workflow
           - href: setup.qmd
             text: Setup
+          - href: writing-markdown.qmd
+            text: Markdown
+          - href: writing-latex.qmd
+            text: LaTeX
       - href: https://github.com/WSU-EconS431/econs431-discussions/discussions
         text: Discussions
   page-footer:
