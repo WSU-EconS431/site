@@ -3,8 +3,13 @@ title: "FAQ: setup and workflow"
 subtitle: "ECONS 431 Computational Economics"
 toc: true
 toc-depth: 3
-toc-expand: 3
+toc-expand: false
 toc-title: "Jump to a question"
+format:
+  html:
+    include-after-body:
+      - text: |
+          <script src="toc-collapse.js"></script>
 ---
 
 Start here when setup goes wrong. Most problems are one of the cases below.

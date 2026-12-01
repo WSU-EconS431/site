@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - toc-collapse.js
 
 # Run notebook code when rendering (with the course environment, via `uv run`),
 # but re-run a notebook only when its source changes. Results are stored in
