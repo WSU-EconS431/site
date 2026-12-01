@@ -236,6 +236,14 @@ its first line, then save and close the tab.
 Double-click the checklist cell to edit it, change `[ ]` to `[x]`, then press
 **Shift+Enter**.
 
+### My Markdown cell shows raw text, or my equation shows red or plain text
+
+Press **Shift+Enter** to render the cell. If it still looks wrong, the cause is
+usually one of a few things: a missing blank line before a list, heading, table,
+or display equation; a missing brace in something like `x^{10}`; or a space just
+inside the dollar signs. See the [Markdown guide](writing-markdown.qmd) and the
+[LaTeX guide, "Five mistakes that break math"](writing-latex.qmd#mistakes).
+
 ### The kernel is named "econs431" (or ".venv"). Is that right?
 
 Yes. Positron labels the course environment **econs431**; Codespaces shows it as

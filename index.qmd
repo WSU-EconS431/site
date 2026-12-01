@@ -42,4 +42,4 @@ repository list, which shows only that student's own repo. Lab 1 links to the se
 - **Tuesday:** course overview and your first look at Python on an economic model.
 - **Thursday:** Lab 1. We set up codespaces together in class and practice the weekly workflow. Guides: [Setup](setup.qmd) and [Workflow](workflow.qmd).
 - **Problem Set 1** is already in your repo (folder `probset01`). Due Monday of Week 2 at 11:59:59 pm.
-- Keep the [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/) handy.
+- Keep the [Markdown](writing-markdown.qmd) and [LaTeX](writing-latex.qmd) guides handy (Guides menu).
