@@ -51,6 +51,12 @@ blockquote { border-left: .25rem solid $wsu-crimson; }
 #TOC .nav-link, .sidebar nav[role=doc-toc] ul > li > a { padding-top: .25rem; padding-bottom: .25rem; }
 #TOC > ul > li > a, .sidebar nav[role=doc-toc] > ul > li > a { font-weight: 600; color: $wsu-gray; }
 #TOC h2, nav[role=doc-toc] h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid $wsu-crimson; }
-// Keep every level of the FAQ contents list open, not only the section being read.
-#TOC .collapse:not(.show) { display: block; }
+// Collapsible contents list: question lists stay closed until you click the arrow
+// (or scroll into that section). Arrows are added by toc-collapse.js.
 #TOC ul ul { font-size: .85rem; }
+#TOC li > ul.collapse:not(.show) { display: none; }
+#TOC > ul > li { position: relative; }
+#TOC > ul > li > a { padding-left: 1.4rem; }
+#TOC .toc-caret { cursor: pointer; position: absolute; left: .35rem; top: .3rem; z-index: 2;
+  width: 1rem; color: $wsu-crimson; user-select: none; font-size: .8rem; line-height: 1.4; }
+#TOC .toc-caret:hover { color: $wsu-crimson-dark; }
