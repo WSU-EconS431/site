@@ -60,3 +60,6 @@ blockquote { border-left: .25rem solid $wsu-crimson; }
 #TOC .toc-caret { cursor: pointer; position: absolute; left: .35rem; top: .3rem; z-index: 2;
   width: 1rem; color: $wsu-crimson; user-select: none; font-size: .8rem; line-height: 1.4; }
 #TOC .toc-caret:hover { color: $wsu-crimson-dark; }
+.repo-user-box { margin: .5rem 0 1rem; font-size: .95rem; }
+.repo-user-box p { margin: 0; }
+.repo-user-box input { border: 1px solid $wsu-gray-mid; border-radius: .25rem; padding: .2rem .5rem; }

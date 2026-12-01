@@ -2,6 +2,11 @@
 title: "ECONS 431 Computational Economics"
 subtitle: "Spring Semester 2027 · Tu/Th 10:35–11:50 am · Hulbert 27"
 toc: false
+format:
+  html:
+    include-after-body:
+      - text: |
+          <script src="repo-links.js"></script>
 ---
 
 Computational tools for solving and analyzing economic models: programming in Python, working with economic data, numerical methods, microeconomic applications, estimation, and agent-based modeling.
@@ -10,23 +15,31 @@ Computational tools for solving and analyzing economic models: programming in Py
 
 The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released. Questions about code? Ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
+::: {#repo-user-box .repo-user-box}
+**Your GitHub username:** <input id="repo-user" type="text" size="18" placeholder="e.g. octocat" aria-label="Your GitHub username"> <button id="repo-user-save" type="button" class="btn btn-sm btn-outline-secondary">Save</button> <span id="repo-user-msg"></span>
+:::
+
 <!--
 To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
 and change the number, dates, topic, and links. Keep older weeks as they are.
 Weeks with no lab or problem set simply omit that button (e.g. no Lab 8).
 Week N starts on the Monday shown in schedule.qmd; spring break (Mar 15-19)
 falls between Weeks 9 and 10.
-Buttons: use .btn-primary for the class notebook, .btn-outline-secondary for the rest.
-Lab and problem-set buttons link to the repo list; students open their own 2027sp-<username> repo.
+Buttons: all four use .btn-primary (crimson), and every button opens in a new tab:
+add target="_blank" rel="noopener" inside the braces.
+Lab and problem-set buttons that live in a student repo carry data-repo-path="probsetNN" (or
+"labNN"). repo-links.js points them at https://github.com/WSU-EconS431/2027sp-<username>/tree/main/<path>
+once the student saves a username above; until then they open the org's repository list,
+which shows only that student's own repo. Lab 1 links to the setup guide, so it has no data-repo-path.
 -->
 
 ### Week 1 · Jan 11–15: Course introduction and setup {#week-01}
 
 ::: {.week-buttons}
-[Class notebook 1](weeks/week01.ipynb){.btn .btn-primary}
-[Lab 1: setup & workflow](setup.qmd){.btn .btn-outline-secondary}
-[Problem Set 1](https://github.com/orgs/WSU-EconS431/repositories){.btn .btn-outline-secondary}
-[Reading: PP 1](https://python-programming.quantecon.org/about_py.html){.btn .btn-outline-secondary}
+[Class notebook 1](weeks/week01.ipynb){.btn .btn-primary target="_blank" rel="noopener"}
+[Lab 1: setup & workflow](setup.qmd){.btn .btn-primary target="_blank" rel="noopener"}
+[Problem Set 1](https://github.com/orgs/WSU-EconS431/repositories){.btn .btn-primary target="_blank" rel="noopener" data-repo-path="probset01"}
+[Reading: PP 1](https://python-programming.quantecon.org/about_py.html){.btn .btn-primary target="_blank" rel="noopener"}
 :::
 
 - **Tuesday:** course overview and your first look at Python on an economic model.
