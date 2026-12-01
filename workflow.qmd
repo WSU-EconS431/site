@@ -1,0 +1,62 @@
+---
+title: "Computing workflow"
+subtitle: "How you work in your codespace, week after week"
+toc: true
+---
+
+::: {.week-buttons}
+[FAQ: problems and fixes](setup-faq.qmd){.btn .btn-primary}
+[Setup guide](setup.qmd){.btn .btn-outline-secondary}
+:::
+
+This is your reference for the routine you'll repeat all semester: opening your
+codespace, getting new problem sets and labs, saving your work to GitHub, and handing
+it in. You practice it once in Lab 1 (see the end of the [Setup guide](setup.qmd)).
+If something goes wrong, check the [FAQ](setup-faq.qmd).
+
+## Each time you work {#each-time}
+
+- **Open your codespace:** your repo's page > **Code** > **Codespaces** tab >
+  click the codespace that's already there. Reuse it; don't create a new one
+  each time.
+- **Start by pulling:** in Source Control, click **Sync Changes** (or **⋯ > Pull**)
+  so you have any new problem sets.
+- **Before you leave: commit and push.** Your work is only safe once it's on
+  GitHub. A codespace you stop using for a few weeks is deleted, and anything
+  not pushed goes with it.
+- **Then close the tab.** The codespace stops by itself after 30 idle minutes.
+  To stop it right away, go to [github.com/codespaces](https://github.com/codespaces),
+  click **⋯** next to it, and choose **Stop codespace**.
+- **On a lab or shared computer,** sign out of GitHub when you're done.
+
+**Your monthly allowance:** your GitHub account includes about 60 hours of
+codespace time a month, or 90 once your student benefits are approved. That's
+plenty for this course if you stop your codespace when you're done. You can see
+your usage under **Settings > Billing** on GitHub.
+
+## Every problem set and lab
+
+Problem sets and labs arrive in your repo as folders numbered by week: Week 4 brings
+`probset04/` (Problem Set 4) and `lab04/` (Lab 4). A week without one skips its number.
+
+1. **Pull** (Source Control > **Sync Changes**). The new `probsetNN/` or `labNN/` folder appears.
+2. **Work** in the notebook inside it (`probsetNN/probsetNN.ipynb` or `labNN/labNN.ipynb`),
+   and commit whenever something works.
+3. **Labs:** commit and push (Sync Changes) before class ends. There is nothing to
+   submit in Canvas.
+4. **Problem sets:** click **Restart**, then **Run All**. If it doesn't run from top to
+   bottom, it isn't finished. Fill in the **AI usage note** at the bottom.
+5. **Problem sets:** commit, push (Sync Changes), **copy the commit URL** from GitHub,
+   and **paste it into Canvas** before the deadline.
+
+## Rules of the road {#rules}
+
+- Your repo is private. Never make it public or share it, even after the course,
+  unless an assignment says it may be shared.
+- Use relative paths (`data/prices.csv`), never full paths like `C:\Users\...`
+  or `/workspaces/...`. Your code must run on the instructor's machine.
+- Don't commit `.venv/` or big data files. GitHub rejects files over 100 MB, and
+  your repo's `.gitignore` handles the common cases.
+- Don't change `pyproject.toml` or `uv.lock`. If you think you need another
+  package, ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
+- **Asking for help:** see [Getting help](setup-faq.qmd#getting-help).
