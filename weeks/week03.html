@@ -188,6 +188,14 @@ window.Quarto = {
     <a class="dropdown-item" href="../setup.html">
  <span class="dropdown-text">Setup</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../writing-markdown.html">
+ <span class="dropdown-text">Markdown</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../writing-latex.html">
+ <span class="dropdown-text">LaTeX</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -463,8 +471,8 @@ How many: 4</code></pre>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"vectorized: </span><span class="sc">{</span>t_vec<span class="sc">:.4f}</span><span class="ss"> s  (</span><span class="sc">{</span>t_loop <span class="op">/</span> t_vec<span class="sc">:.0f}</span><span class="ss">x faster)"</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same answer:"</span>, np.isclose(total, total_vec))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>loop:       0.250 s
-vectorized: 0.0157 s  (16x faster)
+<pre><code>loop:       0.187 s
+vectorized: 0.0099 s  (19x faster)
 same answer: True</code></pre>
 </div>
 </div>
