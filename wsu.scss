@@ -46,6 +46,11 @@ blockquote { border-left: .25rem solid $wsu-crimson; }
 .week-buttons .btn { white-space: nowrap; }
 .btn-outline-secondary { color: $wsu-gray; border-color: $wsu-gray-mid; }
 .btn-outline-secondary:hover { background-color: $wsu-gray-light; color: $wsu-crimson; border-color: $wsu-gray; }
-.home-note { background: $wsu-gray-light; border-left: .25rem solid $wsu-crimson;
-  padding: .6rem 1rem; margin: 1rem 0 1.5rem; border-radius: .25rem; }
-.home-note p { margin: 0; }
+// Table of contents: more prominent for long reference pages (FAQ, workflow).
+#TOC, .sidebar nav[role=doc-toc] { font-size: .95rem; }
+#TOC .nav-link, .sidebar nav[role=doc-toc] ul > li > a { padding-top: .25rem; padding-bottom: .25rem; }
+#TOC > ul > li > a, .sidebar nav[role=doc-toc] > ul > li > a { font-weight: 600; color: $wsu-gray; }
+#TOC h2, nav[role=doc-toc] h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid $wsu-crimson; }
+// Keep every level of the FAQ contents list open, not only the section being read.
+#TOC .collapse:not(.show) { display: block; }
+#TOC ul ul { font-size: .85rem; }

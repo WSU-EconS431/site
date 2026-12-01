@@ -1,7 +1,10 @@
 ---
-title: "Setup FAQ"
+title: "FAQ: setup and workflow"
 subtitle: "ECONS 431 Computational Economics"
 toc: true
+toc-depth: 3
+toc-expand: 3
+toc-title: "Jump to a question"
 ---
 
 Start here when setup goes wrong. Most problems are one of the cases below.

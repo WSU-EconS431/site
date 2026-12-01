@@ -24,13 +24,19 @@ website:
         text: Syllabus
       - href: policies.qmd
         text: Policies
+      - text: Guides
+        menu:
+          - href: workflow.qmd
+            text: Workflow
+          - href: setup.qmd
+            text: Setup
       - href: https://github.com/WSU-EconS431/econs431-discussions/discussions
         text: Discussions
   page-footer:
     background: "#4D4D4D"
     border: false
     left: "ECONS 431 · Washington State University"
-    center: "[Setup FAQ](setup-faq.qmd)"
+    center: "[FAQ](setup-faq.qmd)"
     right: "Grades are in Canvas."
 
 format:
@@ -38,5 +44,8 @@ format:
     theme: [cosmo, wsu.scss]
     css: footer.css
     toc: true
+    toc-depth: 3
+    toc-expand: 3
+    toc-title: "On this page"
     code-copy: true
     code-overflow: wrap

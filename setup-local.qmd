@@ -12,7 +12,7 @@ sit down, and push when you get up**, whichever computer you're on.
 
 **Before you start:** finish steps 1 and 2 of the [Setup guide](setup.qmd)
 (GitHub account and repo invitation). You'll also need about 5 GB of free disk
-space. If you get stuck, see the [Setup FAQ](setup-faq.qmd); you can always keep
+space. If you get stuck, see the [FAQ](setup-faq.qmd); you can always keep
 working in Codespaces in the meantime.
 
 ## Steps
@@ -28,7 +28,7 @@ working in Codespaces in the meantime.
    - If Positron asks "Would you like Positron to periodically run git fetch?", click **Yes**. It checks GitHub for new problem sets without changing your files; a small down-arrow count in the status bar means something new is ready to pull.
    - The first time you commit, Positron may ask whether to stage all your changes and commit them directly. Click **Yes** (or **Always**).
    - The first time you click **Sync Changes**, Positron asks you to confirm pulling and pushing. Click **OK** (or **OK, Don't Ask Again**).
-   - If Positron asks you to sign in to GitHub, your browser will show "Authorize Visual-Studio-Code". That's expected: Positron is built on VS Code. If Positron then says sign-in failed, see the [Setup FAQ](setup-faq.qmd).
+   - If Positron asks you to sign in to GitHub, your browser will show "Authorize Visual-Studio-Code". That's expected: Positron is built on VS Code. If Positron then says sign-in failed, see the [FAQ](setup-faq.qmd).
    - If Positron offers to turn on an AI assistant or code completions, skip it for now. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)).
 
 3. **uv**: a free tool that installs Python and the course packages, so everyone's setup is identical. To install it, open a terminal: in Positron, choose **Terminal > New Terminal** (on Windows this opens PowerShell; on a Mac, a regular terminal). Then paste the command for your system and press Enter:
@@ -89,4 +89,4 @@ working in Codespaces in the meantime.
 5. **Push, copy the commit URL** from GitHub, and **paste it into Canvas** before
    the deadline.
 
-The [rules of the road](setup.qmd#rules) are the same as in Codespaces.
+The [rules of the road](workflow.qmd#rules) are the same as in Codespaces.

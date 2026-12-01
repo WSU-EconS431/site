@@ -1,12 +1,19 @@
 ---
 title: "Setup guide"
+subtitle: "Lab 1: setup and workflow"
+toc: true
 ---
+
+::: {.week-buttons}
+[FAQ: problems and fixes](setup-faq.qmd){.btn .btn-primary}
+[Computing workflow](workflow.qmd){.btn .btn-outline-secondary}
+:::
 
 You'll do your coding in **GitHub Codespaces**: the course's Python setup, running
 on GitHub's computers and shown in your web browser. There's nothing to install,
 and it works the same on any laptop, a Chromebook, or a campus lab computer.
-Do steps 1–5 before the second class session. If you get stuck, see the
-[Setup FAQ](setup-faq.qmd).
+Do steps 1–5 before the second class session. This is **Lab 1: setup and workflow**.
+If you get stuck, see the [FAQ](setup-faq.qmd).
 
 Prefer a desktop editor or working offline? You can also
 [work on your own computer](setup-local.qmd). That's optional, and you can add it
@@ -97,49 +104,16 @@ blurry or undated document. Fix that one thing, then apply again with a new phot
 benefits page. In course codespaces, Copilot's autocomplete stays off through Week 5
 (see [Policies](policies.qmd)); Copilot Chat is fine to use.
 
-## Each time you work {#each-time}
+## Your first workflow run {#first-run}
 
-- **Open your codespace:** your repo's page > **Code** > **Codespaces** tab >
-  click the codespace that's already there. Reuse it; don't create a new one
-  each time.
-- **Start by pulling:** in Source Control, click **Sync Changes** (or **⋯ > Pull**)
-  so you have any new problem sets.
-- **Before you leave: commit and push.** Your work is only safe once it's on
-  GitHub. A codespace you stop using for a few weeks is deleted, and anything
-  not pushed goes with it.
-- **Then close the tab.** The codespace stops by itself after 30 idle minutes.
-  To stop it right away, go to [github.com/codespaces](https://github.com/codespaces),
-  click **⋯** next to it, and choose **Stop codespace**.
-- **On a lab or shared computer,** sign out of GitHub when you're done.
+The second half of Lab 1 is the routine you'll use every week. Once your codespace is
+open and the setup steps above are done:
 
-**Your monthly allowance:** your GitHub account includes about 60 hours of
-codespace time a month, or 90 once your student benefits are approved. That's
-plenty for this course if you stop your codespace when you're done. You can see
-your usage under **Settings > Billing** on GitHub.
+1. **Pull:** in Source Control, click **Sync Changes**.
+2. **Work:** open the Lab 1 (`lab01`) notebook in your repo and tick the checklist.
+3. **Commit and push:** commit your change with a short message, then click
+   **Sync Changes** again.
+4. **Close up:** close the browser tab. The codespace stops by itself after 30 idle minutes.
 
-## Every problem set and lab
-
-Problem sets and labs arrive in your repo as folders numbered by week: Week 4 brings
-`probset04/` (Problem Set 4) and `lab04/` (Lab 4). A week without one skips its number.
-
-1. **Pull** (Source Control > **Sync Changes**). The new `probsetNN/` or `labNN/` folder appears.
-2. **Work** in the notebook inside it (`probsetNN/probsetNN.ipynb` or `labNN/labNN.ipynb`),
-   and commit whenever something works.
-3. **Labs:** commit and push (Sync Changes) before class ends. There is nothing to
-   submit in Canvas.
-4. **Problem sets:** click **Restart**, then **Run All**. If it doesn't run from top to
-   bottom, it isn't finished. Fill in the **AI usage note** at the bottom.
-5. **Problem sets:** commit, push (Sync Changes), **copy the commit URL** from GitHub,
-   and **paste it into Canvas** before the deadline.
-
-## Rules of the road {#rules}
-
-- Your repo is private. Never make it public or share it, even after the course,
-  unless an assignment says it may be shared.
-- Use relative paths (`data/prices.csv`), never full paths like `C:\Users\...`
-  or `/workspaces/...`. Your code must run on the instructor's machine.
-- Don't commit `.venv/` or big data files. GitHub rejects files over 100 MB, and
-  your repo's `.gitignore` handles the common cases.
-- Don't change `pyproject.toml` or `uv.lock`. If you think you need another
-  package, ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
-- **Asking for help:** see [Getting help](setup-faq.qmd#getting-help).
+The full routine, including how to hand in problem sets, is on the
+[Computing workflow](workflow.qmd) page. Keep it handy.
