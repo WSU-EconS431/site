@@ -15,10 +15,6 @@ Computational tools for solving and analyzing economic models: programming in Py
 
 The newest week is at the top. Each week has the same buttons: class notebook, lab, problem set, and reading. Labs and problem sets live in your private course repo and appear there once released. Questions about code? Ask on [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
-::: {#repo-user-box .repo-user-box}
-**Your GitHub username:** <input id="repo-user" type="text" size="18" placeholder="e.g. octocat" aria-label="Your GitHub username"> <button id="repo-user-save" type="button" class="btn btn-sm btn-outline-secondary">Save</button> <span id="repo-user-msg"></span>
-:::
-
 <!--
 To post a new week: copy the Week 1 block below, paste it ABOVE the newest week,
 and change the number, dates, topic, and links. Keep older weeks as they are.
@@ -29,8 +25,9 @@ Buttons: all four use .btn-primary (crimson), and every button opens in a new ta
 add target="_blank" rel="noopener" inside the braces.
 Lab and problem-set buttons that live in a student repo carry data-repo-path="probsetNN" (or
 "labNN"). repo-links.js points them at https://github.com/WSU-EconS431/2027sp-<username>/tree/main/<path>
-once the student saves a username above; until then they open the org's repository list,
-which shows only that student's own repo. Lab 1 links to the setup guide, so it has no data-repo-path.
+once the student enters a username in the prompt that appears on their first click (remembered
+for the open browser tab only, never across sessions, because lab computers are shared). Without JavaScript they open the org's
+repository list, which shows only that student's own repo. Lab 1 links to the setup guide, so it has no data-repo-path.
 -->
 
 ### Week 1 · Jan 11–15: Course introduction and setup {#week-01}
