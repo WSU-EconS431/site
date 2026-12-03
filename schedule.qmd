@@ -26,16 +26,16 @@ Readings come from two free QuantEcon lecture series:
 | Week | Topic | Reading | Notebook |
 |---|---|---|---|
 | **Module 1** | **Python, Git, and AI-assisted coding foundations** | | |
-| 1 | Course introduction; computational thinking in economics; writing in Markdown and LaTeX; setup; AI policy | [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html); References: [Markdown Guide: Cheat Sheet](https://www.markdownguide.org/cheat-sheet/) and [GitHub: Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) | [Week 1](weeks/week01.ipynb); guides: [Markdown](writing-markdown.qmd), [LaTeX](writing-latex.qmd) |
-| 2 | Python fundamentals I: variables, control flow, functions | [PP 3. An Introductory Example](https://python-programming.quantecon.org/python_by_example.html); [PP 4. Functions](https://python-programming.quantecon.org/functions.html); [PP 5. Python Essentials](https://python-programming.quantecon.org/python_essentials.html) | [Week 2](weeks/week02.ipynb) |
-| 3 | Python fundamentals II: NumPy arrays, vectorization, plotting | [PP 10. NumPy](https://python-programming.quantecon.org/numpy.html); [PP 11. Matplotlib](https://python-programming.quantecon.org/matplotlib.html) | [Week 3](weeks/week03.ipynb) |
+| 1 | Course introduction; computational thinking in economics; writing in Markdown and LaTeX; setup; AI policy | [PP 1. About These Lectures](https://python-programming.quantecon.org/about_py.html); References: [Markdown Guide: Cheat Sheet](https://www.markdownguide.org/cheat-sheet/) and [GitHub: Writing mathematical expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) | [Week 1](weeks/week01.ipynb){target="_blank" rel="noopener"}; guides: [Markdown](writing-markdown.qmd), [LaTeX](writing-latex.qmd) |
+| 2 | Python fundamentals I: variables, control flow, functions | [PP 3. An Introductory Example](https://python-programming.quantecon.org/python_by_example.html); [PP 4. Functions](https://python-programming.quantecon.org/functions.html); [PP 5. Python Essentials](https://python-programming.quantecon.org/python_essentials.html) | [Week 2](weeks/week02.ipynb){target="_blank" rel="noopener"} |
+| 3 | Python fundamentals II: NumPy arrays, vectorization, plotting | [PP 10. NumPy](https://python-programming.quantecon.org/numpy.html); [PP 11. Matplotlib](https://python-programming.quantecon.org/matplotlib.html) | [Week 3](weeks/week03.ipynb){target="_blank" rel="noopener"} |
 | **Module 2** | **Data handling and visualization** | | |
-| 4 | pandas for economic data | [PP 17. Pandas](https://python-programming.quantecon.org/pandas.html) | [Week 4](weeks/week04.ipynb) |
-| 5 | Exploratory data analysis and visualization | [FC 2. Long-Run Growth](https://intro.quantecon.org/long_run_growth.html) | [Week 5](weeks/week05.ipynb) |
+| 4 | pandas for economic data | [PP 17. Pandas](https://python-programming.quantecon.org/pandas.html) | [Week 4](weeks/week04.ipynb){target="_blank" rel="noopener"} |
+| 5 | Exploratory data analysis and visualization | [FC 2. Long-Run Growth](https://intro.quantecon.org/long_run_growth.html) | [Week 5](weeks/week05.ipynb){target="_blank" rel="noopener"} |
 | **Module 3** | **Numerical methods** | | |
-| 6 | Root-finding and optimization | [PP 12. SciPy](https://python-programming.quantecon.org/scipy.html) | [Week 6](weeks/week06.ipynb) |
-| 7 | Linear algebra and Markov chains | [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html); [FC 40. Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | [Week 7](weeks/week07.ipynb) |
-| 8 | Randomness and simulation; midterm | [FC 10. LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | [Week 8](weeks/week08.ipynb) |
+| 6 | Root-finding and optimization | [PP 12. SciPy](https://python-programming.quantecon.org/scipy.html) | [Week 6](weeks/week06.ipynb){target="_blank" rel="noopener"} |
+| 7 | Linear algebra and Markov chains | [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html); [FC 40. Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | [Week 7](weeks/week07.ipynb){target="_blank" rel="noopener"} |
+| 8 | Randomness and simulation; midterm | [FC 10. LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | [Week 8](weeks/week08.ipynb){target="_blank" rel="noopener"} |
 | **Module 4** | **Microeconomic applications** | | |
 | 9 | Consumer theory, computationally | | |
 | | *Spring break, March 15–19: no class* | | |
@@ -44,6 +44,6 @@ Readings come from two free QuantEcon lecture series:
 | 12 | Oligopoly and game theory | | |
 | 13 | General equilibrium, many goods, and networks | [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 50. Networks](https://intro.quantecon.org/networks.html) | |
 | **Module 5** | **Estimation, AI-assisted analysis, and agent-based modeling** | | |
-| 14 | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | [Week 14](weeks/week14.ipynb) |
-| 15 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | [Week 15](weeks/week15.ipynb) |
+| 14 | Regression, maximum likelihood, intro machine learning; AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html); [FC 13. Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | [Week 14](weeks/week14.ipynb){target="_blank" rel="noopener"} |
+| 15 | Agent-based modeling | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (the Schelling model) | [Week 15](weeks/week15.ipynb){target="_blank" rel="noopener"} |
 | 16 | Capstone presentations and wrap-up | | [Capstone page](capstone.qmd) |
