@@ -227,7 +227,8 @@ window.Quarto = {
   <li><a href="#a-constrained-choice-minimize" id="toc-a-constrained-choice-minimize" class="nav-link" data-scroll-target="#a-constrained-choice-minimize">5. A constrained choice: <code>minimize</code></a></li>
   <li><a href="#areas-under-curves-quad" id="toc-areas-under-curves-quad" class="nav-link" data-scroll-target="#areas-under-curves-quad">6. Areas under curves: <code>quad</code></a></li>
   <li><a href="#when-solvers-fail" id="toc-when-solvers-fail" class="nav-link" data-scroll-target="#when-solvers-fail">7. When solvers fail</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#shifters-and-tracing-out-a-curve-numerically" id="toc-shifters-and-tracing-out-a-curve-numerically" class="nav-link" data-scroll-target="#shifters-and-tracing-out-a-curve-numerically">8. Shifters and tracing out a curve, numerically</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
   </ul>
 </nav>
@@ -348,7 +349,7 @@ bisection: root 4.97219122, 47 iterations</code></pre>
 <span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 1</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> brentq(excess, <span class="ansi-green-fg">10</span>, <span class="ansi-green-fg">100</span>)       <span style="font-style:italic;color:rgb(95,135,135)"># excess demand is negative at both ends: no bracket</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">/home/user/site/.venv/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">/tmp/w/site/.venv/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
 <span class="ansi-green-fg">    856</span>     <span style="font-weight:bold;color:rgb(0,135,0)">raise</span> <span style="font-weight:bold;color:rgb(215,95,95)">ValueError</span>(<span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">rtol too small (</span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg"> &lt; </span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>_rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg">)</span><span class="ansi-yellow-fg">"</span>)
 <span class="ansi-green-fg">    857</span> f = _wrap_nan_raise(f)
 <span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">858</span> r = <span class="ansi-black-fg ansi-yellow-bg">_zeros</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_brentq</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">f</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">a</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">b</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">xtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">rtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">maxiter</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">args</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">full_output</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">disp</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
@@ -552,8 +553,60 @@ start    3: peak at x =  2.644, f = 1.969</code></pre>
 <li>Is the answer at a bound? That means the bound, not the optimizer, chose it.</li>
 </ol>
 </section>
+<section id="shifters-and-tracing-out-a-curve-numerically" class="level2">
+<h2 class="anchored" data-anchor-id="shifters-and-tracing-out-a-curve-numerically">8. Shifters and tracing out a curve, numerically</h2>
+<p>Week 3 added two shifters, income <span class="math inline">\(M\)</span> and an input cost <span class="math inline">\(W\)</span>, to the linear market. Do the same for the constant-elasticity market of Section 1 (no tax). Demand rises with income and supply falls with the input cost:</p>
+<p><span class="math display">\[
+Q_d = A\left(\frac{M}{50}\right)^{\eta} P^{-\varepsilon},
+\qquad
+Q_s = B\left(\frac{W}{20}\right)^{-\omega} P^{\gamma},
+\]</span></p>
+<p>where <span class="math inline">\(\eta\)</span> is the income elasticity of demand and <span class="math inline">\(\omega\)</span> is the input-cost elasticity of supply. Dividing <span class="math inline">\(M\)</span> and <span class="math inline">\(W\)</span> by 50 and 20 makes this the same market as Section 1 when <span class="math inline">\(M = 50\)</span> and <span class="math inline">\(W = 20\)</span>. Solve it for several values of <span class="math inline">\(M\)</span> with <span class="math inline">\(W\)</span> fixed, then the reverse:</p>
+<div id="iv061" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>eta, omega <span class="op">=</span> <span class="fl">0.6</span>, <span class="fl">0.5</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> market(M, W):</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Equilibrium (P, Q) with income M and input cost W, solved numerically."""</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    qd <span class="op">=</span> <span class="kw">lambda</span> p: A <span class="op">*</span> (M <span class="op">/</span> <span class="dv">50</span>) <span class="op">**</span> eta <span class="op">*</span> p <span class="op">**</span> (<span class="op">-</span>eps)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    qs <span class="op">=</span> <span class="kw">lambda</span> p: B <span class="op">*</span> (W <span class="op">/</span> <span class="dv">20</span>) <span class="op">**</span> (<span class="op">-</span>omega) <span class="op">*</span> p <span class="op">**</span> gamma</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> brentq(<span class="kw">lambda</span> p: qd(p) <span class="op">-</span> qs(p), <span class="fl">0.01</span>, <span class="dv">1000</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> p, qd(p)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>M_values <span class="op">=</span> np.array([<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">60</span>, <span class="dv">70</span>, <span class="dv">80</span>])</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>W_values <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>])</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>path_M <span class="op">=</span> np.array([market(M, <span class="dv">20</span>) <span class="cf">for</span> M <span class="kw">in</span> M_values])   <span class="co"># W fixed: demand moves</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>path_W <span class="op">=</span> np.array([market(<span class="dv">50</span>, W) <span class="cf">for</span> W <span class="kw">in</span> W_values])   <span class="co"># M fixed: supply moves</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>ax.plot(path_M[:, <span class="dv">1</span>], path_M[:, <span class="dv">0</span>], <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"income varies: traces out supply"</span>)</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>ax.plot(path_W[:, <span class="dv">1</span>], path_W[:, <span class="dv">0</span>], <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"input cost varies: traces out demand"</span>)</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Quantity"</span>)</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Price"</span>)</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week06_files/figure-html/cell-16-output-1.png" width="517" height="362" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In logs a constant-elasticity curve is a straight line whose slope is the elasticity, so the <strong>slope of <span class="math inline">\(\ln Q\)</span> against <span class="math inline">\(\ln P\)</span></strong> along each path should be the elasticity of the curve that stayed put. <code>np.polyfit(x, y, 1)</code> fits a straight line and returns its slope first:</p>
+<div id="iv063" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>slope_M <span class="op">=</span> np.polyfit(np.log(path_M[:, <span class="dv">0</span>]), np.log(path_M[:, <span class="dv">1</span>]), <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>slope_W <span class="op">=</span> np.polyfit(np.log(path_W[:, <span class="dv">0</span>]), np.log(path_W[:, <span class="dv">1</span>]), <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"income varies:      slope of ln Q on ln P = </span><span class="sc">{</span>slope_M<span class="sc">:6.3f}</span><span class="ss">   (supply elasticity gamma = </span><span class="sc">{</span>gamma<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"input cost varies:  slope of ln Q on ln P = </span><span class="sc">{</span>slope_W<span class="sc">:6.3f}</span><span class="ss">   (demand elasticity -eps = </span><span class="sc">{</span><span class="op">-</span>eps<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>income varies:      slope of ln Q on ln P =  0.800   (supply elasticity gamma = 0.8)
+input cost varies:  slope of ln Q on ln P = -1.500   (demand elasticity -eps = -1.5)</code></pre>
+</div>
+</div>
+<p>Because there is no randomness, the points fall exactly on a line and the slopes are exactly the elasticities. Week 8 adds random shocks, and then things get harder.</p>
+</section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 6</strong>. It appears in the <code>lab06</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
 <section id="this-week" class="level2">

@@ -226,8 +226,9 @@ window.Quarto = {
   <li><a href="#the-long-run-free-entry" id="toc-the-long-run-free-entry" class="nav-link" data-scroll-target="#the-long-run-free-entry">5. The long run: free entry</a></li>
   <li><a href="#who-bears-a-tax-elasticities-decide" id="toc-who-bears-a-tax-elasticities-decide" class="nav-link" data-scroll-target="#who-bears-a-tax-elasticities-decide">6. Who bears a tax? Elasticities decide</a></li>
   <li><a href="#welfare-and-a-price-ceiling" id="toc-welfare-and-a-price-ceiling" class="nav-link" data-scroll-target="#welfare-and-a-price-ceiling">7. Welfare and a price ceiling</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">8. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
+  <li><a href="#a-first-regression-and-why-it-fails-for-a-market" id="toc-a-first-regression-and-why-it-fails-for-a-market" class="nav-link" data-scroll-target="#a-first-regression-and-why-it-fails-for-a-market">8. A first regression, and why it fails for a market</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
   </ul>
 </nav>
@@ -468,8 +469,99 @@ deadweight loss: 1701.18</code></pre>
 </div>
 <p>This assumes the scarce units go to the buyers who value them most. If they are rationed by queue or lottery, some go to buyers with low values and the loss is larger. A model makes that assumption explicit; a quick diagram tends to hide it.</p>
 </section>
+<section id="a-first-regression-and-why-it-fails-for-a-market" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-regression-and-why-it-fails-for-a-market">8. A first regression, and why it fails for a market</h2>
+<p>Week 8 showed that a cloud of prices and quantities does not trace out a demand curve when both curves are shocked. This section runs the same experiment as a <strong>regression</strong>. You will not need to memorize regression syntax in this course, and AI assistants write it well. What matters is reading the output and judging whether it answers your question. (Week 14 returns to regression in earnest.)</p>
+<p>A regression fits a straight line through data by least squares. Called <strong>ordinary least squares (OLS)</strong>, it reports a <strong>coefficient</strong> for each variable (how much <span class="math inline">\(y\)</span> changes on average when that variable rises by one unit, other things in the regression held fixed) and a <strong>standard error</strong> (how much that coefficient would vary from sample to sample). In <code>statsmodels</code> the model is written as a formula, <code>"Q ~ P"</code> meaning “quantity on price”.</p>
+<p>Generate data from the linear market with income and input-cost shifters from Week 3, now with random shocks <span class="math inline">\(\varepsilon_d\)</span> and <span class="math inline">\(\varepsilon_s\)</span> that we cannot observe in real data:</p>
+<p><span class="math display">\[
+Q_d = \alpha_0 + \alpha_1 P + \alpha_2 M + \varepsilon_d,
+\qquad
+Q_s = \beta_0 + \beta_1 P + \beta_2 W + \varepsilon_s .
+\]</span></p>
+<p>We choose <span class="math inline">\(\alpha_1 = -2\)</span> and <span class="math inline">\(\beta_1 = 1.5\)</span>, so we know the right answers.</p>
+<div id="9974ba6d" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>al0, al1, al2 <span class="op">=</span> <span class="dv">100</span>, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">0.5</span>     <span class="co"># demand parameters</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>be0, be1, be2 <span class="op">=</span> <span class="dv">10</span>, <span class="fl">1.5</span>, <span class="op">-</span><span class="fl">0.8</span>      <span class="co"># supply parameters</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_markets(n, seed, sd_d<span class="op">=</span><span class="dv">5</span>, sd_s<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""n markets: observed shifters M and W, unobserved shocks, equilibrium P and Q."""</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    M, W <span class="op">=</span> rng.normal(<span class="dv">60</span>, <span class="dv">10</span>, n), rng.normal(<span class="dv">20</span>, <span class="dv">4</span>, n)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    e_d, e_s <span class="op">=</span> rng.normal(<span class="dv">0</span>, sd_d, n), rng.normal(<span class="dv">0</span>, sd_s, n)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> (al0 <span class="op">-</span> be0 <span class="op">+</span> al2 <span class="op">*</span> M <span class="op">-</span> be2 <span class="op">*</span> W <span class="op">+</span> e_d <span class="op">-</span> e_s) <span class="op">/</span> (be1 <span class="op">-</span> al1)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    Q <span class="op">=</span> be0 <span class="op">+</span> be1 <span class="op">*</span> P <span class="op">+</span> be2 <span class="op">*</span> W <span class="op">+</span> e_s</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame({<span class="st">"Q"</span>: Q, <span class="st">"P"</span>: P, <span class="st">"M"</span>: M, <span class="st">"W"</span>: W, <span class="st">"e_d"</span>: e_d, <span class="st">"e_s"</span>: e_s})</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>markets <span class="op">=</span> simulate_markets(<span class="dv">500</span>, seed<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>ols <span class="op">=</span> smf.ols(<span class="st">"Q ~ P"</span>, data<span class="op">=</span>markets).fit()</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"coef"</span>: ols.params, <span class="st">"std err"</span>: ols.bse}).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             coef  std err
+Intercept  45.557    2.975
+P           0.170    0.077</code></pre>
+</div>
+</div>
+<p>The price coefficient is close to zero, as if quantity did not respond to price at all. The truth is a demand slope of <span class="math inline">\(-2\)</span> and a supply slope of <span class="math inline">\(+1.5\)</span>. The standard error is small compared with the gap from either true value, so this is not a small-sample accident. <strong>Collecting more data cannot fix it:</strong></p>
+<div id="e690f795" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">500</span>, <span class="dv">5_000</span>, <span class="dv">500_000</span>]:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> simulate_markets(n, seed<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(<span class="st">"Q ~ P"</span>, data<span class="op">=</span>d).fit().params[<span class="st">"P"</span>]</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:&gt;8,}</span><span class="ss"> markets: OLS price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     500 markets: OLS price coefficient =  0.170
+   5,000 markets: OLS price coefficient =  0.075
+ 500,000 markets: OLS price coefficient =  0.054</code></pre>
+</div>
+</div>
+<p>The estimate settles on a number that is neither <span class="math inline">\(-2\)</span> nor <span class="math inline">\(1.5\)</span>. It is <strong>inconsistent</strong>: it converges to the wrong value as the sample grows. The reason is in the equilibrium. A positive demand shock <span class="math inline">\(\varepsilon_d\)</span> raises price, and a positive supply shock <span class="math inline">\(\varepsilon_s\)</span> lowers it, so <strong>the price is correlated with both shocks</strong>. (Economists call a regressor like this <strong>endogenous</strong>.) Regressing quantity on price therefore blends the two curves, just as in Week 8:</p>
+<div id="c401b2f9" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> simulate_markets(<span class="dv">100_000</span>, seed<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d[[<span class="st">"P"</span>, <span class="st">"e_d"</span>, <span class="st">"e_s"</span>]].corr().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        P   e_d   e_s
+P    1.00  0.54 -0.54
+e_d  0.54  1.00 -0.00
+e_s -0.54 -0.00  1.00</code></pre>
+</div>
+</div>
+<p>Price is positively correlated with the demand shock and negatively with the supply shock. In the supply equation <span class="math inline">\(Q = \beta_1 P + \ldots + \varepsilon_s\)</span>, OLS needs the regressor <span class="math inline">\(P\)</span> to be uncorrelated with <span class="math inline">\(\varepsilon_s\)</span>, and it is not. Adding the observed shifters as controls does not repair this:</p>
+<div id="31d3df41" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> formula <span class="kw">in</span> [<span class="st">"Q ~ P"</span>, <span class="st">"Q ~ P + M"</span>, <span class="st">"Q ~ P + W"</span>, <span class="st">"Q ~ P + M + W"</span>]:</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(formula, data<span class="op">=</span>d).fit().params[<span class="st">"P"</span>]</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>formula<span class="sc">:&lt;16}</span><span class="ss"> price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">   (demand -2.0, supply 1.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Q ~ P            price coefficient =  0.058   (demand -2.0, supply 1.5)
+Q ~ P + M        price coefficient = -0.542   (demand -2.0, supply 1.5)
+Q ~ P + W        price coefficient =  0.336   (demand -2.0, supply 1.5)
+Q ~ P + M + W    price coefficient = -0.247   (demand -2.0, supply 1.5)</code></pre>
+</div>
+</div>
+<p>No version recovers either slope, and nothing in the output warns you: the standard errors are small and the fit looks reasonable. The regression is a perfectly good answer to a question you did not ask.</p>
+<p><strong>What does work: use the shifters, not the price.</strong> <span class="math inline">\(M\)</span> and <span class="math inline">\(W\)</span> are not correlated with the shocks, so regressions of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> <em>on the shifters</em> are fine. They are the numerical version of the reduced form from Week 3:</p>
+<div id="b5d78f03" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>rf_P <span class="op">=</span> smf.ols(<span class="st">"P ~ M + W"</span>, data<span class="op">=</span>d).fit().params</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>rf_Q <span class="op">=</span> smf.ols(<span class="st">"Q ~ M + W"</span>, data<span class="op">=</span>d).fit().params</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"P on shifters"</span>: rf_P, <span class="st">"Q on shifters"</span>: rf_Q}).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">income:      Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'M'</span>] <span class="op">/</span> rf_P[<span class="st">'M'</span>]<span class="sc">:6.3f}</span><span class="ss">   (supply slope </span><span class="sc">{</span>be1<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"input cost:  Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'W'</span>] <span class="op">/</span> rf_P[<span class="st">'W'</span>]<span class="sc">:6.3f}</span><span class="ss">   (demand slope </span><span class="sc">{</span>al1<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           P on shifters  Q on shifters
+Intercept         25.695         48.476
+M                  0.143          0.214
+W                  0.229         -0.452
+
+income:      Q-response / P-response =  1.496   (supply slope 1.5)
+input cost:  Q-response / P-response = -1.974   (demand slope -2.0)</code></pre>
+</div>
+</div>
+<p>The ratio of the two regression coefficients recovers the supply slope when income is the shifter, and the demand slope when the input cost is. This works because <span class="math inline">\(M\)</span> moves demand but not supply, so it moves <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> only along the supply curve. It is the idea of an <strong>instrumental variable (IV)</strong>. In Week 14 you will do it as <strong>two-stage least squares (2SLS)</strong>, which also provides standard errors and handles several instruments.</p>
+</section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">8. Working with an AI assistant</h2>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">9. Working with an AI assistant</h2>
 <p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to get a firm’s costs and supply:</p>
 <blockquote class="blockquote">
 <p>My firm has cost C(q) = 100 + 10q - 0.5q^2 + 0.02q^3. Write Python to plot AC, AVC and MC, find the bottom of AC and AVC with scipy, and compute the firm’s supply at a given price, including shutting down below minimum AVC.</p>
@@ -484,7 +576,7 @@ deadweight loss: 1701.18</code></pre>
 <p>Common slips: letting fixed cost change the short-run output choice, an unbounded optimizer that runs off to a boundary, and mixing up break-even (minimum AC) with shutdown (minimum AVC).</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 10</strong>. It appears in the <code>lab10</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
 <section id="this-week" class="level2">

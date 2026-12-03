@@ -226,7 +226,8 @@ window.Quarto = {
   <li><a href="#the-bootstrap" id="toc-the-bootstrap" class="nav-link" data-scroll-target="#the-bootstrap">5. The bootstrap</a></li>
   <li><a href="#simulating-a-markov-chain" id="toc-simulating-a-markov-chain" class="nav-link" data-scroll-target="#simulating-a-markov-chain">6. Simulating a Markov chain</a></li>
   <li><a href="#random-shocks-through-a-model" id="toc-random-shocks-through-a-model" class="nav-link" data-scroll-target="#random-shocks-through-a-model">7. Random shocks through a model</a></li>
-  <li><a href="#in-class-work" id="toc-in-class-work" class="nav-link" data-scroll-target="#in-class-work">8. In-class work</a></li>
+  <li><a href="#why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve" id="toc-why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve" class="nav-link" data-scroll-target="#why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve">8. Why a cloud of prices and quantities isn’t a demand curve</a></li>
+  <li><a href="#in-class-work" id="toc-in-class-work" class="nav-link" data-scroll-target="#in-class-work">9. In-class work</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
   </ul>
 </nav>
@@ -448,8 +449,83 @@ share of draws with price above 5: 0.114</code></pre>
 </div>
 <p>A symmetric shock to log demand gives a <em>skewed</em> distribution of prices (the mean is slightly above the price at the average shock), and the question “how likely is a price above 5?” has an answer that no point forecast can give. That is what simulation is for.</p>
 </section>
+<section id="why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve" class="level2">
+<h2 class="anchored" data-anchor-id="why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve">8. Why a cloud of prices and quantities isn’t a demand curve</h2>
+<p>Section 7 shocked demand and looked at the price. Now look at the data an economist would actually see: <strong>prices and quantities from many markets</strong>, where both demand and supply are hit by shocks we cannot observe. Take the constant-elasticity market of Section 7 and write it in logs, so each curve is a straight line whose slope is its elasticity:</p>
+<p><span class="math display">\[
+\ln Q_d = a_0 - \varepsilon \ln P + u_d,
+\qquad
+\ln Q_s = b_0 + \gamma \ln P + u_s .
+\]</span></p>
+<p>The shocks <span class="math inline">\(u_d\)</span> and <span class="math inline">\(u_s\)</span> are random. (Weeks 3 and 6 added observed shifters, income and input costs, as well. We leave them out for a moment to see the problem in its simplest form.) Setting <span class="math inline">\(\ln Q_d = \ln Q_s\)</span> gives <span class="math inline">\(\ln P = (a_0 - b_0 + u_d - u_s)/(\varepsilon + \gamma)\)</span>, so we can generate each market’s price and quantity directly. We compare three worlds:</p>
+<ul>
+<li>only <strong>demand</strong> shocks (supply never shifts),</li>
+<li>only <strong>supply</strong> shocks (demand never shifts),</li>
+<li><strong>both</strong> shocks.</li>
+</ul>
+<div id="172b44c0" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>eps_, gam_ <span class="op">=</span> <span class="fl">1.5</span>, <span class="fl">0.8</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>a0_, b0_ <span class="op">=</span> <span class="fl">5.0</span>, <span class="fl">1.0</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>n_mkts <span class="op">=</span> <span class="dv">500</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">88</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>z_d, z_s <span class="op">=</span> rng.normal(size<span class="op">=</span>n_mkts), rng.normal(size<span class="op">=</span>n_mkts)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_market(sd_d, sd_s):</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Log price and log quantity in many markets with shock sizes sd_d and sd_s."""</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    u_d, u_s <span class="op">=</span> sd_d <span class="op">*</span> z_d, sd_s <span class="op">*</span> z_s</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    lnp <span class="op">=</span> (a0_ <span class="op">-</span> b0_ <span class="op">+</span> u_d <span class="op">-</span> u_s) <span class="op">/</span> (eps_ <span class="op">+</span> gam_)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    lnq <span class="op">=</span> b0_ <span class="op">+</span> gam_ <span class="op">*</span> lnp <span class="op">+</span> u_s</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> lnp, lnq</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>worlds <span class="op">=</span> {<span class="st">"demand shocks only"</span>: (<span class="fl">0.4</span>, <span class="fl">0.0</span>), <span class="st">"supply shocks only"</span>: (<span class="fl">0.0</span>, <span class="fl">0.4</span>), <span class="st">"both"</span>: (<span class="fl">0.4</span>, <span class="fl">0.4</span>)}</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.5</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (name, (sd_d, sd_s)) <span class="kw">in</span> <span class="bu">zip</span>(axes, worlds.items()):</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    lnp, lnq <span class="op">=</span> log_market(sd_d, sd_s)</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    slope <span class="op">=</span> np.polyfit(lnp, lnq, <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    ax.scatter(lnp, lnq, s<span class="op">=</span><span class="dv">6</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ch">\n</span><span class="ss">fitted slope </span><span class="sc">{</span>slope<span class="sc">:.2f}</span><span class="ss">"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"ln P"</span>)</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"ln Q"</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"true supply elasticity: </span><span class="sc">{</span>gam_<span class="sc">}</span><span class="ss">,  true demand elasticity: </span><span class="sc">{</span><span class="op">-</span>eps_<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week08_files/figure-html/cell-10-output-1.png" width="1046" height="326" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>true supply elasticity: 0.8,  true demand elasticity: -1.5</code></pre>
+</div>
+</div>
+<p><strong>Reading the three panels.</strong> With only demand shocks the points lie on the supply curve, and the fitted slope is the supply elasticity <span class="math inline">\(\gamma = 0.8\)</span>. With only supply shocks they lie on the demand curve, and the slope is <span class="math inline">\(-\varepsilon = -1.5\)</span>. With both, the cloud is a blend of the two and the fitted slope is <strong>neither elasticity</strong>. It is a weighted average of them, with weights set by the shocks’ variances (<span class="math inline">\(\sigma_d^2\)</span> and <span class="math inline">\(\sigma_s^2\)</span>):</p>
+<p><span class="math display">\[
+\text{slope} \;=\; \frac{\sigma_d^2\,\gamma \;-\; \sigma_s^2\,\varepsilon}{\sigma_d^2 + \sigma_s^2}.
+\]</span></p>
+<p>Check the formula against a simulation with many markets and unequal shock sizes:</p>
+<div id="586b5dbe" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sd_d, sd_s <span class="kw">in</span> [(<span class="fl">0.4</span>, <span class="fl">0.4</span>), (<span class="fl">0.8</span>, <span class="fl">0.2</span>), (<span class="fl">0.2</span>, <span class="fl">0.8</span>)]:</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    u_d, u_s <span class="op">=</span> sd_d <span class="op">*</span> rng.normal(size<span class="op">=</span>big), sd_s <span class="op">*</span> rng.normal(size<span class="op">=</span>big)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    lnp <span class="op">=</span> (a0_ <span class="op">-</span> b0_ <span class="op">+</span> u_d <span class="op">-</span> u_s) <span class="op">/</span> (eps_ <span class="op">+</span> gam_)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    lnq <span class="op">=</span> b0_ <span class="op">+</span> gam_ <span class="op">*</span> lnp <span class="op">+</span> u_s</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    fitted <span class="op">=</span> np.polyfit(lnp, lnq, <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    formula <span class="op">=</span> (sd_d<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> gam_ <span class="op">-</span> sd_s<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> eps_) <span class="op">/</span> (sd_d<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sd_s<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"sd(u_d) = </span><span class="sc">{</span>sd_d<span class="sc">}</span><span class="ss">, sd(u_s) = </span><span class="sc">{</span>sd_s<span class="sc">}</span><span class="ss">:  fitted slope </span><span class="sc">{</span>fitted<span class="sc">:6.3f}</span><span class="ss">,  formula </span><span class="sc">{</span>formula<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sd(u_d) = 0.4, sd(u_s) = 0.4:  fitted slope -0.346,  formula -0.350
+sd(u_d) = 0.8, sd(u_s) = 0.2:  fitted slope  0.664,  formula  0.665
+sd(u_d) = 0.2, sd(u_s) = 0.8:  fitted slope -1.365,  formula -1.365</code></pre>
+</div>
+</div>
+<p>No amount of data fixes this: with 200,000 markets the fitted slope still matches the blend, not either elasticity. A regression of <span class="math inline">\(\ln Q\)</span> on <span class="math inline">\(\ln P\)</span> answers the question “how do quantity and price move together?”, which is not the question “how does demand (or supply) respond to price?”. The way out is variation that moves <em>only one</em> curve, such as income for demand and input costs for supply. Week 10 runs this as a regression and Week 14 turns it into a method.</p>
+<p><em>This section previews Week 10 and is not on the midterm.</em></p>
+</section>
 <section id="in-class-work" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-work">8. In-class work</h2>
+<h2 class="anchored" data-anchor-id="in-class-work">9. In-class work</h2>
 <p><strong>There is no Lab 8: the midterm is this week.</strong> Week 7’s lab was the practice run. After the midterm, the second class session is a regular lecture on this notebook.</p>
 </section>
 <section id="this-week" class="level2">

@@ -227,7 +227,8 @@ window.Quarto = {
   <li><a href="#searching-a-grid" id="toc-searching-a-grid" class="nav-link" data-scroll-target="#searching-a-grid">6. Searching a grid</a></li>
   <li><a href="#plotting-with-matplotlib" id="toc-plotting-with-matplotlib" class="nav-link" data-scroll-target="#plotting-with-matplotlib">7. Plotting with Matplotlib</a></li>
   <li><a href="#market-demand-from-individual-buyers" id="toc-market-demand-from-individual-buyers" class="nav-link" data-scroll-target="#market-demand-from-individual-buyers">8. Market demand from individual buyers</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
+  <li><a href="#shifters-how-income-and-input-costs-trace-out-the-curves" id="toc-shifters-how-income-and-input-costs-trace-out-the-curves" class="nav-link" data-scroll-target="#shifters-how-income-and-input-costs-trace-out-the-curves">9. Shifters: how income and input costs trace out the curves</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
   </ul>
 </nav>
@@ -471,8 +472,8 @@ How many: 4</code></pre>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"vectorized: </span><span class="sc">{</span>t_vec<span class="sc">:.4f}</span><span class="ss"> s  (</span><span class="sc">{</span>t_loop <span class="op">/</span> t_vec<span class="sc">:.0f}</span><span class="ss">x faster)"</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same answer:"</span>, np.isclose(total, total_vec))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>loop:       0.258 s
-vectorized: 0.0148 s  (17x faster)
+<pre><code>loop:       0.221 s
+vectorized: 0.0112 s  (20x faster)
 same answer: True</code></pre>
 </div>
 </div>
@@ -624,8 +625,108 @@ Demand at P = 30: 49</code></pre>
 </div>
 <p>With WTP uniform on <span class="math inline">\([0, 60]\)</span>, the expected share of buyers with WTP above <span class="math inline">\(P\)</span> is <span class="math inline">\(1 - P/60\)</span>, so 90 buyers give expected demand <span class="math inline">\(90 - 1.5P\)</span>, the curve we’ve used all week. The simulated curve has steps because each buyer is one unit, and it wanders around the line because of the random draws. More buyers make it smoother (Lab 3). Week 15’s agent-based models start from exactly this idea.</p>
 </section>
+<section id="shifters-how-income-and-input-costs-trace-out-the-curves" class="level2">
+<h2 class="anchored" data-anchor-id="shifters-how-income-and-input-costs-trace-out-the-curves">9. Shifters: how income and input costs trace out the curves</h2>
+<p>Week 1’s market had one demand curve and one supply curve and nothing that moved them. Real markets have <strong>shifters</strong>. Add two to the model: income <span class="math inline">\(M\)</span> on the demand side and an input-cost index <span class="math inline">\(W\)</span> (wages, fuel, materials) on the supply side:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Demand:}\quad Q_d &amp;= \alpha_0 + \alpha_1 P + \alpha_2 M \\
+\text{Supply:}\quad Q_s &amp;= \beta_0 + \beta_1 P + \beta_2 W
+\end{aligned}
+\]</span></p>
+<p>with <span class="math inline">\(\alpha_1 &lt; 0\)</span> (demand slopes down), <span class="math inline">\(\beta_1 &gt; 0\)</span> (supply slopes up), <span class="math inline">\(\alpha_2 &gt; 0\)</span> (a normal good: richer buyers want more), and <span class="math inline">\(\beta_2 &lt; 0\)</span> (costlier inputs make sellers offer less). We keep this model for the rest of the course. In Weeks 6, 8 and 10 we add randomness to it, and in Week 14 we use it to see when a regression can and cannot recover <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\beta_1\)</span>.</p>
+<div id="9cbf0997" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Demand: Q = al0 + al1*P + al2*M     Supply: Q = be0 + be1*P + be2*W</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>al0, al1, al2 <span class="op">=</span> <span class="dv">100</span>, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">0.5</span>     <span class="co"># demand: intercept, price slope, income effect</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>be0, be1, be2 <span class="op">=</span> <span class="dv">10</span>, <span class="fl">1.5</span>, <span class="op">-</span><span class="fl">0.8</span>      <span class="co"># supply: intercept, price slope, input-cost effect</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equilibrium(M, W):</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Market-clearing price and quantity when income is M and input cost is W."""</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> (al0 <span class="op">-</span> be0 <span class="op">+</span> al2 <span class="op">*</span> M <span class="op">-</span> be2 <span class="op">*</span> W) <span class="op">/</span> (be1 <span class="op">-</span> al1)</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    Q <span class="op">=</span> be0 <span class="op">+</span> be1 <span class="op">*</span> P <span class="op">+</span> be2 <span class="op">*</span> W</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> P, Q</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>P0, Q0 <span class="op">=</span> equilibrium(M<span class="op">=</span><span class="dv">60</span>, W<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"M = 60, W = 20:  P* = </span><span class="sc">{</span>P0<span class="sc">:.2f}</span><span class="ss">,  Q* = </span><span class="sc">{</span>Q0<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>M = 60, W = 20:  P* = 38.86,  Q* = 52.29</code></pre>
+</div>
+</div>
+<p><strong>Changing income <span class="math inline">\(M\)</span> shifts demand and leaves supply alone.</strong> Each new equilibrium is therefore a point on the <em>same</em> supply curve. Watching the equilibrium move as <span class="math inline">\(M\)</span> changes traces out (<strong>identifies</strong>) the supply curve. The same logic works the other way: changing <span class="math inline">\(W\)</span> moves only supply, so the equilibria trace out the demand curve.</p>
+<div id="b2dec772" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.linspace(<span class="dv">20</span>, <span class="dv">90</span>, <span class="dv">100</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>inv_demand <span class="op">=</span> <span class="kw">lambda</span> q, M: (q <span class="op">-</span> al0 <span class="op">-</span> al2 <span class="op">*</span> M) <span class="op">/</span> al1     <span class="co"># solve Q = al0 + al1*P + al2*M for P</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>inv_supply <span class="op">=</span> <span class="kw">lambda</span> q, W: (q <span class="op">-</span> be0 <span class="op">-</span> be2 <span class="op">*</span> W) <span class="op">/</span> be1</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">9.5</span>, <span class="dv">4</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Left: hold W fixed at 20 and vary income</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>W_fixed <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>pts <span class="op">=</span> []</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> M <span class="kw">in</span> [<span class="dv">40</span>, <span class="dv">60</span>, <span class="dv">80</span>]:</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>    ax1.plot(q, inv_demand(q, M), color<span class="op">=</span><span class="st">"tab:blue"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>    ax1.annotate(<span class="ss">f"M=</span><span class="sc">{</span>M<span class="sc">}</span><span class="ss">"</span>, (q[<span class="op">-</span><span class="dv">1</span>], inv_demand(q[<span class="op">-</span><span class="dv">1</span>], M)), color<span class="op">=</span><span class="st">"tab:blue"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>    pts.append(equilibrium(M, W_fixed))</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>ax1.plot(q, inv_supply(q, W_fixed), color<span class="op">=</span><span class="st">"tab:orange"</span>, label<span class="op">=</span><span class="st">"Supply (never moves)"</span>)</span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>ax1.plot(<span class="op">*</span><span class="bu">zip</span>(<span class="op">*</span>[(Q, P) <span class="cf">for</span> P, Q <span class="kw">in</span> pts]), <span class="st">"ko--"</span>, label<span class="op">=</span><span class="st">"Equilibria"</span>)</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Income shifts demand: equilibria trace out supply"</span>)</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Right: hold M fixed at 60 and vary the input cost</span></span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>M_fixed <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a>pts <span class="op">=</span> []</span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> W <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]:</span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>    ax2.plot(q, inv_supply(q, W), color<span class="op">=</span><span class="st">"tab:orange"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a>    ax2.annotate(<span class="ss">f"W=</span><span class="sc">{</span>W<span class="sc">}</span><span class="ss">"</span>, (q[<span class="dv">0</span>], inv_supply(q[<span class="dv">0</span>], W)), color<span class="op">=</span><span class="st">"tab:orange"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a>    pts.append(equilibrium(M_fixed, W))</span>
+<span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>ax2.plot(q, inv_demand(q, M_fixed), color<span class="op">=</span><span class="st">"tab:blue"</span>, label<span class="op">=</span><span class="st">"Demand (never moves)"</span>)</span>
+<span id="cb36-26"><a href="#cb36-26" aria-hidden="true" tabindex="-1"></a>ax2.plot(<span class="op">*</span><span class="bu">zip</span>(<span class="op">*</span>[(Q, P) <span class="cf">for</span> P, Q <span class="kw">in</span> pts]), <span class="st">"ko--"</span>, label<span class="op">=</span><span class="st">"Equilibria"</span>)</span>
+<span id="cb36-27"><a href="#cb36-27" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Input cost shifts supply: equilibria trace out demand"</span>)</span>
+<span id="cb36-28"><a href="#cb36-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-29"><a href="#cb36-29" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> (ax1, ax2):</span>
+<span id="cb36-30"><a href="#cb36-30" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Quantity"</span>)</span>
+<span id="cb36-31"><a href="#cb36-31" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">"upper left"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb36-32"><a href="#cb36-32" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Price"</span>)</span>
+<span id="cb36-33"><a href="#cb36-33" aria-hidden="true" tabindex="-1"></a>ax1.set_ylim(<span class="dv">0</span>, <span class="dv">70</span>)</span>
+<span id="cb36-34"><a href="#cb36-34" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb36-35"><a href="#cb36-35" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week03_files/figure-html/cell-22-output-1.png" width="902" height="374" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>The algebra says the same thing.</strong> Set <span class="math inline">\(Q_d = Q_s\)</span> and solve for <span class="math inline">\(P\)</span>. This is the <strong>reduced form</strong>: each endogenous variable (<span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>) written in terms of the shifters alone.</p>
+<p><span class="math display">\[
+P^* = \frac{(\alpha_0 - \beta_0) + \alpha_2 M - \beta_2 W}{\beta_1 - \alpha_1},
+\qquad
+Q^* = \beta_0 + \beta_1 P^* + \beta_2 W .
+\]</span></p>
+<p>An increase in income changes the equilibrium by</p>
+<p><span class="math display">\[
+\frac{\Delta P^*}{\Delta M} = \frac{\alpha_2}{\beta_1 - \alpha_1},
+\qquad
+\frac{\Delta Q^*}{\Delta M} = \beta_1 \,\frac{\alpha_2}{\beta_1 - \alpha_1},
+\qquad\text{so}\qquad
+\frac{\Delta Q^*}{\Delta P^*} = \beta_1 .
+\]</span></p>
+<p>The ratio of the quantity response to the price response, when only income moves, is the <strong>supply slope</strong> <span class="math inline">\(\beta_1\)</span>. Similarly, <span class="math inline">\(\Delta Q^*/\Delta P^* = \alpha_1\)</span> when only <span class="math inline">\(W\)</span> moves. Check it with the code:</p>
+<div id="6adac00e" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>P_a, Q_a <span class="op">=</span> equilibrium(M<span class="op">=</span><span class="dv">60</span>, W<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>P_b, Q_b <span class="op">=</span> equilibrium(M<span class="op">=</span><span class="dv">70</span>, W<span class="op">=</span><span class="dv">20</span>)         <span class="co"># only income changes</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>P_c, Q_c <span class="op">=</span> equilibrium(M<span class="op">=</span><span class="dv">60</span>, W<span class="op">=</span><span class="dv">30</span>)         <span class="co"># only the input cost changes</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"income moves:      dQ/dP = </span><span class="sc">{</span>(Q_b <span class="op">-</span> Q_a) <span class="op">/</span> (P_b <span class="op">-</span> P_a)<span class="sc">:6.2f}</span><span class="ss">   (supply slope be1 = </span><span class="sc">{</span>be1<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"input cost moves:  dQ/dP = </span><span class="sc">{</span>(Q_c <span class="op">-</span> Q_a) <span class="op">/</span> (P_c <span class="op">-</span> P_a)<span class="sc">:6.2f}</span><span class="ss">   (demand slope al1 = </span><span class="sc">{</span>al1<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>income moves:      dQ/dP =   1.50   (supply slope be1 = 1.5)
+input cost moves:  dQ/dP =  -2.00   (demand slope al1 = -2.0)</code></pre>
+</div>
+</div>
+<p><strong>What goes wrong next.</strong> Here the model is exact, with no randomness, and you know which shifter moved. Real data also contain things you don’t observe that shift demand and supply (tastes, weather, technology). Then the equilibria no longer fall on a single curve, and it is much harder to tell which curve a cloud of points is tracing. That is the subject of Weeks 8, 10 and 14.</p>
+</section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 3</strong>. It appears in the <code>lab03</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
 <section id="this-week" class="level2">
