@@ -58,7 +58,7 @@ which suits numbers:
 
 Don't type tables of results by hand. pandas will write the Markdown for you, ready to
 paste into a Markdown cell (see the "Writing it up" section of the
-[Week 1 notebook](weeks/week01.ipynb)).
+[Week 1 notebook](weeks/week01.ipynb){target="_blank" rel="noopener"}).
 
 ## Math
 
