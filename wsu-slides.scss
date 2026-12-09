@@ -1,5 +1,20 @@
 /*-- scss:defaults --*/
 $body-bg: #ffffff;
-$link-color: #981e32;
-$presentation-heading-color: #981e32;
-$presentation-font-size-root: 30px;
+$link-color: #A60F2D;
+$presentation-heading-color: #A60F2D;
+$presentation-font-size-root: 24px;
+$presentation-heading-font-size: 1.6em;
+$presentation-h2-font-size: 1.4em;
+$presentation-h3-font-size: 1.3em;
+
+/*-- scss:rules --*/
+// Keep dense slides on the page: smaller code, output, tables, figures.
+.reveal pre code { font-size: 0.7em; max-height: none; }
+.reveal div.sourceCode { margin: 0.3em 0; }
+.reveal .cell-output pre code { font-size: 0.7em; }
+.reveal table { font-size: 0.7em; }
+.reveal .cell-output-display img, .reveal figure img { max-height: 300px; width: auto; }
+.reveal blockquote { font-size: 0.8em; }
+.reveal .slides section.smaller { font-size: 0.8em; }
+.reveal .slides section.smaller pre code { font-size: 0.5em; }
+.reveal p, .reveal li { margin-top: 0.3em; margin-bottom: 0.3em; }
