@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#from-production-to-cost" id="toc-from-production-to-cost" class="nav-link active" data-scroll-target="#from-production-to-cost">1. From production to cost</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#from-production-to-cost" id="toc-from-production-to-cost" class="nav-link" data-scroll-target="#from-production-to-cost">1. From production to cost</a></li>
   <li><a href="#short-run-cost-curves" id="toc-short-run-cost-curves" class="nav-link" data-scroll-target="#short-run-cost-curves">2. Short-run cost curves</a></li>
   <li><a href="#a-competitive-firms-supply-curve" id="toc-a-competitive-firms-supply-curve" class="nav-link" data-scroll-target="#a-competitive-firms-supply-curve">3. A competitive firm’s supply curve</a></li>
   <li><a href="#a-competitive-market-in-the-short-run" id="toc-a-competitive-market-in-the-short-run" class="nav-link" data-scroll-target="#a-competitive-market-in-the-short-run">4. A competitive market in the short run</a></li>
@@ -229,7 +231,7 @@ window.Quarto = {
   <li><a href="#a-first-regression-and-why-it-fails-for-a-market" id="toc-a-first-regression-and-why-it-fails-for-a-market" class="nav-link" data-scroll-target="#a-first-regression-and-why-it-fails-for-a-market">8. A first regression, and why it fails for a market</a></li>
   <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -256,6 +258,18 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week10.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week10.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a> (producer surplus and welfare) and the first example in <a href="https://intro.quantecon.org/lp_intro.html">FC 45. Linear Programming</a> (a firm’s production plan).</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 10</strong> (<code>lab10</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 10</strong> (costs, a firm’s supply, a market with many firms, the long run, and a price ceiling) is in the <code>probset10</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>Last week built demand from consumers. This week builds supply from firms: a production function gives a cost function, the cost function gives a supply curve, and many firms add up to market supply. Put the two sides together and you have a competitive market whose equilibrium, long-run adjustment, and welfare you can compute for cost and demand curves that have no tidy formula.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -272,6 +286,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="from-production-to-cost" class="level2">
 <h2 class="anchored" data-anchor-id="from-production-to-cost">1. From production to cost</h2>
 <p>A firm makes output <span class="math inline">\(q\)</span> from labor <span class="math inline">\(L\)</span> and capital <span class="math inline">\(K\)</span> with the Cobb–Douglas production function <span class="math inline">\(q = f(L, K) = L^{\alpha} K^{\beta}\)</span>, and pays a wage <span class="math inline">\(w\)</span> and a rental rate <span class="math inline">\(r\)</span>. The <strong>cost function</strong> <span class="math inline">\(C(q)\)</span> is the cheapest way to make <span class="math inline">\(q\)</span>:</p>
@@ -579,13 +594,14 @@ input cost:  Q-response / P-response = -1.974   (demand slope -2.0)</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 10</strong>. It appears in the <code>lab10</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 11:</strong> Monopoly and price discrimination.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a> (producer surplus and welfare) and the first example in <a href="https://intro.quantecon.org/lp_intro.html">FC 45. Linear Programming</a> (a firm’s production plan).</li>
-<li><strong>Problem Set 10</strong> (costs, a firm’s supply, a market with many firms, the long run, and a price ceiling) is in the <code>probset10</code> folder of your repo.</li>
-<li>Next week: monopoly and price discrimination.</li>
+<li>No QuantEcon chapter this week: the notebook is the reading. Review Week 6 Sections 4–6 (<code>minimize_scalar</code>, <code>minimize</code>, and <code>quad</code>), which this week uses throughout.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 10 is pushed by 11:50:59 am Thursday. Problem Set 10 is due Monday of Week 11 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

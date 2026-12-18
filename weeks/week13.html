@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#a-two-person-exchange-economy" id="toc-a-two-person-exchange-economy" class="nav-link active" data-scroll-target="#a-two-person-exchange-economy">1. A two-person exchange economy</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#a-two-person-exchange-economy" id="toc-a-two-person-exchange-economy" class="nav-link" data-scroll-target="#a-two-person-exchange-economy">1. A two-person exchange economy</a></li>
   <li><a href="#the-edgeworth-box-and-the-welfare-theorems" id="toc-the-edgeworth-box-and-the-welfare-theorems" class="nav-link" data-scroll-target="#the-edgeworth-box-and-the-welfare-theorems">2. The Edgeworth box and the welfare theorems</a></li>
   <li><a href="#many-goods-and-many-consumers" id="toc-many-goods-and-many-consumers" class="nav-link" data-scroll-target="#many-goods-and-many-consumers">3. Many goods and many consumers</a></li>
   <li><a href="#economies-as-networks" id="toc-economies-as-networks" class="nav-link" data-scroll-target="#economies-as-networks">4. Economies as networks</a></li>
@@ -227,7 +229,7 @@ window.Quarto = {
   <li><a href="#a-shock-spreading-through-the-network" id="toc-a-shock-spreading-through-the-network" class="nav-link" data-scroll-target="#a-shock-spreading-through-the-network">6. A shock spreading through the network</a></li>
   <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -254,6 +256,18 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week13.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week13.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/supply_demand_multiple_goods.html">FC 52. Supply and Demand with Many Goods</a> and <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a>.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 13</strong> (<code>lab13</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 13</strong> (an exchange economy, the contract curve, a three-good economy, and an input-output network) is in the <code>probset13</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>Until now each market was solved on its own. In a <strong>general equilibrium</strong> every price is set at once, because each consumer’s income depends on the prices of what they sell and their spending depends on the prices of everything they buy. This week you solve exchange economies with two and then many goods, check the welfare theorems numerically, and look at how a shock to one sector spreads through a network of input-output links.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -269,6 +283,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> networkx <span class="im">as</span> nx</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brentq, root</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="a-two-person-exchange-economy" class="level2">
 <h2 class="anchored" data-anchor-id="a-two-person-exchange-economy">1. A two-person exchange economy</h2>
 <p>Ana and Ben own goods but make nothing. Ana starts with the <strong>endowment</strong> <span class="math inline">\(e_A = (8, 2)\)</span> of goods 1 and 2; Ben starts with <span class="math inline">\(e_B = (2, 8)\)</span>. Both have Cobb–Douglas utility, <span class="math inline">\(u_i = x_1^{\alpha_i} x_2^{1-\alpha_i}\)</span>, with <span class="math inline">\(\alpha_A = 0.3\)</span> and <span class="math inline">\(\alpha_B = 0.6\)</span>. At prices <span class="math inline">\((p_1, p_2)\)</span> each person’s income is the value of their endowment, <span class="math inline">\(m_i = p_1 e_{i1} + p_2 e_{i2}\)</span>, and Week 9’s Cobb–Douglas demands apply: <span class="math inline">\(x_{1} = \alpha m / p_1\)</span>, <span class="math inline">\(x_2 = (1-\alpha) m / p_2\)</span>.</p>
@@ -503,13 +518,14 @@ Farming        multiplier 1.819   centrality 0.038   networkx 0.052</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 13</strong>. It appears in the <code>lab13</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 14:</strong> Regression, maximum likelihood, and AI-assisted analysis. Module 5 begins.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/supply_demand_multiple_goods.html">FC 52. Supply and Demand with Many Goods</a> and <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a>.</li>
-<li><strong>Problem Set 13</strong> (an exchange economy, the contract curve, a three-good economy, and an input-output network) is in the <code>probset13</code> folder of your repo.</li>
-<li>Next: Module 5 begins with estimation and AI-assisted analysis.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/simple_linear_regression.html">12. Simple Linear Regression Model</a> and <a href="https://intro.quantecon.org/mle_intro.html">13. Maximum Likelihood Estimation</a>. For reference: <a href="https://www.statsmodels.org/stable/example_formulas.html">statsmodels formulas</a> and the <a href="https://py-econometrics.github.io/pyfixest/quickstart.html">pyfixest quickstart</a>.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 13 is pushed by 11:50:59 am Thursday. Problem Set 13 is due Monday of Week 14 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

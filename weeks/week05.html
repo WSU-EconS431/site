@@ -193,7 +193,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#look-before-you-plot" id="toc-look-before-you-plot" class="nav-link active" data-scroll-target="#look-before-you-plot">1. Look before you plot</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#look-before-you-plot" id="toc-look-before-you-plot" class="nav-link" data-scroll-target="#look-before-you-plot">1. Look before you plot</a></li>
   <li><a href="#one-variable-its-distribution" id="toc-one-variable-its-distribution" class="nav-link" data-scroll-target="#one-variable-its-distribution">2. One variable: its distribution</a></li>
   <li><a href="#a-variable-over-time-and-why-logs" id="toc-a-variable-over-time-and-why-logs" class="nav-link" data-scroll-target="#a-variable-over-time-and-why-logs">3. A variable over time, and why logs</a></li>
   <li><a href="#comparing-several-series" id="toc-comparing-several-series" class="nav-link" data-scroll-target="#comparing-several-series">4. Comparing several series</a></li>
@@ -205,7 +207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#stating-the-finding" id="toc-stating-the-finding" class="nav-link" data-scroll-target="#stating-the-finding">Stating the finding</a></li>
   </ul></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -232,6 +234,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week05.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week05.ipynb">Open in Colab</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <a href="https://intro.quantecon.org/long_run_growth.html">FC 2. Long-Run Growth</a> from <em>A First Course in Quantitative Economics with Python</em>.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 5</strong> (<code>lab05</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 5</strong> (growth and recessions in figures) is in the <code>probset05</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>Last week you loaded and reshaped tables. This week you use them to <strong>find out what the data say</strong>: how a variable is distributed, how it moves over time, how groups differ, and how two variables relate. Exploratory analysis is a loop of questions and quick figures, followed by a few figures built to be read by someone else. The reading, <a href="https://intro.quantecon.org/long_run_growth.html">FC 2. Long-Run Growth</a>, asks the same kind of questions of the same Maddison data.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -256,6 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>mpd.loc[mpd[<span class="st">"gdppc"</span>] <span class="op">&lt;=</span> <span class="dv">0</span>, <span class="st">"gdppc"</span>] <span class="op">=</span> np.nan        <span class="co"># zeros are placeholders (Week 4)</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>DATA<span class="sc">}</span><span class="ss">/country_groups.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="look-before-you-plot" class="level2">
 <h2 class="anchored" data-anchor-id="look-before-you-plot">1. Look before you plot</h2>
 <p>Week 4’s habits, as a routine you can run on any new table: the shape, the types, how much is missing, and whether the key columns identify rows uniquely.</p>
@@ -679,13 +694,14 @@ pop            0.207</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 5</strong>. It appears in the <code>lab05</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 6:</strong> Root-finding and optimization. Module 3 begins: solving models numerically.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <a href="https://intro.quantecon.org/long_run_growth.html">FC 2. Long-Run Growth</a> from <em>A First Course in Quantitative Economics with Python</em>.</li>
-<li><strong>Problem Set 5</strong> (growth and recessions in figures) is in the <code>probset05</code> folder of your repo.</li>
-<li>Module 3 starts next week: solving models numerically.</li>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/scipy.html">12. SciPy</a>.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 5 is pushed by 11:50:59 am Thursday. Problem Set 5 is due Monday of Week 6 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

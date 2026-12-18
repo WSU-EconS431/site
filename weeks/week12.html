@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#games-as-payoff-matrices" id="toc-games-as-payoff-matrices" class="nav-link active" data-scroll-target="#games-as-payoff-matrices">1. Games as payoff matrices</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#games-as-payoff-matrices" id="toc-games-as-payoff-matrices" class="nav-link" data-scroll-target="#games-as-payoff-matrices">1. Games as payoff matrices</a></li>
   <li><a href="#mixed-strategies" id="toc-mixed-strategies" class="nav-link" data-scroll-target="#mixed-strategies">2. Mixed strategies</a></li>
   <li><a href="#cournot-duopoly-best-responses-and-equilibrium" id="toc-cournot-duopoly-best-responses-and-equilibrium" class="nav-link" data-scroll-target="#cournot-duopoly-best-responses-and-equilibrium">3. Cournot duopoly: best responses and equilibrium</a></li>
   <li><a href="#best-response-dynamics" id="toc-best-response-dynamics" class="nav-link" data-scroll-target="#best-response-dynamics">4. Best-response dynamics</a></li>
@@ -229,7 +231,7 @@ window.Quarto = {
   <li><a href="#can-collusion-last-the-repeated-game" id="toc-can-collusion-last-the-repeated-game" class="nav-link" data-scroll-target="#can-collusion-last-the-repeated-game">8. Can collusion last? The repeated game</a></li>
   <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -256,6 +258,19 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week12.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week12.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 12</strong> (<code>lab12</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 12</strong> (equilibria of matrix games, Cournot and Stackelberg with different costs, best-response dynamics, and collusion) is in the <code>probset12</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li>Capstone teams have their <strong>progress check-in</strong> this week.</li>
+</ul>
 <p>When a few firms share a market, each one’s best choice depends on what the others do. Game theory gives the solution concept, <strong>Nash equilibrium</strong>: a set of choices where nobody wants to change given what everyone else is doing. This week you find equilibria of small games by brute force, then of oligopoly models (Cournot, Bertrand, Stackelberg) by combining Week 6’s optimizers into best-response functions and solving for the point where they meet.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -271,6 +286,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, minimize, root</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quantecon.game_theory <span class="im">import</span> NormalFormGame, Player, pure_nash_brute, support_enumeration</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="games-as-payoff-matrices" class="level2">
 <h2 class="anchored" data-anchor-id="games-as-payoff-matrices">1. Games as payoff matrices</h2>
 <p>Two gas stations choose a <strong>High</strong> or <strong>Low</strong> price. Rows are station 1’s choices, columns are station 2’s; <code>A[i, j]</code> is station 1’s profit and <code>B[i, j]</code> is station 2’s when 1 plays row <code>i</code> and 2 plays column <code>j</code>.</p>
@@ -504,13 +520,14 @@ Collusion: prices [105. 105.], profit each 4512.50</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 12</strong>. It appears in the <code>lab12</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs. Capstone teams also have their <strong>progress check-in</strong> this week.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 13:</strong> General equilibrium, many goods, and networks.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
-<li><strong>Problem Set 12</strong> (equilibria of matrix games, Cournot and Stackelberg with different costs, best-response dynamics, and collusion) is in the <code>probset12</code> folder of your repo.</li>
-<li>Next week: general equilibrium, many goods, and networks.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/supply_demand_multiple_goods.html">FC 52. Supply and Demand with Many Goods</a> and <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a>.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 12 is pushed by 11:50:59 am Thursday. Problem Set 12 is due Monday of Week 13 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

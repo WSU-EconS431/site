@@ -219,14 +219,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-monopoly-price-and-the-markup-rule" id="toc-the-monopoly-price-and-the-markup-rule" class="nav-link active" data-scroll-target="#the-monopoly-price-and-the-markup-rule">1. The monopoly price and the markup rule</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#the-monopoly-price-and-the-markup-rule" id="toc-the-monopoly-price-and-the-markup-rule" class="nav-link" data-scroll-target="#the-monopoly-price-and-the-markup-rule">1. The monopoly price and the markup rule</a></li>
   <li><a href="#what-monopoly-costs-society" id="toc-what-monopoly-costs-society" class="nav-link" data-scroll-target="#what-monopoly-costs-society">2. What monopoly costs society</a></li>
   <li><a href="#third-degree-price-discrimination" id="toc-third-degree-price-discrimination" class="nav-link" data-scroll-target="#third-degree-price-discrimination">3. Third-degree price discrimination</a></li>
   <li><a href="#two-part-tariffs" id="toc-two-part-tariffs" class="nav-link" data-scroll-target="#two-part-tariffs">4. Two-part tariffs</a></li>
   <li><a href="#bundling-by-simulation" id="toc-bundling-by-simulation" class="nav-link" data-scroll-target="#bundling-by-simulation">5. Bundling, by simulation</a></li>
   <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">6. Working with an AI assistant</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">7. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -253,6 +255,18 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week11.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week11.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>No QuantEcon chapter this week: the notebook is the reading. Review Week 6 Sections 4–6 (<code>minimize_scalar</code>, <code>minimize</code>, and <code>quad</code>), which this week uses throughout.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 11</strong> (<code>lab11</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 11</strong> (a monopoly markup, the cost of monopoly, price discrimination, a two-part tariff, and bundling) is in the <code>probset11</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>A competitive firm takes the price as given. A firm with market power chooses it, and it can do better still by charging different buyers different prices, charging an entry fee, or selling goods in bundles. This week you compute the monopoly price for demand curves of any shape, measure what market power costs society, and compare pricing strategies that are hard to analyze on paper but easy to simulate.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -268,6 +282,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, minimize</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="the-monopoly-price-and-the-markup-rule" class="level2">
 <h2 class="anchored" data-anchor-id="the-monopoly-price-and-the-markup-rule">1. The monopoly price and the markup rule</h2>
 <p>A monopolist with constant marginal cost <span class="math inline">\(c\)</span> faces demand <span class="math inline">\(Q(p)\)</span> and chooses the price to maximize <span class="math inline">\((p - c)\,Q(p)\)</span>. With constant-elasticity demand <span class="math inline">\(Q = A p^{-\varepsilon}\)</span> (<span class="math inline">\(\varepsilon &gt; 1\)</span>) calculus gives the <strong>Lerner rule</strong></p>
@@ -457,13 +472,14 @@ bundle:     price 0.787, profit per consumer 0.5415</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">7. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 11</strong>. It appears in the <code>lab11</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 12:</strong> Oligopoly and game theory.</p>
+<p>Before class:</p>
 <ul>
-<li>No QuantEcon chapter this week: the notebook is the reading. Review Week 6 Sections 4–6 (<code>minimize_scalar</code>, <code>minimize</code>, and <code>quad</code>), which this week uses throughout.</li>
-<li><strong>Problem Set 11</strong> (a monopoly markup, the cost of monopoly, price discrimination, a two-part tariff, and bundling) is in the <code>probset11</code> folder of your repo.</li>
-<li>Next week: oligopoly and game theory.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 11 is pushed by 11:50:59 am Thursday. Problem Set 11 is due Monday of Week 12 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

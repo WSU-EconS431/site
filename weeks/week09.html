@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#preferences-as-functions" id="toc-preferences-as-functions" class="nav-link active" data-scroll-target="#preferences-as-functions">1. Preferences as functions</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#preferences-as-functions" id="toc-preferences-as-functions" class="nav-link" data-scroll-target="#preferences-as-functions">1. Preferences as functions</a></li>
   <li><a href="#the-best-bundle-for-any-utility-function" id="toc-the-best-bundle-for-any-utility-function" class="nav-link" data-scroll-target="#the-best-bundle-for-any-utility-function">2. The best bundle, for any utility function</a></li>
   <li><a href="#demand-curves-engel-curves-and-elasticities" id="toc-demand-curves-engel-curves-and-elasticities" class="nav-link" data-scroll-target="#demand-curves-engel-curves-and-elasticities">3. Demand curves, Engel curves, and elasticities</a></li>
   <li><a href="#income-and-substitution-effects" id="toc-income-and-substitution-effects" class="nav-link" data-scroll-target="#income-and-substitution-effects">4. Income and substitution effects</a></li>
@@ -227,7 +229,7 @@ window.Quarto = {
   <li><a href="#from-one-consumer-to-a-market" id="toc-from-one-consumer-to-a-market" class="nav-link" data-scroll-target="#from-one-consumer-to-a-market">6. From one consumer to a market</a></li>
   <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -254,6 +256,18 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week09.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week09.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>, the sections on consumer surplus.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 9</strong> (<code>lab09</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 9</strong> (a CES consumer: demand, elasticities, Slutsky, and the cost of a price rise) is in the <code>probset09</code> folder of your repo. Released Monday; the due date is in Canvas (spring break follows this week).</li>
+</ul>
 <p>Module 4 turns the tools of Modules 1–3 on microeconomic theory. This week starts with the consumer: a utility function, a budget, and the best bundle. On paper you solve these with a Lagrangian and only for a few tidy utility functions. In code, one short function solves <em>any</em> well-behaved utility function, and from it you build demand curves, Engel curves, income and substitution effects, and the dollar cost of a price change.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -270,6 +284,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="preferences-as-functions" class="level2">
 <h2 class="anchored" data-anchor-id="preferences-as-functions">1. Preferences as functions</h2>
 <p>A utility function takes a bundle <span class="math inline">\((x, y)\)</span> and returns a number; only the ranking of bundles matters. Four standard shapes:</p>
@@ -557,13 +572,14 @@ the richest 10% buy 25% of the good</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 9</strong>. It appears in the <code>lab09</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 10:</strong> Producer theory, competitive markets, and welfare. Spring break (March 15–19) comes first, so there is no class between Weeks 9 and 10.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>, the sections on consumer surplus.</li>
-<li><strong>Problem Set 9</strong> (a CES consumer: demand, elasticities, Slutsky, and the cost of a price rise) is in the <code>probset09</code> folder of your repo.</li>
-<li>Next week: producer theory, competitive markets, and welfare.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a> (producer surplus and welfare) and the first example in <a href="https://intro.quantecon.org/lp_intro.html">FC 45. Linear Programming</a> (a firm’s production plan).</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 9 is pushed by 11:50:59 am Thursday. Problem Set 9 is due on the date in Canvas (spring break follows this week). Exact dates are in Canvas.</p>
 
 
 </section>

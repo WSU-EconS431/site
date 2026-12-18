@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-arrays" id="toc-why-arrays" class="nav-link active" data-scroll-target="#why-arrays">1. Why arrays?</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#why-arrays" id="toc-why-arrays" class="nav-link" data-scroll-target="#why-arrays">1. Why arrays?</a></li>
   <li><a href="#making-arrays" id="toc-making-arrays" class="nav-link" data-scroll-target="#making-arrays">2. Making arrays</a></li>
   <li><a href="#indexing-slicing-and-boolean-masks" id="toc-indexing-slicing-and-boolean-masks" class="nav-link" data-scroll-target="#indexing-slicing-and-boolean-masks">3. Indexing, slicing, and Boolean masks</a></li>
   <li><a href="#functions-that-work-on-arrays" id="toc-functions-that-work-on-arrays" class="nav-link" data-scroll-target="#functions-that-work-on-arrays">4. Functions that work on arrays</a></li>
@@ -229,7 +231,7 @@ window.Quarto = {
   <li><a href="#market-demand-from-individual-buyers" id="toc-market-demand-from-individual-buyers" class="nav-link" data-scroll-target="#market-demand-from-individual-buyers">8. Market demand from individual buyers</a></li>
   <li><a href="#shifters-how-income-and-input-costs-trace-out-the-curves" id="toc-shifters-how-income-and-input-costs-trace-out-the-curves" class="nav-link" data-scroll-target="#shifters-how-income-and-input-costs-trace-out-the-curves">9. Shifters: how income and input costs trace out the curves</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -256,6 +258,18 @@ window.Quarto = {
 
 
 <p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week03.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week03.ipynb">Open in Colab</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/numpy.html">10. NumPy</a> and <a href="https://python-programming.quantecon.org/matplotlib.html">11. Matplotlib</a>.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 3</strong> (<code>lab03</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 3</strong> (vectorized market and plot) is in the <code>probset03</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>Last week every calculation happened one number at a time inside a loop. Economic models usually need the same calculation at thousands of prices, quantities, or parameter values. <strong>NumPy</strong> arrays do that in one line, much faster, in code that reads like the algebra. <strong>Matplotlib</strong> then turns the results into figures.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -272,6 +286,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>a, b, c, d <span class="op">=</span> <span class="dv">90</span>, <span class="fl">1.5</span>, <span class="dv">0</span>, <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="why-arrays" class="level2">
 <h2 class="anchored" data-anchor-id="why-arrays">1. Why arrays?</h2>
 <p>Python lists are general containers, not vectors. Arithmetic on a list either repeats it or fails (the second cell fails on purpose; if Run All stops there, keep going a cell at a time):</p>
@@ -369,6 +384,7 @@ window.Quarto = {
 [ 0. 15. 30. 45. 60.]</code></pre>
 </div>
 </div>
+<p>Note that <strong>Python uses 0-based indexing</strong> across sequences (lists, tuples, strings)—and <a href="https://python-programming.quantecon.org/numpy.html">NumPy</a> arrays follow the same convention—where an index acts as an offset from the start. For a contiguous array: &gt; - <code>grid[0] = base + 0 * element_size</code> → 0 &gt; - <code>grid[1] = base + 1 * element_size</code> → 1 &gt; - <code>grid[a:b]</code> has <code>b - a</code> elements (when <code>a</code> and <code>b</code> are within bounds and <code>a &lt;= b</code>) &gt; - <code>grid[-1]</code> is the last element (<code>len(grid) + i</code> when <code>i &lt; 0</code>) &gt; - <code>grid[-2]</code> is the second-to-last element</p>
 <p>Comparing an array to a number gives an array of <code>True</code>/<code>False</code> values, called a <strong>Boolean mask</strong>. Using a mask as an index keeps the elements where it is <code>True</code>. This is how you ask questions of a whole grid at once:</p>
 <div id="c013" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>qd <span class="op">=</span> a <span class="op">-</span> b <span class="op">*</span> grid</span>
@@ -472,8 +488,8 @@ How many: 4</code></pre>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"vectorized: </span><span class="sc">{</span>t_vec<span class="sc">:.4f}</span><span class="ss"> s  (</span><span class="sc">{</span>t_loop <span class="op">/</span> t_vec<span class="sc">:.0f}</span><span class="ss">x faster)"</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same answer:"</span>, np.isclose(total, total_vec))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>loop:       0.221 s
-vectorized: 0.0112 s  (20x faster)
+<pre><code>loop:       0.217 s
+vectorized: 0.0119 s  (18x faster)
 same answer: True</code></pre>
 </div>
 </div>
@@ -729,13 +745,14 @@ input cost moves:  dQ/dP =  -2.00   (demand slope al1 = -2.0)</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 3</strong>. It appears in the <code>lab03</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 4:</strong> pandas for economic data. Module 2 begins: working with real data.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/numpy.html">10. NumPy</a> and <a href="https://python-programming.quantecon.org/matplotlib.html">11. Matplotlib</a>.</li>
-<li><strong>Problem Set 3</strong> (vectorized market and plot) is in the <code>probset03</code> folder of your repo.</li>
-<li>Module 1 ends here. Week 4 starts working with real economic data in pandas.</li>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/pandas.html">17. Pandas</a>.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 3 is pushed by 11:50:59 am Thursday. Problem Set 3 is due Monday of Week 4 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

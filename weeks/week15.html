@@ -222,13 +222,15 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#schellings-segregation-model" id="toc-schellings-segregation-model" class="nav-link active" data-scroll-target="#schellings-segregation-model">1. Schelling’s segregation model</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#schellings-segregation-model" id="toc-schellings-segregation-model" class="nav-link" data-scroll-target="#schellings-segregation-model">1. Schelling’s segregation model</a></li>
   <li><a href="#many-runs-and-a-parameter-sweep" id="toc-many-runs-and-a-parameter-sweep" class="nav-link" data-scroll-target="#many-runs-and-a-parameter-sweep">2. Many runs and a parameter sweep</a></li>
   <li><a href="#an-economic-abm-random-exchange-and-the-wealth-distribution" id="toc-an-economic-abm-random-exchange-and-the-wealth-distribution" class="nav-link" data-scroll-target="#an-economic-abm-random-exchange-and-the-wealth-distribution">3. An economic ABM: random exchange and the wealth distribution</a></li>
   <li><a href="#the-same-model-in-mesa" id="toc-the-same-model-in-mesa" class="nav-link" data-scroll-target="#the-same-model-in-mesa">4. The same model in Mesa</a></li>
   <li><a href="#a-checklist-for-any-abm" id="toc-a-checklist-for-any-abm" class="nav-link" data-scroll-target="#a-checklist-for-any-abm">5. A checklist for any ABM</a></li>
   <li><a href="#the-agent-based-model-lab" id="toc-the-agent-based-model-lab" class="nav-link" data-scroll-target="#the-agent-based-model-lab">6. The agent-based model lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -255,6 +257,18 @@ window.Quarto = {
 
 
 <p><a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week15.ipynb">Open in Colab</a> · <a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week15.ipynb">View on GitHub</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/schelling.html">31. Racial Segregation</a> (the Schelling model, written with classes rather than arrays). Optional: <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Agent-based model lab</strong> (<code>abmlab15</code>): start in class on Tuesday, continue Thursday.</li>
+<li><strong>Capstone:</strong> finish your analysis; presentations are next week.</li>
+</ul>
 <p>Every model so far has jumped straight to the outcome: solve for the price where demand equals supply, or the quantity where marginal profit is zero. An <strong>agent-based model (ABM)</strong> instead simulates the individuals (households, traders, firms) one decision at a time, following simple rules, and lets the aggregate outcome <strong>emerge</strong> from their interactions. ABMs are useful when agents differ from each other, interact locally, or follow rules of thumb rather than optimizing, which are exactly the cases where an equilibrium is hard to write down.</p>
 <p>The price of that flexibility is that an ABM gives you <strong>simulated data, not a formula</strong>. So the habits from Week 8 matter: fix seeds, repeat runs, report distributions, and check the model against an analytical case whenever there is one.</p>
 <p><strong>After this week you can:</strong></p>
@@ -274,6 +288,7 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"IProgress not found"</span>)   <span class="co"># harmless notice from a Mesa dependency</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mesa</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="schellings-segregation-model" class="level2">
 <h2 class="anchored" data-anchor-id="schellings-segregation-model">1. Schelling’s segregation model</h2>
 <p>In 1971 Thomas Schelling asked how much a preference for similar neighbors it takes to produce a segregated city. His model, which you read about in <a href="https://intro.quantecon.org/schelling.html">FC 31</a>, works like this:</p>
@@ -624,13 +639,10 @@ Gini, average over the last 1,000 periods: 0.528  (theory: 0.524)</code></pre>
 <h2 class="anchored" data-anchor-id="the-agent-based-model-lab">6. The agent-based model lab</h2>
 <p>This week’s two class sessions are work time for the <strong>agent-based model lab</strong>, worth 10% of your grade. It appears in the <code>abmlab15</code> folder of your repository; work individually or in a pair. You build a market of buyers and sellers who trade with <strong>no intelligence at all</strong>, bidding at random subject only to never trading at a loss, and test whether the market still finds the competitive equilibrium you’d compute from supply and demand. The due date is in Canvas.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
-<ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/schelling.html">31. Racial Segregation</a> (the Schelling model, written with classes rather than arrays). Optional: <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>.</li>
-<li><strong>Agent-based model lab</strong> (<code>abmlab15</code>): start in class on Tuesday, continue Thursday.</li>
-<li><strong>Capstone:</strong> finish your analysis; presentations are next week.</li>
-</ul>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 16:</strong> Capstone presentations, in our final exam period (finals week). There is no new reading, lab, or problem set.</p>
+<p><strong>Reminder, due from this week:</strong> Finish the agent-based model lab (<code>abmlab15</code>). Exact dates are in Canvas.</p>
 
 
 </section>

@@ -219,7 +219,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#random-numbers-reproducibly" id="toc-random-numbers-reproducibly" class="nav-link active" data-scroll-target="#random-numbers-reproducibly">1. Random numbers, reproducibly</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#random-numbers-reproducibly" id="toc-random-numbers-reproducibly" class="nav-link" data-scroll-target="#random-numbers-reproducibly">1. Random numbers, reproducibly</a></li>
   <li><a href="#the-law-of-large-numbers" id="toc-the-law-of-large-numbers" class="nav-link" data-scroll-target="#the-law-of-large-numbers">2. The law of large numbers</a></li>
   <li><a href="#how-wrong-is-a-simulation-the-standard-error" id="toc-how-wrong-is-a-simulation-the-standard-error" class="nav-link" data-scroll-target="#how-wrong-is-a-simulation-the-standard-error">3. How wrong is a simulation? The standard error</a></li>
   <li><a href="#the-central-limit-theorem" id="toc-the-central-limit-theorem" class="nav-link" data-scroll-target="#the-central-limit-theorem">4. The central limit theorem</a></li>
@@ -228,7 +230,7 @@ window.Quarto = {
   <li><a href="#random-shocks-through-a-model" id="toc-random-shocks-through-a-model" class="nav-link" data-scroll-target="#random-shocks-through-a-model">7. Random shocks through a model</a></li>
   <li><a href="#why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve" id="toc-why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve" class="nav-link" data-scroll-target="#why-a-cloud-of-prices-and-quantities-isnt-a-demand-curve">8. Why a cloud of prices and quantities isn’t a demand curve</a></li>
   <li><a href="#in-class-work" id="toc-in-class-work" class="nav-link" data-scroll-target="#in-class-work">9. In-class work</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -255,6 +257,18 @@ window.Quarto = {
 
 
 <p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week08.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week08.ipynb">Open in Colab</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://intro.quantecon.org/lln_clt_intro.html">FC 10. LLN and CLT</a>, and review Weeks 1–7 for the midterm.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>No lab this week:</strong> the midterm is this week.</li>
+<li><strong>Problem Set 8</strong> (a short review of Weeks 2–8, released at the end of Week 7) is in the <code>probset08</code> folder of your repo. It is due Monday of Week 9.</li>
+</ul>
 <p>Some questions have no formula but can be answered by <strong>simulation</strong>: build the process in code, run it many times, and look at what happens. Simulation answers “how uncertain is this estimate?”, “what does a shock to a model do to the <em>distribution</em> of outcomes?”, and “does my formula agree with a brute-force check?”</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -272,6 +286,7 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brentq</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="random-numbers-reproducibly" class="level2">
 <h2 class="anchored" data-anchor-id="random-numbers-reproducibly">1. Random numbers, reproducibly</h2>
 <p>A computer’s “random” numbers come from a deterministic recipe started at a <strong>seed</strong>. The same seed gives the same numbers every run, which is what you want in a notebook: your results should not change when someone re-runs it. Create one generator, <code>rng</code>, and draw everything from it.</p>
@@ -528,13 +543,14 @@ sd(u_d) = 0.2, sd(u_s) = 0.8:  fitted slope -1.365,  formula -1.365</code></pre>
 <h2 class="anchored" data-anchor-id="in-class-work">9. In-class work</h2>
 <p><strong>There is no Lab 8: the midterm is this week.</strong> Week 7’s lab was the practice run. After the midterm, the second class session is a regular lecture on this notebook.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 9:</strong> Consumer theory, computationally. Module 4 begins: microeconomic applications.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://intro.quantecon.org/lln_clt_intro.html">FC 10. LLN and CLT</a>, and review Weeks 1–7 for the midterm.</li>
-<li><strong>Problem Set 8</strong> (a short review of Weeks 2–8, released at the end of Week 7) is in the <code>probset08</code> folder of your repo. It is due Monday of Week 9.</li>
-<li>Next: Module 4 begins.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>, the sections on consumer surplus.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Problem Set 8 is due Monday of Week 9 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>

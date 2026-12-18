@@ -219,7 +219,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-changes-with-ai-this-week" id="toc-what-changes-with-ai-this-week" class="nav-link active" data-scroll-target="#what-changes-with-ai-this-week">What changes with AI this week</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a>
+  <ul class="collapse">
+  <li><a href="#what-changes-with-ai-this-week" id="toc-what-changes-with-ai-this-week" class="nav-link" data-scroll-target="#what-changes-with-ai-this-week">What changes with AI this week</a></li>
+  </ul></li>
   <li><a href="#an-equilibrium-with-a-tax" id="toc-an-equilibrium-with-a-tax" class="nav-link" data-scroll-target="#an-equilibrium-with-a-tax">1. An equilibrium with a tax</a></li>
   <li><a href="#passing-parameters-with-args" id="toc-passing-parameters-with-args" class="nav-link" data-scroll-target="#passing-parameters-with-args">2. Passing parameters with <code>args</code></a></li>
   <li><a href="#systems-of-equations-root" id="toc-systems-of-equations-root" class="nav-link" data-scroll-target="#systems-of-equations-root">3. Systems of equations: <code>root</code></a></li>
@@ -229,7 +233,7 @@ window.Quarto = {
   <li><a href="#when-solvers-fail" id="toc-when-solvers-fail" class="nav-link" data-scroll-target="#when-solvers-fail">7. When solvers fail</a></li>
   <li><a href="#shifters-and-tracing-out-a-curve-numerically" id="toc-shifters-and-tracing-out-a-curve-numerically" class="nav-link" data-scroll-target="#shifters-and-tracing-out-a-curve-numerically">8. Shifters and tracing out a curve, numerically</a></li>
   <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
-  <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
+  <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
     </div>
@@ -256,6 +260,18 @@ window.Quarto = {
 
 
 <p><a href="https://github.com/WSU-EconS431/site/blob/main/weeks/week06.ipynb">View on GitHub</a> · <a href="https://codespaces.new/WSU-EconS431/site?quickstart=1">Open in Codespaces</a> · <a href="https://colab.research.google.com/github/WSU-EconS431/site/blob/main/weeks/week06.ipynb">Open in Colab</a></p>
+<section id="before-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<ul>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/scipy.html">12. SciPy</a>.</li>
+</ul>
+</section>
+<section id="this-week" class="level2">
+<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<ul>
+<li><strong>Lab 6</strong> (<code>lab06</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 6</strong> (a market with a tax, a monopoly, a consumer’s choice) is in the <code>probset06</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+</ul>
 <p>Most economic models have an equilibrium that solves an equation or a choice that maximizes an objective, and most realistic versions have no tidy formula. In Week 2 you wrote <strong>bisection</strong> to solve an equation by repeatedly halving a bracket, and in Week 3 you searched a <strong>grid</strong> for a maximum. This week you use SciPy’s professional versions of both, and learn what to check afterward.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
@@ -275,6 +291,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brentq, root_scalar, root, minimize_scalar, minimize</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 </section>
 <section id="an-equilibrium-with-a-tax" class="level2">
 <h2 class="anchored" data-anchor-id="an-equilibrium-with-a-tax">1. An equilibrium with a tax</h2>
@@ -349,7 +366,7 @@ bisection: root 4.97219122, 47 iterations</code></pre>
 <span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 1</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> brentq(excess, <span class="ansi-green-fg">10</span>, <span class="ansi-green-fg">100</span>)       <span style="font-style:italic;color:rgb(95,135,135)"># excess demand is negative at both ends: no bracket</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">/tmp/w/site/.venv/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">/home/user/site/.venv/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py:858</span>, in <span class="ansi-cyan-fg">brentq</span><span class="ansi-blue-fg">(f, a, b, args, xtol, rtol, maxiter, full_output, disp)</span>
 <span class="ansi-green-fg">    856</span>     <span style="font-weight:bold;color:rgb(0,135,0)">raise</span> <span style="font-weight:bold;color:rgb(215,95,95)">ValueError</span>(<span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">rtol too small (</span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg"> &lt; </span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>_rtol<span style="font-weight:bold;color:rgb(175,95,135)">:</span><span class="ansi-yellow-fg">g</span><span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg">)</span><span class="ansi-yellow-fg">"</span>)
 <span class="ansi-green-fg">    857</span> f = _wrap_nan_raise(f)
 <span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">858</span> r = <span class="ansi-black-fg ansi-yellow-bg">_zeros</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_brentq</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">f</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">a</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">b</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">xtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">rtol</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">maxiter</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">args</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">full_output</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">disp</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
@@ -609,13 +626,14 @@ input cost varies:  slope of ln Q on ln P = -1.500   (demand elasticity -eps = -
 <h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 6</strong>. It appears in the <code>lab06</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
-<section id="this-week" class="level2">
-<h2 class="anchored" data-anchor-id="this-week">This week</h2>
+<section id="next-week" class="level2">
+<h2 class="anchored" data-anchor-id="next-week">Next week</h2>
+<p><strong>Week 7:</strong> Linear algebra and Markov chains.</p>
+<p>Before class:</p>
 <ul>
-<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://python-programming.quantecon.org/scipy.html">12. SciPy</a>.</li>
-<li><strong>Problem Set 6</strong> (a market with a tax, a monopoly, a consumer’s choice) is in the <code>probset06</code> folder of your repo.</li>
-<li>Next week: linear algebra and Markov chains.</li>
+<li>Read <em>Python Programming for Economics and Finance</em>: <a href="https://intro.quantecon.org/linear_equations.html">FC 17. Linear Equations and Matrix Algebra</a> and <a href="https://intro.quantecon.org/markov_chains_I.html">FC 40. Markov Chains: Basic Concepts</a>.</li>
 </ul>
+<p><strong>Reminder, due from this week:</strong> Lab 6 is pushed by 11:50:59 am Thursday. Problem Set 6 is due Monday of Week 7 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
 
 </section>
