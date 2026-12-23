@@ -157,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#each-time" id="toc-each-time" class="nav-link active" data-scroll-target="#each-time">Each time you work</a></li>
   <li><a href="#every-problem-set-and-lab" id="toc-every-problem-set-and-lab" class="nav-link" data-scroll-target="#every-problem-set-and-lab">Every problem set and lab</a></li>
-  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road</a></li>
+  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road for managing your repository</a></li>
   </ul>
 </nav>
     </div>
@@ -211,12 +211,12 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </section>
 <section id="rules" class="level2">
-<h2 class="anchored" data-anchor-id="rules">Rules of the road</h2>
+<h2 class="anchored" data-anchor-id="rules">Rules of the road for managing your repository</h2>
 <ul>
 <li>Your repo is private. Never make it public or share it, even after the course, unless an assignment says it may be shared.</li>
-<li>Use relative paths (<code>data/prices.csv</code>), never full paths like <code>C:\Users\...</code> or <code>/workspaces/...</code>. Your code must run on the instructor’s machine.</li>
-<li>Don’t commit <code>.venv/</code> or big data files. GitHub rejects files over 100 MB, and your repo’s <code>.gitignore</code> handles the common cases.</li>
-<li>Don’t change <code>pyproject.toml</code> or <code>uv.lock</code>. If you think you need another package, ask on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</li>
+<li><strong>Use relative paths when your code reads or writes a file.</strong> A path is the address of a file on a computer. It matters any time your code loads a file (for example <code>pd.read_csv(...)</code>) or saves one (for example a figure or a cleaned data set). Write <code>"data/prices.csv"</code> (a <em>relative</em> path: it starts from the folder your notebook is in), not <code>"C:\Users\yourname\..."</code> or <code>"/workspaces/..."</code> (a <em>full</em> path). A full path exists only on your own computer or your own Codespace. The instructor runs your notebook on a different machine, where that folder does not exist, so the code would fail. You will not need to write paths for data that comes with a lab or problem set; the notebook already loads it for you. Leave those lines as they are.</li>
+<li><strong>Don’t add <code>.venv/</code> or large data files to your repo</strong> (that is, don’t commit them). <code>.venv/</code> is the folder where Python keeps the course’s packages. It is created automatically, and each computer builds its own, so it never belongs in your repo. GitHub also rejects any file over 100 MB, which blocks your whole push until the file is removed. To prevent this, your repo includes a file named <code>.gitignore</code>. It is a list that tells Git which files to ignore, so they never get uploaded. It is already set up, and you normally never need to touch it. It covers <code>.venv/</code>, <code>data/raw/</code>, and <code>.dta</code> and <code>.parquet</code> files. If you need to save a large data file, put it in <code>data/raw/</code> or ask on Discussions first.</li>
+<li><strong>Don’t change <code>pyproject.toml</code> or <code>uv.lock</code>.</strong> Together they list the Python packages the course uses, and the autograder depends on them, so editing them can break your grading. If you think you need another package, ask on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a>.</li>
 <li><strong>Asking for help:</strong> see <a href="./setup-faq.html#getting-help">Getting help</a>.</li>
 </ul>
 
