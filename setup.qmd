@@ -42,6 +42,9 @@ Edge, Firefox, or Safari), and your phone for GitHub's sign-in codes.
      Positron is built on.
    - If it offers to turn on GitHub Copilot or AI code completions, skip it for
      now. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)).
+   - **Set a shorter idle timeout now (one minute, saves hours).** Your free
+     Codespaces time is limited, and a codespace left running keeps using it.
+     See [Make your hours last](workflow.qmd#conserve).
 
 4. **Check it.** Open a terminal: click the **☰** menu at the top left, then
    **Terminal > New Terminal** (or press **Ctrl+`**). Run:
@@ -113,7 +116,9 @@ open and the setup steps above are done:
 2. **Work:** open the Lab 1 (`lab01`) notebook in your repo and tick the checklist.
 3. **Commit and push:** commit your change with a short message, then click
    **Sync Changes** again.
-4. **Close up:** close the browser tab. The codespace stops by itself after 30 idle minutes.
+4. **Close up:** stop your codespace (not just the browser tab) at
+   [github.com/codespaces](https://github.com/codespaces): **⋯ > Stop codespace**.
+   See [Make your hours last](workflow.qmd#conserve).
 
 The full routine, including how to hand in problem sets, is on the
 [Computing workflow](workflow.qmd) page. Keep it handy.

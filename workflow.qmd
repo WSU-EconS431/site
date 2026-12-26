@@ -24,15 +24,60 @@ If something goes wrong, check the [FAQ](setup-faq.qmd).
 - **Before you leave: commit and push.** Your work is only safe once it's on
   GitHub. A codespace you stop using for a few weeks is deleted, and anything
   not pushed goes with it.
-- **Then close the tab.** The codespace stops by itself after 30 idle minutes.
-  To stop it right away, go to [github.com/codespaces](https://github.com/codespaces),
-  click **⋯** next to it, and choose **Stop codespace**.
+- **Then stop your codespace.** Closing the tab does *not* stop it: it keeps
+  running, and using your hours, until the idle timeout ends it. Go to
+  [github.com/codespaces](https://github.com/codespaces), click **⋯** next to
+  it, and choose **Stop codespace**. Stopping is safe: your files are kept, and
+  reopening it later takes under a minute.
 - **On a lab or shared computer,** sign out of GitHub when you're done.
 
-**Your monthly allowance:** your GitHub account includes about 60 hours of
-codespace time a month, or 90 once your student benefits are approved. That's
-plenty for this course if you stop your codespace when you're done. You can see
-your usage under **Settings > Billing** on GitHub.
+## Make your hours last {#conserve}
+
+**Your monthly allowance.** A free GitHub account includes 120 "core-hours" of
+Codespaces a month. The course codespace uses 2 cores, so that is about **60 hours
+of real time**. With GitHub Education student benefits (GitHub Pro) it is 180
+core-hours, about **90 hours**. The allowance resets at the start of each month, and
+unused hours don't carry over. Time counts only while the codespace is *running*:
+a stopped codespace uses none. That is plenty for this course, **but only if you
+stop your codespace when you're done.** A codespace left running overnight uses
+up 8 to 10 hours of that allowance.
+
+Do these, in this order of importance:
+
+1. **Stop your codespace when you finish.** Closing the tab does not stop it.
+   Go to [github.com/codespaces](https://github.com/codespaces), click **⋯**, and
+   choose **Stop codespace**. Commit and push first.
+2. **Set a short idle timeout, once.** The default is 30 idle minutes, which is
+   wasted time every session. Click your profile picture (top right) > **Settings**.
+   In the left sidebar, under "Code, planning, and automation," click **Codespaces**.
+   Under **Default idle timeout**, enter **15** (anything from 5 to 240 works) and
+   click **Save**. It applies to codespaces you create from then on. For one you
+   already have, stop it and reopen it. If a long calculation seems to stop when
+   you step away, raise the number a little.
+3. **Keep just one codespace.** Open the one that's already listed under **Code >
+   Codespaces** instead of creating a new one. Each extra codespace uses storage
+   and tempts you to leave something running.
+4. **Delete codespaces you no longer use** at
+   [github.com/codespaces](https://github.com/codespaces) (**⋯ > Delete**), only after
+   everything is pushed. Never delete one with unpushed work.
+5. **Leave the machine size alone.** Course codespaces use the smallest 2-core
+   machine, which makes your hours last longest. If you're ever offered a bigger
+   one (4-core or more), decline: it uses hours twice as fast or faster.
+6. **Check your usage** now and then: click your profile picture > **Settings >
+   Billing and licensing > Usage** (the wording changes a little over time).
+   If you're past about 40 of your 60 hours before the end of the month, stop
+   after every session without exception.
+7. **Don't leave a codespace running while you do something else**, such as a
+   break, class, or sleep. Stop it, then reopen it afterward.
+
+**If you run out of hours,** GitHub won't let you start or reopen a codespace
+until the month resets. Your work is safe. Don't add a credit card to keep going
+(you could be charged). Instead, [work on your own computer](setup-local.qmd) with
+Positron, which is free and has no time limit, and post on
+[Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) if you
+get stuck. Also check that your GitHub Education benefits are approved: they raise
+the limit by half. See [the FAQ](setup-faq.qmd#out-of-hours) for what to do on a lab
+computer.
 
 ## Every problem set and lab
 
