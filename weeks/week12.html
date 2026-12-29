@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 12: Oligopoly and game theory – ECONS 431 Computational Economics</title>
+<title>Week 12: Cournot and game theory – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -221,16 +221,17 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#games-as-payoff-matrices" id="toc-games-as-payoff-matrices" class="nav-link" data-scroll-target="#games-as-payoff-matrices">1. Games as payoff matrices</a></li>
-  <li><a href="#mixed-strategies" id="toc-mixed-strategies" class="nav-link" data-scroll-target="#mixed-strategies">2. Mixed strategies</a></li>
-  <li><a href="#cournot-duopoly-best-responses-and-equilibrium" id="toc-cournot-duopoly-best-responses-and-equilibrium" class="nav-link" data-scroll-target="#cournot-duopoly-best-responses-and-equilibrium">3. Cournot duopoly: best responses and equilibrium</a></li>
-  <li><a href="#best-response-dynamics" id="toc-best-response-dynamics" class="nav-link" data-scroll-target="#best-response-dynamics">4. Best-response dynamics</a></li>
-  <li><a href="#more-firms-from-monopoly-to-competition" id="toc-more-firms-from-monopoly-to-competition" class="nav-link" data-scroll-target="#more-firms-from-monopoly-to-competition">5. More firms: from monopoly to competition</a></li>
-  <li><a href="#stackelberg-moving-first" id="toc-stackelberg-moving-first" class="nav-link" data-scroll-target="#stackelberg-moving-first">6. Stackelberg: moving first</a></li>
-  <li><a href="#bertrand-with-differentiated-products" id="toc-bertrand-with-differentiated-products" class="nav-link" data-scroll-target="#bertrand-with-differentiated-products">7. Bertrand with differentiated products</a></li>
-  <li><a href="#can-collusion-last-the-repeated-game" id="toc-can-collusion-last-the-repeated-game" class="nav-link" data-scroll-target="#can-collusion-last-the-repeated-game">8. Can collusion last? The repeated game</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
+  <li><a href="#cournot-duopoly-best-responses-and-equilibrium" id="toc-cournot-duopoly-best-responses-and-equilibrium" class="nav-link" data-scroll-target="#cournot-duopoly-best-responses-and-equilibrium">1. Cournot duopoly: best responses and equilibrium</a></li>
+  <li><a href="#games-as-payoff-matrices" id="toc-games-as-payoff-matrices" class="nav-link" data-scroll-target="#games-as-payoff-matrices">2. Games as payoff matrices</a></li>
+  <li><a href="#coordination-and-mixed-strategies" id="toc-coordination-and-mixed-strategies" class="nav-link" data-scroll-target="#coordination-and-mixed-strategies">3. Coordination and mixed strategies</a></li>
+  <li><a href="#a-game-with-no-pure-equilibrium-optional" id="toc-a-game-with-no-pure-equilibrium-optional" class="nav-link" data-scroll-target="#a-game-with-no-pure-equilibrium-optional">◇ 4. A game with no pure equilibrium (optional)</a></li>
+  <li><a href="#best-response-dynamics-optional" id="toc-best-response-dynamics-optional" class="nav-link" data-scroll-target="#best-response-dynamics-optional">◇ 5. Best-response dynamics (optional)</a></li>
+  <li><a href="#the-commons-dilemma" id="toc-the-commons-dilemma" class="nav-link" data-scroll-target="#the-commons-dilemma">6. The commons dilemma</a></li>
+  <li><a href="#fixing-the-commons-with-a-tax-optional" id="toc-fixing-the-commons-with-a-tax-optional" class="nav-link" data-scroll-target="#fixing-the-commons-with-a-tax-optional">◇ 7. Fixing the commons with a tax (optional)</a></li>
+  <li><a href="#repeated-games-when-does-cooperation-last" id="toc-repeated-games-when-does-cooperation-last" class="nav-link" data-scroll-target="#repeated-games-when-does-cooperation-last">8. Repeated games: when does cooperation last?</a></li>
+  <li><a href="#a-random-end-instead-of-a-discount-factor-optional" id="toc-a-random-end-instead-of-a-discount-factor-optional" class="nav-link" data-scroll-target="#a-random-end-instead-of-a-discount-factor-optional">◇ 9. A random end instead of a discount factor (optional)</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">10. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">11. In-class lab</a></li>
   <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
@@ -241,7 +242,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 12: Oligopoly and game theory</h1>
+<h1 class="title">Week 12: Cournot and game theory</h1>
 </div>
 
 
@@ -262,151 +263,184 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
+<li>There is no outside reading this week: this notebook is the reading. It builds on Week 10’s discounting (a payment of <span class="math inline">\(\pi\)</span> every period forever is worth <span class="math inline">\(\pi/(1-\delta)\)</span>) and Week 11’s open access (what happens when nobody owns a resource).</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 12</strong> (<code>lab12</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 12</strong> (equilibria of matrix games, Cournot and Stackelberg with different costs, best-response dynamics, and collusion) is in the <code>probset12</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Problem Set 12</strong> (matrix games, Cournot with different costs, the commons dilemma, and when cooperation lasts) is in the <code>probset12</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Optional practice (◇).</strong> Sections and questions marked ◇ are optional. The unmarked core earns full credit, and you can skip every ◇ part without missing anything a later week needs.</li>
 <li>Capstone teams have their <strong>progress check-in</strong> this week.</li>
 </ul>
-<p>When a few firms share a market, each one’s best choice depends on what the others do. Game theory gives the solution concept, <strong>Nash equilibrium</strong>: a set of choices where nobody wants to change given what everyone else is doing. This week you find equilibria of small games by brute force, then of oligopoly models (Cournot, Bertrand, Stackelberg) by combining Week 6’s optimizers into best-response functions and solving for the point where they meet.</p>
+<p>When a few firms share a market, each one’s best choice depends on what the others do. Game theory gives the solution concept, <strong>Nash equilibrium</strong>: a set of choices where nobody wants to change given what everyone else is doing. This week starts from the <strong>Cournot</strong> duopoly, where firms choose quantities, and shows that it is one example of a general idea. A table of payoffs, a coordination problem, a shared fishery, and a cartel all have the same structure: individual best responses meet at an outcome that can be worse for everyone than another outcome that is available.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
+<li>compute Cournot best responses with <code>minimize_scalar</code> and the equilibrium with <code>root</code>, and see a monopolist as a Cournot firm with no rival</li>
 <li>store a game as payoff matrices and find its pure-strategy Nash equilibria by checking best responses</li>
-<li>solve for a mixed-strategy equilibrium of a 2×2 game, and check it with the <code>quantecon</code> game theory tools</li>
-<li>compute best-response functions with <code>minimize_scalar</code> and a Cournot equilibrium with <code>root</code></li>
-<li>iterate best responses and see when they converge (a one-dimensional dynamic system)</li>
-<li>compare Cournot, Stackelberg, Bertrand, and collusion, and find the discount factor that sustains collusion</li>
+<li>find the mixed-strategy equilibrium of a 2×2 game and read it as a tipping point</li>
+<li>solve the commons dilemma for any number of users and compare it with the efficient outcome</li>
+<li>find the discount factor that makes cooperation last in a repeated game</li>
 </ul>
-<div id="b757a1a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:15.779220Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:15.778962Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.627074Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.625970Z&quot;}}" data-execution_count="1">
+<div id="6fd4ea08" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:14.087001Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:14.086814Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.343203Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.342211Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, minimize, root</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quantecon.game_theory <span class="im">import</span> NormalFormGame, Player, pure_nash_brute, support_enumeration</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, root, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="games-as-payoff-matrices" class="level2">
-<h2 class="anchored" data-anchor-id="games-as-payoff-matrices">1. Games as payoff matrices</h2>
-<p>Two gas stations choose a <strong>High</strong> or <strong>Low</strong> price. Rows are station 1’s choices, columns are station 2’s; <code>A[i, j]</code> is station 1’s profit and <code>B[i, j]</code> is station 2’s when 1 plays row <code>i</code> and 2 plays column <code>j</code>.</p>
-<p>A pair of choices <span class="math inline">\((i, j)\)</span> is a <strong>pure-strategy Nash equilibrium</strong> if <code>i</code> is a best row against column <code>j</code> <em>and</em> <code>j</code> is a best column against row <code>i</code>. With small games we can just check every cell.</p>
-<div id="09125e8b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.630426Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.630079Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.635440Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.634211Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>actions <span class="op">=</span> [<span class="st">"High"</span>, <span class="st">"Low"</span>]</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">2</span>],</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">14</span>, <span class="dv">5</span>]])           <span class="co"># station 1's profit</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> A.T                           <span class="co"># symmetric game: station 2's profit</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pure_nash(A, B):</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""All pure-strategy Nash equilibria (row, column) of the bimatrix game (A, B)."""</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    eq <span class="op">=</span> []</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">0</span>]):</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">1</span>]):</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> A[i, j] <span class="op">==</span> A[:, j].<span class="bu">max</span>() <span class="kw">and</span> B[i, j] <span class="op">==</span> B[i, :].<span class="bu">max</span>():</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                eq.append((i, j))</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> eq</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(actions[i], actions[j]) <span class="cf">for</span> i, j <span class="kw">in</span> pure_nash(A, B)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[('Low', 'Low')]</code></pre>
-</div>
-</div>
-<p>Both stations pricing Low is the only equilibrium, even though both would earn more at (High, High): a <strong>prisoner’s dilemma</strong>. Each station’s Low price is a best response whatever the other does (a <em>dominant strategy</em>).</p>
-<p>Not every game has one equilibrium. In a <strong>coordination</strong> game, two firms choosing a technology standard both gain from matching:</p>
-<div id="c3e97838" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.637503Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.637323Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.642118Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.640119Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">0</span>],</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>, <span class="dv">2</span>]])</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>B2 <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">0</span>],</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>, <span class="dv">5</span>]])</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"coordination game equilibria:"</span>, pure_nash(A2, B2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>coordination game equilibria: [(0, 0), (1, 1)]</code></pre>
-</div>
-</div>
-</section>
-<section id="mixed-strategies" class="level2">
-<h2 class="anchored" data-anchor-id="mixed-strategies">2. Mixed strategies</h2>
-<p>Some games have no pure equilibrium. A tax authority chooses to <strong>Audit</strong> or <strong>Not</strong>; a firm chooses to <strong>Comply</strong> or <strong>Cheat</strong>. If the authority always audits, the firm complies, so the authority wants to stop auditing, so the firm cheats, and so on. In a <strong>mixed-strategy</strong> equilibrium each player randomizes so that the <em>other</em> player is indifferent between their actions.</p>
-<div id="78adc252" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.644245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.643970Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:16.648643Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:16.647491Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rows: authority (Audit, Not); columns: firm (Comply, Cheat)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>A3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>,  <span class="dv">4</span>],      <span class="co"># authority: audit cost 1; catching a cheater recovers 5</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>               [ <span class="dv">0</span>, <span class="op">-</span><span class="dv">5</span>]])</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>B3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">8</span>],      <span class="co"># firm: tax 2 if comply; tax plus fine 8 if caught</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>               [<span class="op">-</span><span class="dv">2</span>,  <span class="dv">0</span>]])</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pure equilibria:"</span>, pure_nash(A3, B3))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>pure equilibria: []</code></pre>
-</div>
-</div>
-<p>Let <span class="math inline">\(s\)</span> be the probability the authority audits and <span class="math inline">\(f\)</span> the probability the firm complies. The firm is indifferent when its expected payoffs from Comply and Cheat are equal, <span class="math inline">\(s\,B_{00} + (1-s)B_{10} = s\,B_{01} + (1-s)B_{11}\)</span>, which is one linear equation in <span class="math inline">\(s\)</span>; similarly for <span class="math inline">\(f\)</span>. Solve both:</p>
-<div id="d7f58a6e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:16.651091Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:16.650903Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:19.995978Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:19.993843Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> (B3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">/</span> (B3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">+</span> B3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> (A3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>]) <span class="op">/</span> (A3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">+</span> A3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"authority audits with probability </span><span class="sc">{</span>s<span class="sc">:.3f}</span><span class="ss">; firm complies with probability </span><span class="sc">{</span>f<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># quantecon: each Player's payoff array is indexed [own action, opponent's action]</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> NormalFormGame((Player(A3), Player(B3.T)))</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"quantecon support enumeration:"</span>, support_enumeration(g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>authority audits with probability 0.250; firm complies with probability 0.900
-quantecon support enumeration: [(array([0.25, 0.75]), array([0.9, 0.1]))]</code></pre>
-</div>
-</div>
-<p>A surprising feature: the audit probability is set by the <strong>firm’s</strong> payoffs, not the authority’s. A larger fine lowers the equilibrium audit rate rather than raising compliance. <code>quantecon</code> also has <code>pure_nash_brute</code> and solvers for larger games; for the oligopoly models below, though, players choose quantities or prices from a continuum, and we need optimizers instead of a table.</p>
 </section>
 <section id="cournot-duopoly-best-responses-and-equilibrium" class="level2">
-<h2 class="anchored" data-anchor-id="cournot-duopoly-best-responses-and-equilibrium">3. Cournot duopoly: best responses and equilibrium</h2>
-<p>Two firms choose quantities <span class="math inline">\(q_1, q_2\)</span>; the price is <span class="math inline">\(P = 120 - (q_1 + q_2)\)</span>, and firm <span class="math inline">\(i\)</span> has constant marginal cost <span class="math inline">\(c_i\)</span>, with <span class="math inline">\(c_1 = 12\)</span> and <span class="math inline">\(c_2 = 24\)</span>. Firm 1’s <strong>best response</strong> to <span class="math inline">\(q_2\)</span> is the <span class="math inline">\(q_1\)</span> that maximizes <span class="math inline">\(\bigl(P(q_1 + q_2) - c_1\bigr) q_1\)</span>. Write it with <code>minimize_scalar</code>: it then works for any demand or cost function.</p>
-<div id="074a283d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:19.998755Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:19.998574Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.005348Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.003770Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>a, c1, c2 <span class="op">=</span> <span class="fl">120.0</span>, <span class="fl">12.0</span>, <span class="fl">24.0</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="kw">lambda</span> Q: np.maximum(a <span class="op">-</span> Q, <span class="dv">0</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> profit(qi, qj, ci):</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (price(qi <span class="op">+</span> qj) <span class="op">-</span> ci) <span class="op">*</span> qi</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> br(qj, ci):</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Best response of a firm with marginal cost ci to the rival's quantity qj."""</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> minimize_scalar(<span class="kw">lambda</span> q: <span class="op">-</span>profit(q, qj, ci), bounds<span class="op">=</span>(<span class="dv">0</span>, a), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"firm 1's best response to q2 = 0: </span><span class="sc">{</span>br(<span class="dv">0</span>, c1)<span class="sc">:.3f}</span><span class="ss"> (monopoly);  to q2 = 40: </span><span class="sc">{</span>br(<span class="dv">40</span>, c1)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="cournot-duopoly-best-responses-and-equilibrium">1. Cournot duopoly: best responses and equilibrium</h2>
+<p>Two firms choose quantities <span class="math inline">\(q_1, q_2\)</span>; the price is <span class="math inline">\(P = 120 - (q_1 + q_2)\)</span>, and firm <span class="math inline">\(i\)</span> has constant marginal cost <span class="math inline">\(c_i\)</span>, with <span class="math inline">\(c_1 = 12\)</span> and <span class="math inline">\(c_2 = 24\)</span>. Firm 1’s <strong>best response</strong> to <span class="math inline">\(q_2\)</span> is the <span class="math inline">\(q_1\)</span> that maximizes <span class="math inline">\(\bigl(P(q_1 + q_2) - c_1\bigr) q_1\)</span>. Write it with <code>minimize_scalar</code> (Week 6): it then works for any demand or cost function.</p>
+<p>A monopolist is a Cournot firm with no rival, so the best response to <span class="math inline">\(q_2 = 0\)</span> is the Week 6 monopoly quantity.</p>
+<div id="2e2a72cc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.345798Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.345503Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.350530Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.349619Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>a, c1, c2 <span class="op">=</span> <span class="fl">120.0</span>, <span class="fl">12.0</span>, <span class="fl">24.0</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="kw">lambda</span> Q: np.maximum(a <span class="op">-</span> Q, <span class="dv">0</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> profit(qi, qj, ci):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (price(qi <span class="op">+</span> qj) <span class="op">-</span> ci) <span class="op">*</span> qi</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> br(qj, ci):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Best response of a firm with marginal cost ci to the rival's quantity qj."""</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> minimize_scalar(<span class="kw">lambda</span> q: <span class="op">-</span>profit(q, qj, ci), bounds<span class="op">=</span>(<span class="dv">0</span>, a), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"firm 1's best response to q2 = 0: </span><span class="sc">{</span>br(<span class="dv">0</span>, c1)<span class="sc">:.3f}</span><span class="ss"> (monopoly, (a - c)/2 = </span><span class="sc">{</span>(a <span class="op">-</span> c1) <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="ss">);  to q2 = 40: </span><span class="sc">{</span>br(<span class="dv">40</span>, c1)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>firm 1's best response to q2 = 0: 54.000 (monopoly);  to q2 = 40: 34.000</code></pre>
+<pre><code>firm 1's best response to q2 = 0: 54.000 (monopoly, (a - c)/2 = 54.0);  to q2 = 40: 34.000</code></pre>
 </div>
 </div>
 <p>An equilibrium is a pair where each quantity is a best response to the other: <span class="math inline">\(q_1 = BR_1(q_2)\)</span> and <span class="math inline">\(q_2 = BR_2(q_1)\)</span>. That is a system of two equations, so <code>root</code> (Week 6) solves it from a starting guess.</p>
-<div id="f33340af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.007429Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.007161Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.016078Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.014067Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sol <span class="op">=</span> root(<span class="kw">lambda</span> q: [q[<span class="dv">0</span>] <span class="op">-</span> br(q[<span class="dv">1</span>], c1), q[<span class="dv">1</span>] <span class="op">-</span> br(q[<span class="dv">0</span>], c2)], x0<span class="op">=</span>[<span class="dv">30</span>, <span class="dv">30</span>])</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>q1s, q2s <span class="op">=</span> sol.x</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cournot: q1 = </span><span class="sc">{</span>q1s<span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>q2s<span class="sc">:.4f}</span><span class="ss">, price = </span><span class="sc">{</span>price(q1s <span class="op">+</span> q2s)<span class="sc">:.4f}</span><span class="ss">, success </span><span class="sc">{</span>sol<span class="sc">.</span>success<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"formula: q1 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c1 <span class="op">+</span> c2) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c2 <span class="op">+</span> c1) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"profits: </span><span class="sc">{</span>profit(q1s, q2s, c1)<span class="sc">:.2f}</span><span class="ss"> and </span><span class="sc">{</span>profit(q2s, q1s, c2)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="bb71f724" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.352648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.352505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.357538Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.356655Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sol <span class="op">=</span> root(<span class="kw">lambda</span> q: [q[<span class="dv">0</span>] <span class="op">-</span> br(q[<span class="dv">1</span>], c1), q[<span class="dv">1</span>] <span class="op">-</span> br(q[<span class="dv">0</span>], c2)], x0<span class="op">=</span>[<span class="dv">30</span>, <span class="dv">30</span>])</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>q1s, q2s <span class="op">=</span> sol.x</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cournot: q1 = </span><span class="sc">{</span>q1s<span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>q2s<span class="sc">:.4f}</span><span class="ss">, price = </span><span class="sc">{</span>price(q1s <span class="op">+</span> q2s)<span class="sc">:.4f}</span><span class="ss">, success </span><span class="sc">{</span>sol<span class="sc">.</span>success<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"formula: q1 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c1 <span class="op">+</span> c2) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">, q2 = </span><span class="sc">{</span>(a <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> c2 <span class="op">+</span> c1) <span class="op">/</span> <span class="dv">3</span><span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"profits: </span><span class="sc">{</span>profit(q1s, q2s, c1)<span class="sc">:.2f}</span><span class="ss"> and </span><span class="sc">{</span>profit(q2s, q1s, c2)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cournot: q1 = 40.0000, q2 = 28.0000, price = 52.0000, success True
 formula: q1 = 40.0000, q2 = 28.0000
 profits: 1600.00 and 784.00</code></pre>
 </div>
 </div>
+<p>The firm with the lower cost produces more and earns more. The formula check works because demand and costs are linear; when they are not, only the numerical version works.</p>
 </section>
-<section id="best-response-dynamics" class="level2">
-<h2 class="anchored" data-anchor-id="best-response-dynamics">4. Best-response dynamics</h2>
-<p>Another way to find the equilibrium: start anywhere, let each firm best-respond to the other’s last choice, and repeat. This is a <strong>dynamic system</strong> <span class="math inline">\(q_{t+1} = BR(q_t)\)</span> like those in FC 26: it converges to the equilibrium (a fixed point) when the best-response functions are flat enough (here each has slope <span class="math inline">\(-1/2\)</span>).</p>
-<div id="5fd33188" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.018690Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.018460Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.218514Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.216207Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">0.0</span>])</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> [q.copy()]</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> np.array([br(q[<span class="dv">1</span>], c1), br(q[<span class="dv">0</span>], c2)])</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    path.append(q.copy())</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> np.array(path)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(path[:<span class="dv">6</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">80</span>, <span class="dv">100</span>)</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>ax.plot([br(x, c1) <span class="cf">for</span> x <span class="kw">in</span> grid], grid, label<span class="op">=</span><span class="st">"firm 1's best response $BR_1(q_2)$"</span>)</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ax.plot(grid, [br(x, c2) <span class="cf">for</span> x <span class="kw">in</span> grid], label<span class="op">=</span><span class="st">"firm 2's best response $BR_2(q_1)$"</span>)</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.plot(path[:, <span class="dv">0</span>], path[:, <span class="dv">1</span>], <span class="st">"k.--"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="st">"best-response path"</span>)</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>ax.plot(q1s, q2s, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, ms<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$q_1$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$q_2$"</span>)<span class="op">;</span> ax.set_xlim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="games-as-payoff-matrices" class="level2">
+<h2 class="anchored" data-anchor-id="games-as-payoff-matrices">2. Games as payoff matrices</h2>
+<p>Now let each of two <em>identical</em> firms (cost 12) choose between just two quantities: <strong>Collude</strong>, producing half of the monopoly output <span class="math inline">\((a - c)/4 = 27\)</span>, or <strong>Cournot</strong>, producing the equilibrium quantity <span class="math inline">\((a - c)/3 = 36\)</span>. Build the payoff matrix from the profit function above: <code>A[i, j]</code> is the row firm’s profit when it plays <code>i</code> and the other plays <code>j</code>, and the column firm’s profit is <code>B[i, j]</code>.</p>
+<p>A pair of choices <span class="math inline">\((i, j)\)</span> is a <strong>pure-strategy Nash equilibrium</strong> if <code>i</code> is a best row against column <code>j</code> <em>and</em> <code>j</code> is a best column against row <code>i</code>. With small games we can just check every cell.</p>
+<div id="7d6bedff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.358917Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.358785Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.363385Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.362619Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cI <span class="op">=</span> <span class="fl">12.0</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>levels <span class="op">=</span> [(a <span class="op">-</span> cI) <span class="op">/</span> <span class="dv">4</span>, (a <span class="op">-</span> cI) <span class="op">/</span> <span class="dv">3</span>]                 <span class="co"># Collude, Cournot</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>actions <span class="op">=</span> [<span class="st">"Collude"</span>, <span class="st">"Cournot"</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[profit(qi, qj, cI) <span class="cf">for</span> qj <span class="kw">in</span> levels] <span class="cf">for</span> qi <span class="kw">in</span> levels])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> A.T                                               <span class="co"># symmetric game</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pure_nash(A, B):</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""All pure-strategy Nash equilibria (row, column) of the bimatrix game (A, B)."""</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    eq <span class="op">=</span> []</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">0</span>]):</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(A.shape[<span class="dv">1</span>]):</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> A[i, j] <span class="op">==</span> A[:, j].<span class="bu">max</span>() <span class="kw">and</span> B[i, j] <span class="op">==</span> B[i, :].<span class="bu">max</span>():</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>                eq.append((i, j))</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> eq</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(actions[i], actions[j]) <span class="cf">for</span> i, j <span class="kw">in</span> pure_nash(A, B)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1458. 1215.]
+ [1620. 1296.]]
+[('Cournot', 'Cournot')]</code></pre>
+</div>
+</div>
+<p>Both firms playing Cournot is the only equilibrium, even though both would earn more at (Collude, Collude): 1458 each instead of 1296. This is a <strong>prisoner’s dilemma</strong>. Whatever the other firm does, producing the larger quantity pays more (a <em>dominant strategy</em>), so both do, and both end up worse off. The Cournot equilibrium of Section 1 is the same story with a continuum of quantities instead of two.</p>
+</section>
+<section id="coordination-and-mixed-strategies" class="level2">
+<h2 class="anchored" data-anchor-id="coordination-and-mixed-strategies">3. Coordination and mixed strategies</h2>
+<p>Not every game has a dominant strategy. In a <strong>coordination</strong> game, two firms choosing a technology standard both gain from matching, and matching on A is better than matching on B:</p>
+<div id="9c01a057" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.364692Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.364577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.367841Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.366899Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>std <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> np.array([[<span class="dv">4</span>, <span class="dv">0</span>],</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>B2 <span class="op">=</span> A2.T</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pure equilibria:"</span>, [(std[i], std[j]) <span class="cf">for</span> i, j <span class="kw">in</span> pure_nash(A2, B2)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pure equilibria: [('A', 'A'), ('B', 'B')]</code></pre>
+</div>
+</div>
+<p>There are two pure equilibria, so the table alone does not say which one the firms reach. There is also a third equilibrium in which each firm <strong>randomizes</strong>. In a <strong>mixed-strategy</strong> equilibrium each player mixes so that the <em>other</em> player is indifferent between their actions. Let <span class="math inline">\(s\)</span> be the probability that firm 1 plays A. Firm 2 is indifferent when its expected payoffs from A and B are equal,</p>
+<p><span class="math display">\[s\,B_{00} + (1-s)\,B_{10} = s\,B_{01} + (1-s)\,B_{11},\]</span></p>
+<p>which is one linear equation in <span class="math inline">\(s\)</span>.</p>
+<div id="e41faf49" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.369417Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.369277Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.372343Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.371614Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> (B2[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> B2[<span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">/</span> (B2[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> B2[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">-</span> B2[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">+</span> B2[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"each firm plays A with probability </span><span class="sc">{</span>s<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>each firm plays A with probability 0.333</code></pre>
+</div>
+</div>
+<p>The mixed equilibrium is the <strong>tipping point</strong>. Suppose a share <span class="math inline">\(x\)</span> of the other firms use standard A. Then A pays <span class="math inline">\(4x\)</span> and B pays <span class="math inline">\(2(1-x)\)</span>. Below <span class="math inline">\(x = 1/3\)</span> the best reply is B and above it the best reply is A, so a small push on either side of <span class="math inline">\(1/3\)</span> sends everyone to a different standard. Week 15 uses exactly this idea to ask how many early adopters it takes to tip a whole population.</p>
+<div id="0753a93a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.374177Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.374061Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:15.546336Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:15.545327Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">101</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="fl">3.3</span>))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>ax.plot(x, <span class="dv">4</span> <span class="op">*</span> x, label<span class="op">=</span><span class="st">"payoff from A: $4x$"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>ax.plot(x, <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x), label<span class="op">=</span><span class="st">"payoff from B: $2(1-x)$"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(s, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"share $x$ of others using A"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"payoff"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week12_files/figure-html/cell-8-output-1.png" width="479" height="310" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="a-game-with-no-pure-equilibrium-optional" class="level2">
+<h2 class="anchored" data-anchor-id="a-game-with-no-pure-equilibrium-optional">◇ 4. A game with no pure equilibrium (optional)</h2>
+<p>A tax authority chooses to <strong>Audit</strong> or <strong>Not</strong>; a firm chooses to <strong>Comply</strong> or <strong>Cheat</strong>. If the authority always audits, the firm complies, so the authority wants to stop auditing, so the firm cheats, and so on: there is no pure equilibrium, but the same indifference rule gives a mixed one. The <code>quantecon</code> package has solvers for larger games that you can use to check your answer.</p>
+<div id="25128c10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:15.548584Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:15.548402Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:18.962840Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:18.961331Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> quantecon.game_theory <span class="im">import</span> NormalFormGame, Player, support_enumeration</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># rows: authority (Audit, Not); columns: firm (Comply, Cheat)</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>A3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>,  <span class="dv">4</span>],      <span class="co"># authority: audit cost 1; catching a cheater recovers 5</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>               [ <span class="dv">0</span>, <span class="op">-</span><span class="dv">5</span>]])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>B3 <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">8</span>],      <span class="co"># firm: tax 2 if comply; tax plus fine 8 if caught</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>               [<span class="op">-</span><span class="dv">2</span>,  <span class="dv">0</span>]])</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pure equilibria:"</span>, pure_nash(A3, B3))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>p_audit <span class="op">=</span> (B3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">/</span> (B3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">-</span> B3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">+</span> B3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>p_comply <span class="op">=</span> (A3[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>]) <span class="op">/</span> (A3[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">-</span> A3[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">-</span> A3[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">+</span> A3[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"authority audits with probability </span><span class="sc">{</span>p_audit<span class="sc">:.3f}</span><span class="ss">; firm complies with probability </span><span class="sc">{</span>p_comply<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co"># quantecon: each Player's payoff array is indexed [own action, opponent's action]</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> NormalFormGame((Player(A3), Player(B3.T)))</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"quantecon support enumeration:"</span>, support_enumeration(g))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pure equilibria: []
+authority audits with probability 0.250; firm complies with probability 0.900
+quantecon support enumeration: [(array([0.25, 0.75]), array([0.9, 0.1]))]</code></pre>
+</div>
+</div>
+<p>A surprising feature: the audit probability is set by the <strong>firm’s</strong> payoffs, not the authority’s. A larger fine lowers the equilibrium audit rate rather than raising compliance.</p>
+</section>
+<section id="best-response-dynamics-optional" class="level2">
+<h2 class="anchored" data-anchor-id="best-response-dynamics-optional">◇ 5. Best-response dynamics (optional)</h2>
+<p>Another way to find the Cournot equilibrium: start anywhere, let each firm best-respond to the other’s last choice, and repeat. This is a dynamic system <span class="math inline">\(q_{t+1} = BR(q_t)\)</span> like those in FC 26: it converges to the equilibrium (a fixed point) when the best-response functions are flat enough (here each has slope <span class="math inline">\(-1/2\)</span>).</p>
+<div id="71b80eb4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:18.965066Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:18.964833Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.094620Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.093545Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> [q.copy()]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">12</span>):</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> np.array([br(q[<span class="dv">1</span>], c1), br(q[<span class="dv">0</span>], c2)])</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    path.append(q.copy())</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> np.array(path)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(path[:<span class="dv">6</span>].<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">80</span>, <span class="dv">100</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>ax.plot([br(x, c1) <span class="cf">for</span> x <span class="kw">in</span> grid], grid, label<span class="op">=</span><span class="st">"firm 1's best response $BR_1(q_2)$"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>ax.plot(grid, [br(x, c2) <span class="cf">for</span> x <span class="kw">in</span> grid], label<span class="op">=</span><span class="st">"firm 2's best response $BR_2(q_1)$"</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>ax.plot(path[:, <span class="dv">0</span>], path[:, <span class="dv">1</span>], <span class="st">"k.--"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="st">"best-response path"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>ax.plot(q1s, q2s, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, ms<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$q_1$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$q_2$"</span>)<span class="op">;</span> ax.set_xlim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">80</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[ 0.     0.   ]
  [54.    48.   ]
@@ -418,119 +452,172 @@ profits: 1600.00 and 784.00</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week12_files/figure-html/cell-9-output-2.png" width="447" height="405" class="figure-img"></p>
+<p><img src="week12_files/figure-html/cell-10-output-2.png" width="447" height="405" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="more-firms-from-monopoly-to-competition" class="level2">
-<h2 class="anchored" data-anchor-id="more-firms-from-monopoly-to-competition">5. More firms: from monopoly to competition</h2>
-<p>With <span class="math inline">\(N\)</span> identical firms (cost <span class="math inline">\(c = 12\)</span>), the symmetric Cournot equilibrium has each firm best-responding to the others’ total output, <span class="math inline">\(q = BR\bigl((N-1)q\bigr)\)</span>: one equation in one unknown, for <code>brentq</code>… or <code>root</code>. As <span class="math inline">\(N\)</span> grows the price falls toward marginal cost.</p>
-<div id="2eeb72c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.221260Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.220920Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.366652Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.365444Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cournot_price(N, c<span class="op">=</span><span class="fl">12.0</span>):</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> root(<span class="kw">lambda</span> q: q[<span class="dv">0</span>] <span class="op">-</span> br((N <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> q[<span class="dv">0</span>], c), x0<span class="op">=</span>[<span class="fl">10.0</span>]).x[<span class="dv">0</span>]</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> price(N <span class="op">*</span> q)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">21</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>prices_N <span class="op">=</span> [cournot_price(N) <span class="cf">for</span> N <span class="kw">in</span> Ns]</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="fl">3.3</span>))</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>ax.plot(Ns, prices_N, <span class="st">"o-"</span>)<span class="op">;</span> ax.axhline(<span class="dv">12</span>, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"marginal cost"</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"number of firms $N$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Cournot price"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"price with 1, 2, 5, 20 firms:"</span>, [<span class="bu">round</span>(<span class="bu">float</span>(cournot_price(N)), <span class="dv">2</span>) <span class="cf">for</span> N <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-commons-dilemma" class="level2">
+<h2 class="anchored" data-anchor-id="the-commons-dilemma">6. The commons dilemma</h2>
+<p>In Week 11, a fishery nobody owns was fished until profits were zero. Here is the same problem as a game. <span class="math inline">\(N\)</span> boats share a lake. Boat <span class="math inline">\(i\)</span> chooses its effort <span class="math inline">\(e_i\)</span> (days on the water). The more total effort <span class="math inline">\(E = \sum_i e_i\)</span>, the lower the catch per day for everyone, so boat <span class="math inline">\(i\)</span> earns</p>
+<p><span class="math display">\[\pi_i = e_i\,(a - bE - c),\]</span></p>
+<p>where <span class="math inline">\(a - bE\)</span> is the value of a day’s catch and <span class="math inline">\(c\)</span> is the daily cost. With <span class="math inline">\(a = 60\)</span>, <span class="math inline">\(b = 0.5\)</span>, and <span class="math inline">\(c = 10\)</span> there are three benchmarks:</p>
+<ul>
+<li><strong>Open access</strong> (free entry): effort rises until profit per day is zero, <span class="math inline">\(a - bE - c = 0\)</span>, so <span class="math inline">\(E = 100\)</span>.</li>
+<li><strong>Efficient effort</strong>: one owner of the whole lake maximizes <span class="math inline">\(E\,(a - bE - c)\)</span> and gets <span class="math inline">\(E = 50\)</span>.</li>
+<li><strong>Nash equilibrium</strong> with <span class="math inline">\(N\)</span> boats: each boat takes the others’ effort as given and best-responds.</li>
+</ul>
+<p>Each boat ignores that its extra day lowers the catch of every other boat. That is an <strong>externality</strong>, exactly like the price effect in Cournot: each firm’s quantity lowers the price that every firm receives.</p>
+<div id="b3afe404" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.096596Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.096408Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.105494Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.104566Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>a_c, b_c, c_c <span class="op">=</span> <span class="fl">60.0</span>, <span class="fl">0.5</span>, <span class="fl">10.0</span>                       <span class="co"># catch value 60 - 0.5 E, cost 10 per day</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pay(e, E_others):</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> e <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> (e <span class="op">+</span> E_others) <span class="op">-</span> c_c)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> br_e(E_others):</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One boat's best response to the others' total effort."""</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> minimize_scalar(<span class="kw">lambda</span> e: <span class="op">-</span>pay(e, E_others), bounds<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">120</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nash_effort(N):</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Symmetric Nash equilibrium: each of N boats best-responds to the other N - 1."""</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> root(<span class="kw">lambda</span> e: e[<span class="dv">0</span>] <span class="op">-</span> br_e((N <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> e[<span class="dv">0</span>]), x0<span class="op">=</span>[<span class="fl">10.0</span>]).x[<span class="dv">0</span>]</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> e</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>E_eff <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> E: <span class="op">-</span>E <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> E <span class="op">-</span> c_c), bounds<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">120</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>E_open <span class="op">=</span> brentq(<span class="kw">lambda</span> E: a_c <span class="op">-</span> b_c <span class="op">*</span> E <span class="op">-</span> c_c, <span class="dv">0</span>, <span class="dv">120</span>)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"efficient effort </span><span class="sc">{</span>E_eff<span class="sc">:.2f}</span><span class="ss"> (profit </span><span class="sc">{</span>E_eff <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> E_eff <span class="op">-</span> c_c)<span class="sc">:.1f}</span><span class="ss">); open access </span><span class="sc">{</span>E_open<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> N <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>]:</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> nash_effort(N)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    E <span class="op">=</span> N <span class="op">*</span> e</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"N = </span><span class="sc">{</span>N<span class="sc">:2d}</span><span class="ss">: effort per boat </span><span class="sc">{</span>e<span class="sc">:6.2f}</span><span class="ss">, total </span><span class="sc">{</span>E<span class="sc">:6.2f}</span><span class="ss"> (formula </span><span class="sc">{</span>N <span class="op">*</span> (a_c <span class="op">-</span> c_c) <span class="op">/</span> (b_c <span class="op">*</span> (N <span class="op">+</span> <span class="dv">1</span>))<span class="sc">:6.2f}</span><span class="ss">), total profit </span><span class="sc">{</span>E <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> E <span class="op">-</span> c_c)<span class="sc">:7.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>efficient effort 50.00 (profit 1250.0); open access 100.00
+N =  1: effort per boat  50.00, total  50.00 (formula  50.00), total profit  1250.0
+N =  2: effort per boat  33.33, total  66.67 (formula  66.67), total profit  1111.1
+N =  5: effort per boat  16.67, total  83.33 (formula  83.33), total profit   694.4
+N = 20: effort per boat   4.76, total  95.24 (formula  95.24), total profit   226.8</code></pre>
+</div>
+</div>
+<p>A single owner (<span class="math inline">\(N = 1\)</span>) picks the efficient effort. With two boats, total effort is already above efficient, and as <span class="math inline">\(N\)</span> grows it climbs toward the open-access level while total profit melts away. That is Week 11’s open access, reached one boat at a time.</p>
+<div id="025ebbdc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.107154Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.107020Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.309024Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.307607Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">31</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>E_N <span class="op">=</span> np.array([N <span class="op">*</span> nash_effort(N) <span class="cf">for</span> N <span class="kw">in</span> Ns])</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.3</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(Ns, E_N, <span class="st">"o-"</span>, ms<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"Nash total effort"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(E_eff, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"efficient"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(E_open, color<span class="op">=</span><span class="st">"tab:red"</span>, ls<span class="op">=</span><span class="st">":"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"open access"</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"number of boats $N$"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"total effort $E$"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(Ns, E_N <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> E_N <span class="op">-</span> c_c), <span class="st">"o-"</span>, ms<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"number of boats $N$"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].set_ylabel(<span class="st">"total profit"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week12_files/figure-html/cell-10-output-1.png" width="476" height="310" class="figure-img"></p>
+<p><img src="week12_files/figure-html/cell-12-output-1.png" width="854" height="307" class="figure-img"></p>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code>price with 1, 2, 5, 20 firms: [66.0, 48.0, 30.0, 17.14]</code></pre>
-</div>
 </div>
 </section>
-<section id="stackelberg-moving-first" class="level2">
-<h2 class="anchored" data-anchor-id="stackelberg-moving-first">6. Stackelberg: moving first</h2>
-<p>If firm 1 commits to its quantity first and firm 2 then best-responds, firm 1 chooses <span class="math inline">\(q_1\)</span> knowing that firm 2 will produce <span class="math inline">\(BR_2(q_1)\)</span>. That is a nested optimization, like Week 6’s revenue-maximizing tax: the follower’s problem is solved inside the leader’s objective.</p>
-<div id="f6ac5efc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.369482Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.369241Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.376713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.374352Z&quot;}}" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>lead <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> q1: <span class="op">-</span>profit(q1, br(q1, c2), c1), bounds<span class="op">=</span>(<span class="dv">0</span>, a), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>q1L <span class="op">=</span> lead.x<span class="op">;</span> q2F <span class="op">=</span> br(q1L, c2)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Stackelberg: leader </span><span class="sc">{</span>q1L<span class="sc">:.3f}</span><span class="ss">, follower </span><span class="sc">{</span>q2F<span class="sc">:.3f}</span><span class="ss">, price </span><span class="sc">{</span>price(q1L <span class="op">+</span> q2F)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"profits: leader </span><span class="sc">{</span>profit(q1L, q2F, c1)<span class="sc">:.2f}</span><span class="ss"> (Cournot </span><span class="sc">{</span>profit(q1s, q2s, c1)<span class="sc">:.2f}</span><span class="ss">), follower </span><span class="sc">{</span>profit(q2F, q1L, c2)<span class="sc">:.2f}</span><span class="ss"> (Cournot </span><span class="sc">{</span>profit(q2s, q1s, c2)<span class="sc">:.2f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="fixing-the-commons-with-a-tax-optional" class="level2">
+<h2 class="anchored" data-anchor-id="fixing-the-commons-with-a-tax-optional">◇ 7. Fixing the commons with a tax (optional)</h2>
+<p>A tax <span class="math inline">\(\tau\)</span> per day on the water raises each boat’s cost to <span class="math inline">\(c + \tau\)</span>. With <span class="math inline">\(N = 5\)</span> boats, what tax makes the Nash equilibrium efficient? Search for the <span class="math inline">\(\tau\)</span> at which total Nash effort equals the efficient effort.</p>
+<div id="f3a75b20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.311199Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.310998Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.319032Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.317758Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nash_effort_tax(N, tau):</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> root(<span class="kw">lambda</span> e: e[<span class="dv">0</span>] <span class="op">-</span> minimize_scalar(<span class="kw">lambda</span> x: <span class="op">-</span>x <span class="op">*</span> (a_c <span class="op">-</span> b_c <span class="op">*</span> (x <span class="op">+</span> (N <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> e[<span class="dv">0</span>]) <span class="op">-</span> c_c <span class="op">-</span> tau), bounds<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">120</span>),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                                                  method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x, x0<span class="op">=</span>[<span class="fl">10.0</span>]).x[<span class="dv">0</span>]</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>tau_star <span class="op">=</span> brentq(<span class="kw">lambda</span> tau: <span class="dv">5</span> <span class="op">*</span> nash_effort_tax(<span class="dv">5</span>, tau) <span class="op">-</span> E_eff, <span class="dv">0</span>, <span class="dv">49</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"tax that restores efficient effort with 5 boats: </span><span class="sc">{</span>tau_star<span class="sc">:.3f}</span><span class="ss"> per day (cost 10, so the boats now pay </span><span class="sc">{</span>c_c <span class="op">+</span> tau_star<span class="sc">:.0f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Stackelberg: leader 60.000, follower 18.000, price 42.000
-profits: leader 1800.00 (Cournot 1600.00), follower 324.00 (Cournot 784.00)</code></pre>
+<pre><code>tax that restores efficient effort with 5 boats: 20.000 per day (cost 10, so the boats now pay 30)</code></pre>
 </div>
 </div>
-<p>Moving first is an advantage: by committing to a large quantity, the leader pushes the follower to produce less.</p>
+<p>The tax equals the harm each extra day does to the other boats at the efficient effort, <span class="math inline">\((N-1)\,b\,e = 4 \times 0.5 \times 10 = 20\)</span>. Internalizing the externality is the same idea as Week 6’s tax on a market with an external cost.</p>
 </section>
-<section id="bertrand-with-differentiated-products" class="level2">
-<h2 class="anchored" data-anchor-id="bertrand-with-differentiated-products">7. Bertrand with differentiated products</h2>
-<p>Now firms choose <strong>prices</strong>. If the products were identical, the cheaper firm would take the whole market and prices would fall to marginal cost (the Bertrand paradox). With differentiated products, firm <span class="math inline">\(i\)</span> sells <span class="math inline">\(q_i = 100 - 2p_i + 1.5p_j\)</span>, and both have marginal cost 10. The same recipe works: best responses with <code>minimize_scalar</code>, equilibrium with <code>root</code>. Compare with <strong>collusion</strong>, where the firms choose both prices to maximize joint profit (<code>minimize</code>).</p>
-<p>One trap: above the <strong>choke price</strong> <span class="math inline">\((100 + 1.5p_j)/2\)</span> firm <span class="math inline">\(i\)</span> sells nothing and its profit is flat at zero. If the search interval reaches far into that flat region, the bounded optimizer can wander there and report a useless answer, so the bounds stop at the choke price.</p>
-<div id="026b9b86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.379342Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.379122Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.390741Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.389290Z&quot;}}" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">10.0</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>demand_i <span class="op">=</span> <span class="kw">lambda</span> pi, pj: np.maximum(<span class="dv">100</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> pi <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> pj, <span class="dv">0</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>prof_b <span class="op">=</span> <span class="kw">lambda</span> pi, pj: (pi <span class="op">-</span> c) <span class="op">*</span> demand_i(pi, pj)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>choke <span class="op">=</span> <span class="kw">lambda</span> pj: (<span class="dv">100</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> pj) <span class="op">/</span> <span class="dv">2</span>               <span class="co"># above this price firm i sells nothing</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>br_p <span class="op">=</span> <span class="kw">lambda</span> pj: minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>prof_b(p, pj), bounds<span class="op">=</span>(c, choke(pj)), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>pb <span class="op">=</span> root(<span class="kw">lambda</span> p: [p[<span class="dv">0</span>] <span class="op">-</span> br_p(p[<span class="dv">1</span>]), p[<span class="dv">1</span>] <span class="op">-</span> br_p(p[<span class="dv">0</span>])], x0<span class="op">=</span>[<span class="dv">50</span>, <span class="dv">50</span>]).x</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>coll <span class="op">=</span> minimize(<span class="kw">lambda</span> p: <span class="op">-</span>(prof_b(p[<span class="dv">0</span>], p[<span class="dv">1</span>]) <span class="op">+</span> prof_b(p[<span class="dv">1</span>], p[<span class="dv">0</span>])), x0<span class="op">=</span>[<span class="dv">50</span>, <span class="dv">50</span>])</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Bertrand: prices </span><span class="sc">{</span>pb<span class="sc">.</span><span class="bu">round</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="ss">, profit each </span><span class="sc">{</span>prof_b(pb[<span class="dv">0</span>], pb[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Collusion: prices </span><span class="sc">{</span>coll<span class="sc">.</span>x<span class="sc">.</span><span class="bu">round</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="ss">, profit each </span><span class="sc">{</span>prof_b(coll.x[<span class="dv">0</span>], coll.x[<span class="dv">1</span>])<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Bertrand: prices [48. 48.], profit each 2888.00
-Collusion: prices [105. 105.], profit each 4512.50</code></pre>
-</div>
-</div>
-</section>
-<section id="can-collusion-last-the-repeated-game" class="level2">
-<h2 class="anchored" data-anchor-id="can-collusion-last-the-repeated-game">8. Can collusion last? The repeated game</h2>
-<p>Collusion is not an equilibrium of the one-shot game: each firm gains by undercutting. If the game repeats forever and a deviation triggers a return to competition (the <strong>grim trigger</strong>), colluding forever is worth <span class="math inline">\(\pi_C/(1-\delta)\)</span> and deviating once is worth <span class="math inline">\(\pi_D + \delta\,\pi_N/(1-\delta)\)</span>, where <span class="math inline">\(\delta\)</span> is the discount factor. Collusion lasts if</p>
+<section id="repeated-games-when-does-cooperation-last" class="level2">
+<h2 class="anchored" data-anchor-id="repeated-games-when-does-cooperation-last">8. Repeated games: when does cooperation last?</h2>
+<p>In the one-shot Section 2 game, each firm gains by breaking the collusive agreement. If the game repeats forever and a deviation triggers a return to the Cournot outcome forever after (the <strong>grim trigger</strong>), the firms compare two streams of profit. Using Week 10’s formula for a payment received every period, colluding forever is worth <span class="math inline">\(\pi_C/(1-\delta)\)</span> and deviating once is worth <span class="math inline">\(\pi_D + \delta\,\pi_N/(1-\delta)\)</span>, where <span class="math inline">\(\delta\)</span> is the discount factor. Collusion lasts if</p>
 <p><span class="math display">\[\delta \;\ge\; \delta^* = \frac{\pi_D - \pi_C}{\pi_D - \pi_N}.\]</span></p>
-<div id="d0e63ed9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:20.395447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:20.395180Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:20.400561Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:20.399162Z&quot;}}" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pi_C <span class="op">=</span> prof_b(coll.x[<span class="dv">0</span>], coll.x[<span class="dv">1</span>])          <span class="co"># collude</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>p_dev <span class="op">=</span> br_p(coll.x[<span class="dv">1</span>])                        <span class="co"># best one-time deviation against the collusive price</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pi_D <span class="op">=</span> prof_b(p_dev, coll.x[<span class="dv">1</span>])</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>pi_N <span class="op">=</span> prof_b(pb[<span class="dv">0</span>], pb[<span class="dv">1</span>])                    <span class="co"># Bertrand forever after</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"collude </span><span class="sc">{</span>pi_C<span class="sc">:.1f}</span><span class="ss">, deviate </span><span class="sc">{</span>pi_D<span class="sc">:.1f}</span><span class="ss">, punish </span><span class="sc">{</span>pi_N<span class="sc">:.1f}</span><span class="ss">: critical discount factor </span><span class="sc">{</span>(pi_D <span class="op">-</span> pi_C) <span class="op">/</span> (pi_D <span class="op">-</span> pi_N)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d90f6e58" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.321220Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.320995Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.425504Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.424192Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>q_coll <span class="op">=</span> (a <span class="op">-</span> cI) <span class="op">/</span> <span class="dv">4</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pi_C <span class="op">=</span> profit(q_coll, q_coll, cI)                         <span class="co"># each firm produces half the monopoly output</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>q_dev <span class="op">=</span> br(q_coll, cI)                                    <span class="co"># best one-time deviation against 27</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>pi_D <span class="op">=</span> profit(q_dev, q_coll, cI)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>q_n <span class="op">=</span> (a <span class="op">-</span> cI) <span class="op">/</span> <span class="dv">3</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>pi_N <span class="op">=</span> profit(q_n, q_n, cI)                               <span class="co"># Cournot forever after</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>dstar <span class="op">=</span> (pi_D <span class="op">-</span> pi_C) <span class="op">/</span> (pi_D <span class="op">-</span> pi_N)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"collude </span><span class="sc">{</span>pi_C<span class="sc">:.1f}</span><span class="ss">, deviate </span><span class="sc">{</span>pi_D<span class="sc">:.2f}</span><span class="ss"> (producing </span><span class="sc">{</span>q_dev<span class="sc">:.1f}</span><span class="ss">), Cournot </span><span class="sc">{</span>pi_N<span class="sc">:.1f}</span><span class="ss">: critical discount factor </span><span class="sc">{</span>dstar<span class="sc">:.4f}</span><span class="ss"> (= 9/17 = </span><span class="sc">{</span><span class="dv">9</span><span class="op">/</span><span class="dv">17</span><span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>V_coll <span class="op">=</span> <span class="kw">lambda</span> d: pi_C <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> d)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>V_dev <span class="op">=</span> <span class="kw">lambda</span> d: pi_D <span class="op">+</span> d <span class="op">*</span> pi_N <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> d)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>d_grid <span class="op">=</span> np.linspace(<span class="fl">0.05</span>, <span class="fl">0.95</span>, <span class="dv">200</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="fl">3.3</span>))</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>ax.plot(d_grid, V_coll(d_grid), label<span class="op">=</span><span class="st">"collude forever"</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>ax.plot(d_grid, V_dev(d_grid), label<span class="op">=</span><span class="st">"deviate once, then Cournot"</span>)</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>ax.axvline(dstar, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="vs">r"discount factor </span><span class="dv">$\d</span><span class="vs">elta</span><span class="dv">$</span><span class="vs">"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"present value of profit"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>collude 4512.5, deviate 7050.8, punish 2888.0: critical discount factor 0.610</code></pre>
+<pre><code>collude 1458.0, deviate 1640.25 (producing 40.5), Cournot 1296.0: critical discount factor 0.5294 (= 9/17 = 0.5294)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week12_files/figure-html/cell-14-output-2.png" width="501" height="312" class="figure-img"></p>
+</figure>
 </div>
 </div>
-<p>Patient firms (a high <span class="math inline">\(\delta\)</span>: frequent interaction, a long horizon) can sustain collusion; that is why competition authorities worry about markets with few firms, frequent price changes, and transparent prices.</p>
+</div>
+<p>Patient firms (a high <span class="math inline">\(\delta\)</span>: frequent interaction, a long horizon) can sustain collusion; that is why competition authorities worry about markets with few firms, frequent price changes, and transparent prices. The same logic applies to the boats in Section 6: they can sustain the efficient effort if they expect to share the lake for a long time and can see who overfishes. When <span class="math inline">\(\delta &lt; \delta^*\)</span>, cooperation needs help from outside: a tax, a quota, or ownership.</p>
+</section>
+<section id="a-random-end-instead-of-a-discount-factor-optional" class="level2">
+<h2 class="anchored" data-anchor-id="a-random-end-instead-of-a-discount-factor-optional">◇ 9. A random end instead of a discount factor (optional)</h2>
+<p>Another reading of <span class="math inline">\(\delta\)</span>: each period the relationship continues with probability <span class="math inline">\(\delta\)</span>. Simulate many games (Week 8) and compare the average total profit from colluding with deviating once. The simulation should reproduce the two present values.</p>
+<div id="50bb840b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.427821Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.427542Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.437403Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.436417Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">431</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="fl">0.7</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> rng.geometric(<span class="dv">1</span> <span class="op">-</span> d, size<span class="op">=</span><span class="dv">200_000</span>)                    <span class="co"># periods played (at least 1; the game ends with probability 1 - d each period)</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>total_coll <span class="op">=</span> pi_C <span class="op">*</span> T</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>total_dev <span class="op">=</span> pi_D <span class="op">+</span> pi_N <span class="op">*</span> (T <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"delta = </span><span class="sc">{</span>d<span class="sc">}</span><span class="ss">: simulated </span><span class="sc">{</span>total_coll<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss"> vs </span><span class="sc">{</span>total_dev<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss">; formulas </span><span class="sc">{</span>V_coll(d)<span class="sc">:.0f}</span><span class="ss"> vs </span><span class="sc">{</span>V_dev(d)<span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>delta = 0.7: simulated 4851 vs 4656; formulas 4860 vs 4664</code></pre>
+</div>
+</div>
 </section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">9. Working with an AI assistant</h2>
-<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to find an equilibrium:</p>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">10. Working with an AI assistant</h2>
+<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, for the commons dilemma:</p>
 <blockquote class="blockquote">
-<p>Here are two payoff matrices A (row player) and B (column player). Write Python that lists every pure-strategy Nash equilibrium, and explain how it checks each cell. Then write a Cournot model with inverse demand P = 120 - Q and marginal costs 12 and 24, and solve for the equilibrium with scipy.</p>
+<p>Five boats share a lake. Boat i earns e_i * (60 - 0.5 * E - 10), where E is total effort. Write Python that finds the Nash equilibrium effort with scipy, the efficient total effort, and the open-access effort, and explain how each is computed.</p>
 </blockquote>
 <p>Before you trust what comes back, check:</p>
 <ul>
-<li>Check one equilibrium by hand: can either player gain by switching, holding the other fixed?</li>
-<li>For Cournot, is each quantity a best response to the other (<span class="math inline">\(q_1 = BR_1(q_2)\)</span> and <span class="math inline">\(q_2 = BR_2(q_1)\)</span>)?</li>
-<li>Does a symmetric version reproduce the textbook formula <span class="math inline">\(q = (a - c)/3b\)</span>?</li>
+<li>Is each boat’s effort a best response to the others’ total effort? Perturb it and see whether profit falls.</li>
+<li>Does the single-boat case reproduce the efficient effort, and does a very large <span class="math inline">\(N\)</span> approach open access?</li>
+<li>Did it treat total effort <span class="math inline">\(E\)</span> as fixed when a boat chooses <span class="math inline">\(e_i\)</span>? A common slip is to take <span class="math inline">\(E\)</span> as given, which gives the wrong first-order condition.</li>
 <li>If you use <code>quantecon</code>, are the payoff arrays in its convention (each player’s own action first)?</li>
+<li>For a repeated game, did it compare present values correctly, with the deviation profit received once and the punishment forever after?</li>
 </ul>
-<p>Common slips: swapping row and column payoffs, using the closed-form Cournot formula when costs are not linear, and best-response searches that wander into regions where demand is zero (Section 7’s choke price).</p>
+<p>Common slips: swapping row and column payoffs, using the closed-form Cournot formula when costs are not linear, and best-response searches that wander into regions where demand is zero.</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">11. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 12</strong>. It appears in the <code>lab12</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs. Capstone teams also have their <strong>progress check-in</strong> this week.</p>
 </section>
 <section id="capstone-corner" class="level2">
 <h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
-<p><strong>Your progress check-in is this week:</strong> <code>checkin.md</code> (about half a page) plus a <code>project.ipynb</code> that runs and shows at least one draft result figure. Sign up in Canvas for a 10-minute meeting with the instructor and come with your questions. Make sure your project has a check, such as comparing your code with a case you can solve by hand.</p>
+<p><strong>Your progress check-in is this week:</strong> <code>checkin.md</code> (about half a page) plus a <code>project.ipynb</code> that runs and shows at least one draft result figure. Sign up in Canvas for a 10-minute meeting with the instructor and come with your questions.</p>
+<p><strong>How this week’s topic becomes a project.</strong> Cournot with firms of different costs is a ready-made merger question: replace two firms by one with the merged cost structure, and compare price and quantity before and after. The commons dilemma is the model behind a fishery, groundwater, or traffic project, where the question is how the number of users, or a tax, changes total use. <strong>A check for these projects:</strong> reproduce a case you can solve by hand, such as the symmetric formula <span class="math inline">\(q = (a - c)/\bigl(b\,(N+1)\bigr)\)</span> for <span class="math inline">\(N\)</span> identical firms, before you trust the solver on the real case.</p>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 13:</strong> General equilibrium, many goods, and networks.</p>
+<p><strong>Week 13:</strong> Uncertainty and dynamic programming: job search and value function iteration.</p>
 <p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/supply_demand_multiple_goods.html">FC 52. Supply and Demand with Many Goods</a> and <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a>.</li>
+<li>Read <a href="https://python.quantecon.org/mccall_model.html">Job Search I: The McCall Search Model</a> and <a href="https://python.quantecon.org/ifp_discrete.html">The Income Fluctuation Problem I: Discretization and VFI</a>.</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 12 is pushed by 11:50:59 am Thursday. Problem Set 12 is due Monday of Week 13 at 11:59:59 pm. Exact dates are in Canvas.</p>
 

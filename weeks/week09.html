@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 9: Consumer theory, computationally – ECONS 431 Computational Economics</title>
+<title>Week 9: Markets with shifters: consumer and producer theory in brief, and why OLS fails – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -221,14 +221,19 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#preferences-as-functions" id="toc-preferences-as-functions" class="nav-link" data-scroll-target="#preferences-as-functions">1. Preferences as functions</a></li>
-  <li><a href="#the-best-bundle-for-any-utility-function" id="toc-the-best-bundle-for-any-utility-function" class="nav-link" data-scroll-target="#the-best-bundle-for-any-utility-function">2. The best bundle, for any utility function</a></li>
-  <li><a href="#demand-curves-engel-curves-and-elasticities" id="toc-demand-curves-engel-curves-and-elasticities" class="nav-link" data-scroll-target="#demand-curves-engel-curves-and-elasticities">3. Demand curves, Engel curves, and elasticities</a></li>
-  <li><a href="#income-and-substitution-effects" id="toc-income-and-substitution-effects" class="nav-link" data-scroll-target="#income-and-substitution-effects">4. Income and substitution effects</a></li>
-  <li><a href="#what-does-a-price-change-cost-the-consumer" id="toc-what-does-a-price-change-cost-the-consumer" class="nav-link" data-scroll-target="#what-does-a-price-change-cost-the-consumer">5. What does a price change cost the consumer?</a></li>
-  <li><a href="#from-one-consumer-to-a-market" id="toc-from-one-consumer-to-a-market" class="nav-link" data-scroll-target="#from-one-consumer-to-a-market">6. From one consumer to a market</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#the-consumer-in-brief" id="toc-the-consumer-in-brief" class="nav-link" data-scroll-target="#the-consumer-in-brief">1. The consumer in brief</a>
+  <ul class="collapse">
+  <li><a href="#b.-a-utility-function-whose-elasticity-is-not-constant" id="toc-b.-a-utility-function-whose-elasticity-is-not-constant" class="nav-link" data-scroll-target="#b.-a-utility-function-whose-elasticity-is-not-constant">1b. ◇ A utility function whose elasticity is <em>not</em> constant</a></li>
+  </ul></li>
+  <li><a href="#the-firm-in-brief" id="toc-the-firm-in-brief" class="nav-link" data-scroll-target="#the-firm-in-brief">2. The firm in brief</a></li>
+  <li><a href="#a-market-with-shifters" id="toc-a-market-with-shifters" class="nav-link" data-scroll-target="#a-market-with-shifters">3. A market with shifters</a></li>
+  <li><a href="#who-bears-a-tax-elasticities-decide" id="toc-who-bears-a-tax-elasticities-decide" class="nav-link" data-scroll-target="#who-bears-a-tax-elasticities-decide">4. ◇ Who bears a tax? Elasticities decide</a></li>
+  <li><a href="#simulating-many-markets-with-unobserved-shocks" id="toc-simulating-many-markets-with-unobserved-shocks" class="nav-link" data-scroll-target="#simulating-many-markets-with-unobserved-shocks">5. Simulating many markets with unobserved shocks</a></li>
+  <li><a href="#a-first-regression-and-why-it-fails" id="toc-a-first-regression-and-why-it-fails" class="nav-link" data-scroll-target="#a-first-regression-and-why-it-fails">6. A first regression, and why it fails</a></li>
+  <li><a href="#what-works-use-the-shifters-not-the-price" id="toc-what-works-use-the-shifters-not-the-price" class="nav-link" data-scroll-target="#what-works-use-the-shifters-not-the-price">7. What works: use the shifters, not the price</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">8. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">9. In-class lab</a></li>
+  <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
@@ -238,7 +243,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 9: Consumer theory, computationally</h1>
+<h1 class="title">Week 9: Markets with shifters: consumer and producer theory in brief, and why OLS fails</h1>
 </div>
 
 
@@ -259,325 +264,381 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>, the sections on consumer surplus.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 9</strong> (<code>lab09</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 9</strong> (a CES consumer: demand, elasticities, Slutsky, and the cost of a price rise) is in the <code>probset09</code> folder of your repo. Released Monday; the due date is in Canvas (spring break follows this week).</li>
+<li><strong>Problem Set 9</strong> (a Cobb–Douglas market with income and input-cost shifters, a simulation, and why a regression of quantity on price fails) is in the <code>probset09</code> folder of your repo. Released Monday; the due date is in Canvas (spring break follows this week).</li>
 </ul>
-<p>Module 4 turns the tools of Modules 1–3 on microeconomic theory. This week starts with the consumer: a utility function, a budget, and the best bundle. On paper you solve these with a Lagrangian and only for a few tidy utility functions. In code, one short function solves <em>any</em> well-behaved utility function, and from it you build demand curves, Engel curves, income and substitution effects, and the dollar cost of a price change.</p>
+<p>Module 4 turns the tools of Modules 1–3 on microeconomic models. This week is a short course in the two sides of a market, then a payoff for the whole supply-and-demand story that began in Week 1. A consumer gives <strong>demand</strong>, a firm gives <strong>supply</strong>, and each depends on a <strong>shifter</strong> (income <span class="math inline">\(M\)</span> for demand, an input cost <span class="math inline">\(W\)</span> for supply). From that theory we simulate market data and ask a question every empirical economist faces: <em>can you recover the demand curve by regressing quantity on price?</em> The answer is no, and seeing exactly why is the most important idea of the week.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
-<li>write utility functions in Python and draw their indifference curves with <code>contour</code></li>
-<li>find a consumer’s best bundle for any utility function by substituting the budget and using <code>minimize_scalar</code></li>
-<li>trace demand and Engel curves and measure elasticities from them</li>
-<li>split a price change into substitution and income effects (Slutsky) with <code>brentq</code></li>
-<li>measure what a price change costs a consumer: compensating variation, equivalent variation, and the change in consumer surplus</li>
-<li>add up many different consumers into a market demand curve</li>
+<li>solve a consumer’s problem and a firm’s problem numerically, and check each against its Cobb–Douglas formula</li>
+<li>say what the elasticities of Cobb–Douglas demand and supply are, and why they are constants</li>
+<li>find a market equilibrium with <code>brentq</code> and show how a shifter moves it</li>
+<li>simulate many markets with unobserved shocks, and read a first regression table</li>
+<li>explain why a regression of quantity on price does not estimate either curve, and why more data does not fix it</li>
+<li>recover a curve from the ratio of two regression coefficients when a shifter moves only the other curve</li>
 </ul>
-<div id="b6989ef4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:39.999761Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:39.999560Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.576636Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.574929Z&quot;}}" data-execution_count="1">
+<p><strong>Core and optional (◇).</strong> From this week on, each notebook separates <em>core</em> material (what later weeks and the capstone rely on) from optional practice marked ◇. This week the core is Sections 1, 2, 3, 5, 6, and 7. Sections marked ◇ are safe to skip: nothing later depends on them, and the lab and problem set earn full credit without them.</p>
+<div id="3044867a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:09.772872Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:09.772587Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:11.888492Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:11.887114Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="preferences-as-functions" class="level2">
-<h2 class="anchored" data-anchor-id="preferences-as-functions">1. Preferences as functions</h2>
-<p>A utility function takes a bundle <span class="math inline">\((x, y)\)</span> and returns a number; only the ranking of bundles matters. Four standard shapes:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Name</th>
-<th><span class="math inline">\(u(x, y)\)</span></th>
-<th>What it says</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Cobb–Douglas</td>
-<td><span class="math inline">\(x^{a} y^{1-a}\)</span></td>
-<td>spends the share <span class="math inline">\(a\)</span> of income on <span class="math inline">\(x\)</span>, whatever the prices</td>
-</tr>
-<tr class="even">
-<td>CES</td>
-<td><span class="math inline">\(\bigl(a x^{r} + (1-a) y^{r}\bigr)^{1/r}\)</span></td>
-<td>elasticity of substitution <span class="math inline">\(\sigma = 1/(1-r)\)</span></td>
-</tr>
-<tr class="odd">
-<td>Perfect complements</td>
-<td><span class="math inline">\(\min(x, k y)\)</span></td>
-<td>goods used in fixed proportions</td>
-</tr>
-<tr class="even">
-<td>Quasilinear</td>
-<td><span class="math inline">\(v(x) + y\)</span></td>
-<td>no income effect on <span class="math inline">\(x\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>In code each is a short function. They work on arrays too, which is what lets us draw them.</p>
-<div id="64c95d41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.579102Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.578831Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.583653Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.582372Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cobb_douglas(x, y, a<span class="op">=</span><span class="fl">0.3</span>):</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">**</span> a <span class="op">*</span> y <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> a)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ces(x, y, a<span class="op">=</span><span class="fl">0.5</span>, r<span class="op">=-</span><span class="fl">1.0</span>):</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (a <span class="op">*</span> x <span class="op">**</span> r <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> a) <span class="op">*</span> y <span class="op">**</span> r) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> r)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> complements(x, y, k<span class="op">=</span><span class="fl">2.0</span>):</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.minimum(x, k <span class="op">*</span> y)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cobb_douglas(<span class="dv">10</span>, <span class="dv">20</span>), ces(<span class="dv">10</span>, <span class="dv">20</span>), complements(<span class="dv">10</span>, <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-consumer-in-brief" class="level2">
+<h2 class="anchored" data-anchor-id="the-consumer-in-brief">1. The consumer in brief</h2>
+<p>A consumer with utility <span class="math inline">\(u(x, y)\)</span>, prices <span class="math inline">\(p_x, p_y\)</span> and income <span class="math inline">\(m\)</span> chooses the best bundle on the budget line. Substituting the budget, <span class="math inline">\(y = (m - p_x x)/p_y\)</span>, leaves <strong>one</strong> unknown, so <code>minimize_scalar</code> (Week 6) solves it for any utility function. This is the function we will use all week:</p>
+<div id="8bbaacb1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:11.891101Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:11.890798Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:11.897582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:11.895738Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> best_bundle(u, px, py, m):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''Utility-maximizing (x, y) for utility u, prices px, py, income m.'''</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    y_of <span class="op">=</span> <span class="kw">lambda</span> x: (m <span class="op">-</span> px <span class="op">*</span> x) <span class="op">/</span> py                       <span class="co"># spend whatever is left on y</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> x: <span class="op">-</span>u(x, y_of(x)), bounds<span class="op">=</span>(<span class="fl">1e-9</span>, m <span class="op">/</span> px <span class="op">-</span> <span class="fl">1e-9</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                          method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.x, y_of(res.x)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cobb_douglas(x, y, a<span class="op">=</span><span class="fl">0.3</span>):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">**</span> a <span class="op">*</span> y <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> a)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>px, py, m <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">60.0</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>x_star, y_star <span class="op">=</span> best_bundle(cobb_douglas, px, py, m)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best bundle: x = </span><span class="sc">{</span>x_star<span class="sc">:.4f}</span><span class="ss">, y = </span><span class="sc">{</span>y_star<span class="sc">:.4f}</span><span class="ss">;  formula a*m/px = </span><span class="sc">{</span><span class="fl">0.3</span> <span class="op">*</span> m <span class="op">/</span> px<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>16.24504792712471 13.333333333333332 10.0</code></pre>
+<pre><code>best bundle: x = 9.0000, y = 42.0000;  formula a*m/px = 9.0000</code></pre>
 </div>
 </div>
-<p>An <strong>indifference curve</strong> is a contour line of the utility function: all bundles with the same utility. Evaluate <span class="math inline">\(u\)</span> on a grid with <code>np.meshgrid</code> and let <code>ax.contour</code> draw the level sets.</p>
-<div id="36f9f83f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.585515Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.585356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.900068Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.898867Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> np.linspace(<span class="fl">0.5</span>, <span class="dv">40</span>, <span class="dv">300</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(xs, xs)          <span class="co"># X[i, j] = xs[j], Y[i, j] = xs[i]</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.4</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (name, u) <span class="kw">in</span> <span class="bu">zip</span>(axes, [(<span class="st">"Cobb-Douglas, a = 0.3"</span>, cobb_douglas),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                                (<span class="st">"CES, r = -1 (sigma = 0.5)"</span>, ces),</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                                (<span class="st">"Perfect complements, k = 2"</span>, complements)]):</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    ax.contour(X, Y, u(X, Y), levels<span class="op">=</span><span class="dv">6</span>, colors<span class="op">=</span><span class="st">"tab:blue"</span>, linewidths<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ax.set_title(name, fontsize<span class="op">=</span><span class="dv">10</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"$x$"</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"$y$"</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Cobb–Douglas</strong> utility, <span class="math inline">\(u = x^{a} y^{1-a}\)</span>, spends the share <span class="math inline">\(a\)</span> of income on <span class="math inline">\(x\)</span> whatever the prices, so demand is <span class="math inline">\(x = a\,m/p_x\)</span>. That one formula carries the rest of the week: its <strong>price elasticity</strong> is exactly <span class="math inline">\(-1\)</span> and its <strong>income elasticity</strong> is exactly <span class="math inline">\(+1\)</span>, at every price and income. An elasticity is the percentage change in quantity per percentage change in price (or income), and we can measure it from any demand function with a central difference in logs:</p>
+<div id="2b1e8801" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:11.899709Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:11.899494Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:11.906224Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:11.905089Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elasticity(f, z, h<span class="op">=</span><span class="fl">1e-4</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''Elasticity of f at z: a central difference in logs.'''</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (np.log(f(z <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> h))) <span class="op">-</span> np.log(f(z <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> h)))) <span class="op">/</span> (np.log(<span class="dv">1</span> <span class="op">+</span> h) <span class="op">-</span> np.log(<span class="dv">1</span> <span class="op">-</span> h))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>demand_x <span class="op">=</span> <span class="kw">lambda</span> p, inc<span class="op">=</span>m: best_bundle(cobb_douglas, p, py, inc)[<span class="dv">0</span>]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>]:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"price </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">: price elasticity </span><span class="sc">{</span>elasticity(<span class="kw">lambda</span> q: demand_x(q), p)<span class="sc">:6.3f}</span><span class="ss">,  "</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"income elasticity </span><span class="sc">{</span>elasticity(<span class="kw">lambda</span> inc: demand_x(p, inc), m)<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>price 1: price elasticity -1.000,  income elasticity  1.000
+price 2: price elasticity -1.000,  income elasticity  1.000
+price 4: price elasticity -1.000,  income elasticity  1.000
+price 8: price elasticity -1.000,  income elasticity  1.000</code></pre>
+</div>
+</div>
+<p>The demand curve and the <strong>Engel curve</strong> (quantity against income) are straight lines on log axes, with slopes <span class="math inline">\(-1\)</span> and <span class="math inline">\(+1\)</span>. A straight line on log-log axes means <em>constant elasticity</em>, and this is the reason the log-log regressions of Weeks 8 and 14 are the natural way to estimate demand.</p>
+<div id="1eba8fe1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:11.908708Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:11.908510Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.334608Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.332439Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>prices, incomes <span class="op">=</span> np.linspace(<span class="fl">0.5</span>, <span class="dv">10</span>, <span class="dv">50</span>), np.linspace(<span class="dv">10</span>, <span class="dv">200</span>, <span class="dv">50</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>x_p <span class="op">=</span> [demand_x(p) <span class="cf">for</span> p <span class="kw">in</span> prices]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>x_m <span class="op">=</span> [demand_x(px, inc) <span class="cf">for</span> inc <span class="kw">in</span> incomes]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.4</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax1.loglog(prices, x_p)<span class="op">;</span> ax1.set_xlabel(<span class="st">"price of x (log scale)"</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">"quantity of x (log scale)"</span>)<span class="op">;</span> ax1.set_title(<span class="st">"Demand: slope $-1$"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>ax2.loglog(incomes, x_m)<span class="op">;</span> ax2.set_xlabel(<span class="st">"income (log scale)"</span>)<span class="op">;</span> ax2.set_title(<span class="st">"Engel curve: slope $+1$"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week09_files/figure-html/cell-4-output-1.png" width="950" height="317" class="figure-img"></p>
+<p><img src="week09_files/figure-html/cell-5-output-1.png" width="854" height="317" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The lower the elasticity of substitution, the more sharply the curves bend: Cobb–Douglas (<span class="math inline">\(\sigma = 1\)</span>) bends gently, CES with <span class="math inline">\(\sigma = 0.5\)</span> bends more, and perfect complements (<span class="math inline">\(\sigma = 0\)</span>) have right angles.</p>
+<section id="b.-a-utility-function-whose-elasticity-is-not-constant" class="level3">
+<h3 class="anchored" data-anchor-id="b.-a-utility-function-whose-elasticity-is-not-constant">1b. ◇ A utility function whose elasticity is <em>not</em> constant</h3>
+<p><em>Optional.</em> With a CES utility, <span class="math inline">\(u = (a x^{r} + (1-a) y^{r})^{1/r}\)</span> and <span class="math inline">\(r = -1\)</span> (goods are complements-ish), the same <code>best_bundle</code> and <code>elasticity</code> functions give an elasticity that changes along the demand curve. Constant elasticity is a feature of Cobb–Douglas, not of consumers in general; it is a convenient <em>assumption</em> when we estimate demand.</p>
+<div id="e572c744" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.336847Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.336661Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.341540Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.340595Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ces(x, y, a<span class="op">=</span><span class="fl">0.5</span>, r<span class="op">=-</span><span class="fl">1.0</span>):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (a <span class="op">*</span> x <span class="op">**</span> r <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> a) <span class="op">*</span> y <span class="op">**</span> r) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> r)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>]:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> elasticity(<span class="kw">lambda</span> q: best_bundle(ces, q, py, m)[<span class="dv">0</span>], p)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"CES, price </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">: price elasticity </span><span class="sc">{</span>e<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>CES, price 1: price elasticity -0.750
+CES, price 2: price elasticity -0.793
+CES, price 4: price elasticity -0.833
+CES, price 8: price elasticity -0.869</code></pre>
+</div>
+</div>
 </section>
-<section id="the-best-bundle-for-any-utility-function" class="level2">
-<h2 class="anchored" data-anchor-id="the-best-bundle-for-any-utility-function">2. The best bundle, for any utility function</h2>
-<p>The consumer chooses <span class="math inline">\((x, y)\)</span> to maximize <span class="math inline">\(u(x, y)\)</span> subject to <span class="math inline">\(p_x x + p_y y = m\)</span>. Spending all income means <span class="math inline">\(y = (m - p_x x)/p_y\)</span>, so the problem has <strong>one</strong> unknown, <span class="math inline">\(x\)</span>, between 0 and <span class="math inline">\(m/p_x\)</span>. That is a job for <code>minimize_scalar</code> with bounds (Week 6), on minus utility.</p>
-<div id="31ee8075" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.902332Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.902120Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.907414Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.906120Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> best_bundle(u, px, py, m):</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Utility-maximizing (x, y) for utility function u, prices px, py, and income m."""</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    y_of <span class="op">=</span> <span class="kw">lambda</span> x: (m <span class="op">-</span> px <span class="op">*</span> x) <span class="op">/</span> py                  <span class="co"># spend everything that is left on y</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> x: <span class="op">-</span>u(x, y_of(x)), bounds<span class="op">=</span>(<span class="fl">1e-9</span>, m <span class="op">/</span> px <span class="op">-</span> <span class="fl">1e-9</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                          method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.x, y_of(res.x)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>px, py, m <span class="op">=</span> <span class="fl">3.0</span>, <span class="fl">2.0</span>, <span class="fl">120.0</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>x_cd, y_cd <span class="op">=</span> best_bundle(cobb_douglas, px, py, m)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cobb-Douglas: x = </span><span class="sc">{</span>x_cd<span class="sc">:.4f}</span><span class="ss">, y = </span><span class="sc">{</span>y_cd<span class="sc">:.4f}</span><span class="ss">;  formula x = a m / px = </span><span class="sc">{</span><span class="fl">0.3</span> <span class="op">*</span> m <span class="op">/</span> px<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Cobb-Douglas: x = 12.0000, y = 42.0000;  formula x = a m / px = 12.0000</code></pre>
-</div>
-</div>
-<p>The tolerance <code>xatol</code> is tightened from its default (<span class="math inline">\(10^{-5}\)</span>) because we will compare answers to many digits below. The same function solves the CES and perfect-complements consumers, which have formulas we can check against:</p>
-<ul>
-<li>CES: <span class="math inline">\(x^* = \dfrac{a^{\sigma} p_x^{-\sigma}\, m}{a^{\sigma} p_x^{1-\sigma} + (1-a)^{\sigma} p_y^{1-\sigma}}\)</span></li>
-<li>Perfect complements <span class="math inline">\(\min(x, k y)\)</span>: the consumer buys <span class="math inline">\(x = k y\)</span>, so <span class="math inline">\(x^* = \dfrac{m}{p_x + p_y/k}\)</span></li>
-</ul>
-<div id="87cd5cf5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.909625Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.909430Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.914326Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.913210Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ces_x_formula(px, py, m, a<span class="op">=</span><span class="fl">0.5</span>, r<span class="op">=-</span><span class="fl">1.0</span>):</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> r)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">**</span> s <span class="op">*</span> px <span class="op">**</span> <span class="op">-</span>s <span class="op">*</span> m <span class="op">/</span> (a <span class="op">**</span> s <span class="op">*</span> px <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> s) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> a) <span class="op">**</span> s <span class="op">*</span> py <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> s))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>x_ces, y_ces <span class="op">=</span> best_bundle(ces, px, py, m)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>x_pc, y_pc <span class="op">=</span> best_bundle(complements, px, py, m)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CES:          x = </span><span class="sc">{</span>x_ces<span class="sc">:.4f}</span><span class="ss">  (formula </span><span class="sc">{</span>ces_x_formula(px, py, m)<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Complements:  x = </span><span class="sc">{</span>x_pc<span class="sc">:.4f}</span><span class="ss">  (formula </span><span class="sc">{</span>m <span class="op">/</span> (px <span class="op">+</span> py <span class="op">/</span> <span class="dv">2</span>)<span class="sc">:.4f}</span><span class="ss">),  x / y = </span><span class="sc">{</span>x_pc <span class="op">/</span> y_pc<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>CES:          x = 22.0204  (formula 22.0204)
-Complements:  x = 30.0000  (formula 30.0000),  x / y = 2.000</code></pre>
-</div>
-</div>
-<p><strong>A check that needs no formula.</strong> At an interior optimum the indifference curve is tangent to the budget line: the <strong>marginal rate of substitution</strong> <span class="math inline">\(MRS = u_x / u_y\)</span> equals the price ratio <span class="math inline">\(p_x/p_y\)</span>. Marginal utilities can be estimated with a small <strong>central difference</strong>, <span class="math inline">\(u_x \approx \bigl(u(x+h, y) - u(x-h, y)\bigr)/(2h)\)</span>:</p>
-<div id="09f2084d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.916462Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.916291Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:40.920438Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:40.919198Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mrs(u, x, y, h<span class="op">=</span><span class="fl">1e-6</span>):</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    ux <span class="op">=</span> (u(x <span class="op">+</span> h, y) <span class="op">-</span> u(x <span class="op">-</span> h, y)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    uy <span class="op">=</span> (u(x, y <span class="op">+</span> h) <span class="op">-</span> u(x, y <span class="op">-</span> h)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ux <span class="op">/</span> uy</span>
+</section>
+<section id="the-firm-in-brief" class="level2">
+<h2 class="anchored" data-anchor-id="the-firm-in-brief">2. The firm in brief</h2>
+<p>A firm turns inputs into output, <span class="math inline">\(q = \bar K^{\beta} L^{\alpha}\)</span> with capital <span class="math inline">\(\bar K\)</span> fixed in the short run and labor <span class="math inline">\(L\)</span> hired at the wage or <strong>input cost</strong> <span class="math inline">\(W\)</span>. Take <span class="math inline">\(\alpha = 0.6\)</span> and <span class="math inline">\(\beta = 0.4\)</span> (so a 10% rise in labor raises output by 6%: diminishing returns). To make <span class="math inline">\(q\)</span> units the firm needs <span class="math inline">\(L = (q/\bar K^{\beta})^{1/\alpha}\)</span> workers, so its variable cost is</p>
+<p><span class="math display">\[
+VC(q) = W\,\bigl(q/\bar K^{\beta}\bigr)^{1/\alpha}.
+\]</span></p>
+<p>A competitive firm takes the price <span class="math inline">\(P\)</span> as given and chooses <span class="math inline">\(q\)</span> to maximize profit <span class="math inline">\(Pq - VC(q)\)</span>. Again that is one unknown:</p>
+<div id="e78b11fe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.343265Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.343097Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.347933Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.346900Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>alpha, beta, Kbar <span class="op">=</span> <span class="fl">0.6</span>, <span class="fl">0.4</span>, <span class="fl">10.0</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> VC(q, W):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> W <span class="op">*</span> (q <span class="op">/</span> Kbar <span class="op">**</span> beta) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> alpha)</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"MRS at the CES optimum: </span><span class="sc">{</span>mrs(ces, x_ces, y_ces)<span class="sc">:.5f}</span><span class="ss">;  price ratio px/py = </span><span class="sc">{</span>px <span class="op">/</span> py<span class="sc">:.5f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> q_firm(P, W):</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''Profit-maximizing output at price P and input cost W.'''</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> q: <span class="op">-</span>(P <span class="op">*</span> q <span class="op">-</span> VC(q, W)), bounds<span class="op">=</span>(<span class="fl">1e-9</span>, <span class="dv">500</span>), method<span class="op">=</span><span class="st">"bounded"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                          options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.x</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Setting P = marginal cost gives q = (P / k)^(alpha / (1 - alpha)), with k = (W / alpha) * Kbar^(-beta / alpha)</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="kw">lambda</span> W: (W <span class="op">/</span> alpha) <span class="op">*</span> Kbar <span class="op">**</span> (<span class="op">-</span>beta <span class="op">/</span> alpha)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>q_formula <span class="op">=</span> <span class="kw">lambda</span> P, W: (P <span class="op">/</span> k(W)) <span class="op">**</span> (alpha <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> alpha))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"q at P = 12, W = 20: solver </span><span class="sc">{</span>q_firm(<span class="dv">12</span>, <span class="dv">20</span>)<span class="sc">:.5f}</span><span class="ss">, formula </span><span class="sc">{</span>q_formula(<span class="dv">12</span>, <span class="dv">20</span>)<span class="sc">:.5f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>MRS at the CES optimum: 1.50000;  price ratio px/py = 1.50000</code></pre>
+<pre><code>q at P = 12, W = 20: solver 2.16000, formula 2.16000</code></pre>
 </div>
 </div>
-<p>The picture: the budget line, the indifference curve through the best bundle, and the bundle itself.</p>
-<div id="f7b70d15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:40.922340Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:40.922174Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.054993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.053389Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>u_star <span class="op">=</span> ces(x_ces, y_ces)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="dv">4</span>))</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">0</span>, m <span class="op">/</span> px], [m <span class="op">/</span> py, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, label<span class="op">=</span><span class="st">"budget line"</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>ax.contour(X, Y, ces(X, Y), levels<span class="op">=</span>[<span class="fl">0.6</span> <span class="op">*</span> u_star, u_star, <span class="fl">1.4</span> <span class="op">*</span> u_star], colors<span class="op">=</span><span class="st">"tab:blue"</span>, linewidths<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>ax.plot(x_ces, y_ces, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="ss">f"best bundle (</span><span class="sc">{</span>x_ces<span class="sc">:.1f}</span><span class="ss">, </span><span class="sc">{</span>y_ces<span class="sc">:.1f}</span><span class="ss">)"</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">40</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">40</span>)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$y$"</span>)<span class="op">;</span> ax.set_title(<span class="st">"CES consumer: tangency at the best bundle"</span>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week09_files/figure-html/cell-8-output-1.png" width="485" height="385" class="figure-img"></p>
-</figure>
+<p>Price elasticity of supply and the elasticity with respect to the input cost, again by central differences in logs:</p>
+<div id="f10d40b3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.349547Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.349356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.354181Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.353186Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"supply elasticity with respect to price:      </span><span class="sc">{</span>elasticity(<span class="kw">lambda</span> P: q_firm(P, <span class="dv">20</span>), <span class="dv">12</span>)<span class="sc">:6.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"supply elasticity with respect to input cost: </span><span class="sc">{</span>elasticity(<span class="kw">lambda</span> W: q_firm(<span class="dv">12</span>, W), <span class="dv">20</span>)<span class="sc">:6.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"alpha / (1 - alpha) = </span><span class="sc">{</span>alpha <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> alpha)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>supply elasticity with respect to price:       1.500
+supply elasticity with respect to input cost: -1.500
+alpha / (1 - alpha) = 1.500</code></pre>
 </div>
 </div>
-</div>
+<p>So Cobb–Douglas cost also gives <strong>constant elasticities</strong>: supply rises with price with elasticity <span class="math inline">\(\alpha/(1-\alpha) = 1.5\)</span>, and falls with the input cost with elasticity <span class="math inline">\(-1.5\)</span>. Demand has <span class="math inline">\(-1\)</span> in price and <span class="math inline">\(+1\)</span> in income; supply has <span class="math inline">\(+1.5\)</span> in price and <span class="math inline">\(-1.5\)</span> in the input cost. These four numbers are the “true values” for the rest of the week.</p>
 </section>
-<section id="demand-curves-engel-curves-and-elasticities" class="level2">
-<h2 class="anchored" data-anchor-id="demand-curves-engel-curves-and-elasticities">3. Demand curves, Engel curves, and elasticities</h2>
-<p>Solve the consumer’s problem over a range of prices and you have a <strong>demand curve</strong>; over a range of incomes, an <strong>Engel curve</strong>. Plot them with the price or income on the axis economists use.</p>
-<div id="58c2b92a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:41.057130Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:41.056897Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.356133Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.354697Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> np.linspace(<span class="fl">0.5</span>, <span class="dv">10</span>, <span class="dv">60</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>incomes <span class="op">=</span> np.linspace(<span class="dv">10</span>, <span class="dv">300</span>, <span class="dv">60</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>x_vs_p <span class="op">=</span> np.array([best_bundle(ces, p, py, m)[<span class="dv">0</span>] <span class="cf">for</span> p <span class="kw">in</span> prices])</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>x_vs_m <span class="op">=</span> np.array([best_bundle(ces, px, py, mm)[<span class="dv">0</span>] <span class="cf">for</span> mm <span class="kw">in</span> incomes])</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.5</span>))</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax1.plot(x_vs_p, prices)<span class="op">;</span> ax1.set_xlabel(<span class="st">"quantity of $x$"</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">"price of $x$"</span>)<span class="op">;</span> ax1.set_title(<span class="st">"Demand curve"</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ax2.plot(incomes, x_vs_m)<span class="op">;</span> ax2.set_xlabel(<span class="st">"income $m$"</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">"quantity of $x$"</span>)<span class="op">;</span> ax2.set_title(<span class="st">"Engel curve"</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week09_files/figure-html/cell-9-output-1.png" width="854" height="326" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>An <strong>elasticity</strong> is the percentage change in quantity per percentage change in price (or income): the slope of <span class="math inline">\(\ln x\)</span> against <span class="math inline">\(\ln p\)</span>. With a function that solves the model, a central difference in logs gives it at any point:</p>
-<p><span class="math display">\[\varepsilon_{x,p} \approx \frac{\ln x(p(1+h)) - \ln x(p(1-h))}{\ln(1+h) - \ln(1-h)}\]</span></p>
-<div id="d070fac8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:41.358513Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:41.358264Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.364814Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.363686Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elasticity(f, z, h<span class="op">=</span><span class="fl">1e-4</span>):</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Elasticity of f at z by a central difference in logs."""</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (np.log(f(z <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> h))) <span class="op">-</span> np.log(f(z <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> h)))) <span class="op">/</span> (np.log(<span class="dv">1</span> <span class="op">+</span> h) <span class="op">-</span> np.log(<span class="dv">1</span> <span class="op">-</span> h))</span>
+<section id="a-market-with-shifters" class="level2">
+<h2 class="anchored" data-anchor-id="a-market-with-shifters">3. A market with shifters</h2>
+<p>Put 200 identical Cobb–Douglas consumers (<span class="math inline">\(a = 0.3\)</span>) on the demand side and 100 identical firms on the supply side. Market demand and supply are</p>
+<p><span class="math display">\[
+Q_d = \frac{N a\,M}{P},
+\qquad
+Q_s = N_f\,q_{\text{firm}}(P, W),
+\]</span></p>
+<p>where <span class="math inline">\(M\)</span> is each consumer’s income and <span class="math inline">\(W\)</span> the input cost. These are the shifters of Weeks 3 and 6: <span class="math inline">\(M\)</span> <strong>moves demand only</strong> and <span class="math inline">\(W\)</span> <strong>moves supply only</strong>. The equilibrium price is where excess demand is zero, a job for <code>brentq</code>:</p>
+<div id="d07dbd8f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.355693Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.355538Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.359578Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.358648Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>N, Nf, a <span class="op">=</span> <span class="dv">200</span>, <span class="dv">100</span>, <span class="fl">0.3</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>Q_demand <span class="op">=</span> <span class="kw">lambda</span> P, M: N <span class="op">*</span> a <span class="op">*</span> M <span class="op">/</span> P</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Q_supply <span class="op">=</span> <span class="kw">lambda</span> P, W: Nf <span class="op">*</span> q_formula(P, W)          <span class="co"># the firm's closed form (Section 2 shows it matches the solver)</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, u <span class="kw">in</span> [(<span class="st">"Cobb-Douglas"</span>, cobb_douglas), (<span class="st">"CES sigma=0.5"</span>, ces), (<span class="st">"Complements"</span>, complements)]:</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    e_p <span class="op">=</span> elasticity(<span class="kw">lambda</span> p: best_bundle(u, p, py, m)[<span class="dv">0</span>], px)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    e_m <span class="op">=</span> elasticity(<span class="kw">lambda</span> mm: best_bundle(u, px, py, mm)[<span class="dv">0</span>], m)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;14}</span><span class="ss"> own-price elasticity </span><span class="sc">{</span>e_p<span class="sc">:7.3f}</span><span class="ss">   income elasticity </span><span class="sc">{</span>e_m<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equilibrium(M, W):</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> brentq(<span class="kw">lambda</span> p: Q_demand(p, M) <span class="op">-</span> Q_supply(p, W), <span class="fl">0.01</span>, <span class="fl">1e4</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> P, Q_demand(P, M)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>P0, Q0 <span class="op">=</span> equilibrium(<span class="dv">60</span>, <span class="dv">20</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"M = 60, W = 20:  P = </span><span class="sc">{</span>P0<span class="sc">:.3f}</span><span class="ss">,  Q = </span><span class="sc">{</span>Q0<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># closed form: N a M / P = Nf (P/k)^1.5  =&gt;  P^2.5 = N a M k^1.5 / Nf</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"formula:"</span>, (N <span class="op">*</span> a <span class="op">*</span> <span class="dv">60</span> <span class="op">*</span> k(<span class="dv">20</span>) <span class="op">**</span> <span class="fl">1.5</span> <span class="op">/</span> Nf) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> <span class="fl">2.5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Cobb-Douglas   own-price elasticity  -1.000   income elasticity  1.000
-CES sigma=0.5  own-price elasticity  -0.775   income elasticity  1.000
-Complements    own-price elasticity  -0.750   income elasticity  1.000</code></pre>
+<pre><code>M = 60, W = 20:  P = 13.685,  Q = 263.060
+formula: 13.685108578372633</code></pre>
 </div>
 </div>
-<p>All three income elasticities are 1: these utility functions are <strong>homothetic</strong>, so doubling income doubles every purchase and Engel curves are straight lines through the origin. The price elasticities differ: Cobb–Douglas demand has elasticity exactly <span class="math inline">\(-1\)</span> (spending on <span class="math inline">\(x\)</span> is a fixed share), and the less substitutable the goods, the less the consumer responds to the price of <span class="math inline">\(x\)</span>.</p>
-</section>
-<section id="income-and-substitution-effects" class="level2">
-<h2 class="anchored" data-anchor-id="income-and-substitution-effects">4. Income and substitution effects</h2>
-<p>When the price of <span class="math inline">\(x\)</span> rises, the consumer buys less for two reasons. The <strong>substitution effect</strong>: <span class="math inline">\(x\)</span> is now relatively expensive, so even at the same level of utility the consumer shifts toward <span class="math inline">\(y\)</span>. The <strong>income effect</strong>: the same income buys less, so the consumer is poorer. The Slutsky decomposition separates them with a <strong>compensated</strong> income <span class="math inline">\(m_c\)</span>: the income that, at the new prices, gives exactly the old utility.</p>
-<p>Write the <strong>indirect utility</strong> <span class="math inline">\(V(p_x, p_y, m)\)</span>: the utility at the best bundle. Then <span class="math inline">\(m_c\)</span> solves <span class="math inline">\(V(p_x^{new}, p_y, m_c) = u_0\)</span>, an equation in one unknown, which <code>brentq</code> handles.</p>
-<div id="e332f004" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:41.367244Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:41.367077Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.372780Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.371474Z&quot;}}" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> V(u, px, py, m):</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Indirect utility: the utility of the best bundle."""</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> u(<span class="op">*</span>best_bundle(u, px, py, m))</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>px0, px1 <span class="op">=</span> <span class="fl">3.0</span>, <span class="fl">6.0</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>u0 <span class="op">=</span> V(ces, px0, py, m)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>m_c <span class="op">=</span> brentq(<span class="kw">lambda</span> mm: V(ces, px1, py, mm) <span class="op">-</span> u0, m, <span class="dv">10</span> <span class="op">*</span> m)       <span class="co"># compensated income</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> best_bundle(ces, px0, py, m)[<span class="dv">0</span>]          <span class="co"># before</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>x1 <span class="op">=</span> best_bundle(ces, px1, py, m)[<span class="dv">0</span>]          <span class="co"># after</span></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>xc <span class="op">=</span> best_bundle(ces, px1, py, m_c)[<span class="dv">0</span>]        <span class="co"># new prices, old utility</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"compensated income: </span><span class="sc">{</span>m_c<span class="sc">:.3f}</span><span class="ss"> (was </span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total change in x:   </span><span class="sc">{</span>x1 <span class="op">-</span> x0<span class="sc">:8.4f}</span><span class="ss">"</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"substitution effect: </span><span class="sc">{</span>xc <span class="op">-</span> x0<span class="sc">:8.4f}</span><span class="ss">"</span>)</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"income effect:       </span><span class="sc">{</span>x1 <span class="op">-</span> xc<span class="sc">:8.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What happens when a shifter moves?</strong> Raise income by 10%, then (separately) the input cost by 10%, and see how price and quantity change in percent:</p>
+<div id="fdaaa7e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.361288Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.361134Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.365052Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.364070Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, M, W <span class="kw">in</span> [(<span class="st">"income M +10%"</span>, <span class="dv">66</span>, <span class="dv">20</span>), (<span class="st">"input cost W +10%"</span>, <span class="dv">60</span>, <span class="dv">22</span>)]:</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    P1, Q1 <span class="op">=</span> equilibrium(M, W)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label<span class="sc">:&lt;18}</span><span class="ss"> price </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> (P1 <span class="op">/</span> P0 <span class="op">-</span> <span class="dv">1</span>)<span class="sc">:+5.1f}</span><span class="ss">%,  quantity </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> (Q1 <span class="op">/</span> Q0 <span class="op">-</span> <span class="dv">1</span>)<span class="sc">:+5.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>compensated income: 180.967 (was 120.0)
-total change in x:    -9.3409
-substitution effect:  -2.8990
-income effect:        -6.4419</code></pre>
+<pre><code>income M +10%      price  +3.9%,  quantity  +5.9%
+input cost W +10%  price  +5.9%,  quantity  -5.6%</code></pre>
 </div>
 </div>
-<p>The bracket <code>[m, 10 * m]</code> works because the compensated income must be above <span class="math inline">\(m\)</span> (the price went up) and utility rises with income. With <span class="math inline">\(\sigma = 0.5\)</span> the goods are poor substitutes, so most of the fall in <span class="math inline">\(x\)</span> is the income effect. Try <code>cobb_douglas</code> or a CES with <span class="math inline">\(r = 0.5\)</span> (<span class="math inline">\(\sigma = 2\)</span>) and the substitution effect grows.</p>
-</section>
-<section id="what-does-a-price-change-cost-the-consumer" class="level2">
-<h2 class="anchored" data-anchor-id="what-does-a-price-change-cost-the-consumer">5. What does a price change cost the consumer?</h2>
-<p>Three ways to put a dollar figure on the price rise:</p>
-<ul>
-<li><strong>Compensating variation (CV):</strong> the extra income that would make the consumer as well off as before, at the new prices: <span class="math inline">\(CV = m_c - m\)</span>.</li>
-<li><strong>Equivalent variation (EV):</strong> the income the consumer would give up, at the <em>old</em> prices, to be as badly off as after the change: solve <span class="math inline">\(V(p_x^{old}, p_y, m_e) = u_1\)</span> and <span class="math inline">\(EV = m - m_e\)</span>.</li>
-<li><strong>Change in consumer surplus:</strong> the area to the left of the ordinary demand curve between the two prices, <span class="math inline">\(\Delta CS = \int_{p_x^{old}}^{p_x^{new}} x(p, m)\,dp\)</span> (a <code>quad</code> from Week 6).</li>
-</ul>
-<div id="0a50a9c6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:41.374396Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:41.374186Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.379938Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.378924Z&quot;}}" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> V(ces, px1, py, m)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>m_e <span class="op">=</span> brentq(<span class="kw">lambda</span> mm: V(ces, px0, py, mm) <span class="op">-</span> u1, <span class="fl">1e-6</span>, m)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>CV, EV <span class="op">=</span> m_c <span class="op">-</span> m, m <span class="op">-</span> m_e</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>dCS <span class="op">=</span> quad(<span class="kw">lambda</span> p: best_bundle(ces, p, py, m)[<span class="dv">0</span>], px0, px1)[<span class="dv">0</span>]</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CV = </span><span class="sc">{</span>CV<span class="sc">:.3f}</span><span class="ss">   change in CS = </span><span class="sc">{</span>dCS<span class="sc">:.3f}</span><span class="ss">   EV = </span><span class="sc">{</span>EV<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>CV = 60.967   change in CS = 49.298   EV = 40.427</code></pre>
-</div>
-</div>
-<p>For a price <em>rise</em>, <span class="math inline">\(CV \ge \Delta CS \ge EV\)</span>. They differ because of the income effect; with no income effect (quasilinear utility) all three are equal. The change in consumer surplus is the easiest to estimate from data (you only need the demand curve), and this ordering tells you which way it is off.</p>
-</section>
-<section id="from-one-consumer-to-a-market" class="level2">
-<h2 class="anchored" data-anchor-id="from-one-consumer-to-a-market">6. From one consumer to a market</h2>
-<p>A market demand curve adds up the purchases of many different consumers. Simulate 1,000 Cobb–Douglas consumers whose incomes and tastes differ (Week 8’s random numbers), compute each one’s demand at each price (here we use the Cobb–Douglas formula <span class="math inline">\(x = a\,m/p_x\)</span>, which <code>best_bundle</code> confirmed above), and sum.</p>
-<div id="f3664d3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:41.381898Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:41.381608Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:41.504476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:41.503342Z&quot;}}" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">9</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">1000</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>income <span class="op">=</span> rng.lognormal(mean<span class="op">=</span>np.log(<span class="dv">50</span>), sigma<span class="op">=</span><span class="fl">0.6</span>, size<span class="op">=</span>n)      <span class="co"># skewed incomes, median 50</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> rng.uniform(<span class="fl">0.1</span>, <span class="fl">0.5</span>, size<span class="op">=</span>n)                             <span class="co"># each consumer's taste for x</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> market_demand(p):</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(share <span class="op">*</span> income <span class="op">/</span> p)</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>ps <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">50</span>)</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> np.array([market_demand(p) <span class="cf">for</span> p <span class="kw">in</span> ps])</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="fl">3.5</span>))</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>ax.plot(Q, ps)<span class="op">;</span> ax.set_xlabel(<span class="st">"market quantity of $x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"price of $x$"</span>)</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Market demand from 1,000 different consumers"</span>)<span class="op">;</span> plt.show()</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"market price elasticity at p = 4: </span><span class="sc">{</span>elasticity(market_demand, <span class="fl">4.0</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the richest 10% buy </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>((share <span class="op">*</span> income)[income <span class="op">&gt;=</span> np.quantile(income, <span class="fl">0.9</span>)]) <span class="op">/</span> np<span class="sc">.</span><span class="bu">sum</span>(share <span class="op">*</span> income)<span class="sc">:.0%}</span><span class="ss"> of the good"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Higher income raises both price and quantity (demand shifts out along an upward-sloping supply curve). A higher input cost raises price but <em>lowers</em> quantity (supply shifts in along a downward-sloping demand curve). Because every curve here has a constant elasticity, the equilibrium responds with constant elasticities too: <span class="math inline">\(P\)</span> rises <span class="math inline">\(0.4\%\)</span> per 1% rise in <span class="math inline">\(M\)</span> and <span class="math inline">\(0.6\%\)</span> per 1% rise in <span class="math inline">\(W\)</span>.</p>
+<p>The picture is the heart of the week. Moving <span class="math inline">\(M\)</span> shifts the demand curve, and <strong>the equilibria trace out the supply curve</strong>. Moving <span class="math inline">\(W\)</span> shifts the supply curve, and <strong>the equilibria trace out the demand curve</strong>.</p>
+<div id="591f753b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.366749Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.366611Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.544430Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.543232Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> np.linspace(<span class="dv">80</span>, <span class="dv">500</span>, <span class="dv">200</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>inverse_demand <span class="op">=</span> <span class="kw">lambda</span> Q, M: N <span class="op">*</span> a <span class="op">*</span> M <span class="op">/</span> Q                      <span class="co"># P such that Q_demand = Q</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>inverse_supply <span class="op">=</span> <span class="kw">lambda</span> Q, W: k(W) <span class="op">*</span> (Q <span class="op">/</span> Nf) <span class="op">**</span> ((<span class="dv">1</span> <span class="op">-</span> alpha) <span class="op">/</span> alpha)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.8</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> M <span class="kw">in</span> [<span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">75</span>]:</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    ax1.plot(Q, inverse_demand(Q, M), color<span class="op">=</span><span class="st">"tab:blue"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    ax1.plot(<span class="op">*</span>equilibrium(M, <span class="dv">20</span>)[::<span class="op">-</span><span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"k"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>ax1.plot(Q, inverse_supply(Q, <span class="dv">20</span>), color<span class="op">=</span><span class="st">"tab:red"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"$M$ shifts demand; the equilibria trace supply"</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">"quantity"</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">"price"</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> W <span class="kw">in</span> [<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>]:</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    ax2.plot(Q, inverse_supply(Q, W), color<span class="op">=</span><span class="st">"tab:red"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    ax2.plot(<span class="op">*</span>equilibrium(<span class="dv">60</span>, W)[::<span class="op">-</span><span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"k"</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>ax2.plot(Q, inverse_demand(Q, <span class="dv">60</span>), color<span class="op">=</span><span class="st">"tab:blue"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"$W$ shifts supply; the equilibria trace demand"</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">"quantity"</span>)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>ax1.set_ylim(<span class="dv">5</span>, <span class="dv">30</span>)<span class="op">;</span> fig.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week09_files/figure-html/cell-13-output-1.png" width="473" height="348" class="figure-img"></p>
+<p><img src="week09_files/figure-html/cell-11-output-1.png" width="950" height="355" class="figure-img"></p>
 </figure>
 </div>
 </div>
+</div>
+<p>In real data nobody hands you the curves; you see only the black dots (and the shocks we have not yet added). Whether the dots reveal a curve depends entirely on which shifter is moving. That is the rest of this notebook.</p>
+</section>
+<section id="who-bears-a-tax-elasticities-decide" class="level2">
+<h2 class="anchored" data-anchor-id="who-bears-a-tax-elasticities-decide">4. ◇ Who bears a tax? Elasticities decide</h2>
+<p><em>Optional.</em> Week 6 solved a market with a per-unit tax and promised an explanation of the split. With the market above, suppose sellers must pay a tax <span class="math inline">\(t\)</span> per unit, so buyers pay <span class="math inline">\(P_s + t\)</span> when sellers receive <span class="math inline">\(P_s\)</span>. The new equilibrium solves <span class="math inline">\(Q_d(P_s + t) = Q_s(P_s)\)</span>:</p>
+<div id="e8d635ee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.546905Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.546661Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.552431Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.551166Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> consumer_share(t, M<span class="op">=</span><span class="dv">60</span>, W<span class="op">=</span><span class="dv">20</span>):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    Ps <span class="op">=</span> brentq(<span class="kw">lambda</span> p: Q_demand(p <span class="op">+</span> t, M) <span class="op">-</span> Q_supply(p, W), <span class="fl">0.01</span>, <span class="fl">1e4</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((Ps <span class="op">+</span> t) <span class="op">-</span> P0) <span class="op">/</span> t                        <span class="co"># rise in the price buyers pay, as a share of the tax</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="fl">0.05</span>, <span class="fl">1.0</span>, <span class="fl">4.0</span>]:</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"tax </span><span class="sc">{</span>t<span class="sc">:&gt;4}</span><span class="ss">: buyers bear </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> consumer_share(t)<span class="sc">:.1f}</span><span class="ss">% of the tax"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"elasticity rule for a small tax: supply / (supply + demand) = </span><span class="sc">{</span><span class="fl">1.5</span> <span class="op">/</span> (<span class="fl">1.5</span> <span class="op">+</span> <span class="fl">1.0</span>)<span class="sc">:.1%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>market price elasticity at p = 4: -1.000
-the richest 10% buy 25% of the good</code></pre>
+<pre><code>tax 0.05: buyers bear 60.0% of the tax
+tax  1.0: buyers bear 60.9% of the tax
+tax  4.0: buyers bear 63.4% of the tax
+elasticity rule for a small tax: supply / (supply + demand) = 60.0%</code></pre>
 </div>
 </div>
-<p>Every consumer here has unit-elastic demand, so the market does too. That is special: with a mix of utility functions, or with income effects that differ across people, the market elasticity changes along the curve and depends on <em>who</em> buys. Next week this market demand curve meets a supply curve built from firms.</p>
+<p>For a small tax the buyers’ share is <span class="math inline">\(\varepsilon_s / (\varepsilon_s + \varepsilon_d)\)</span>, the supply elasticity over the sum of the two. The <em>less</em> elastic side bears more of the tax, because it is the side that cannot get out of the way. For bigger taxes the elasticities change along the curves and the rule only approximates the answer.</p>
+</section>
+<section id="simulating-many-markets-with-unobserved-shocks" class="level2">
+<h2 class="anchored" data-anchor-id="simulating-many-markets-with-unobserved-shocks">5. Simulating many markets with unobserved shocks</h2>
+<p>Real markets are hit by things we do not observe: a food scare shifts demand, a strike shifts supply. Add shocks <span class="math inline">\(u_d\)</span> and <span class="math inline">\(u_s\)</span> (in logs) to both curves, and let each of 500 markets have its own income and input cost:</p>
+<p><span class="math display">\[
+\ln Q_d = \ln(Na) - 1\cdot\ln P + 1\cdot\ln M + u_d,
+\qquad
+\ln Q_s = \ln S_0 + 1.5\ln P - 1.5\ln W + u_s .
+\]</span></p>
+<p>The numbers <span class="math inline">\(-1\)</span>, <span class="math inline">\(+1\)</span>, <span class="math inline">\(+1.5\)</span>, <span class="math inline">\(-1.5\)</span> are the elasticities from Sections 1 and 2, and <span class="math inline">\(S_0\)</span> collects the firm constants. Setting <span class="math inline">\(\ln Q_d = \ln Q_s\)</span> gives each market’s price, and then its quantity. Because we generate the data, we know the right answers.</p>
+<div id="2853bd88" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.554881Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.554597Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.576838Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.575553Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>lnD <span class="op">=</span> np.log(N <span class="op">*</span> a)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>lnS0 <span class="op">=</span> np.log(Nf) <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> (np.log(alpha) <span class="op">+</span> (beta <span class="op">/</span> alpha) <span class="op">*</span> np.log(Kbar))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_markets(n, seed, sd<span class="op">=</span><span class="fl">0.15</span>):</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''n markets with their own income M, input cost W, and unobserved shocks u_d, u_s (all in logs).'''</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    lnM <span class="op">=</span> np.log(<span class="dv">60</span>) <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> rng.normal(size<span class="op">=</span>n)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    lnW <span class="op">=</span> np.log(<span class="dv">20</span>) <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> rng.normal(size<span class="op">=</span>n)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    u_d, u_s <span class="op">=</span> sd <span class="op">*</span> rng.normal(size<span class="op">=</span>n), sd <span class="op">*</span> rng.normal(size<span class="op">=</span>n)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    lnP <span class="op">=</span> (lnD <span class="op">-</span> lnS0 <span class="op">+</span> lnM <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> lnW <span class="op">+</span> u_d <span class="op">-</span> u_s) <span class="op">/</span> <span class="fl">2.5</span>       <span class="co"># demand = supply</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    lnQ <span class="op">=</span> lnS0 <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> lnP <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> lnW <span class="op">+</span> u_s</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame({<span class="st">"lnQ"</span>: lnQ, <span class="st">"lnP"</span>: lnP, <span class="st">"lnM"</span>: lnM, <span class="st">"lnW"</span>: lnW, <span class="st">"u_d"</span>: u_d, <span class="st">"u_s"</span>: u_s})</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>markets <span class="op">=</span> simulate_markets(<span class="dv">500</span>, seed<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(markets[[<span class="st">"lnQ"</span>, <span class="st">"lnP"</span>, <span class="st">"lnM"</span>, <span class="st">"lnW"</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>).loc[[<span class="st">"mean"</span>, <span class="st">"std"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       lnQ   lnP  lnM  lnW
+mean  5.58  2.62  4.1  3.0
+std   0.20  0.16  0.2  0.2</code></pre>
+</div>
+</div>
+<div id="9c354e7c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.578816Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.578620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.687969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.686210Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(markets.lnP, markets.lnQ, s<span class="op">=</span><span class="dv">8</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"ln P"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"ln Q"</span>)<span class="op">;</span> ax.set_title(<span class="st">"500 markets: what an economist observes"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week09_files/figure-html/cell-14-output-1.png" width="517" height="385" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Look at the cloud. Does it trace a demand curve (slope <span class="math inline">\(-1\)</span>)? A supply curve (slope <span class="math inline">\(+1.5\)</span>)? It looks like neither, and the next section puts a number on that.</p>
+</section>
+<section id="a-first-regression-and-why-it-fails" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-regression-and-why-it-fails">6. A first regression, and why it fails</h2>
+<p>You do not need to memorize regression syntax in this course, and an AI assistant writes it well. What matters is reading the output and judging whether it answers your question. <strong>Ordinary least squares (OLS)</strong> fits a straight line by least squares. For each variable it reports a <strong>coefficient</strong> (how much <span class="math inline">\(y\)</span> changes on average when that variable rises by one unit, with the other variables in the regression held fixed) and a <strong>standard error</strong> (how much the coefficient would vary from sample to sample). With logs on both sides the price coefficient <em>is</em> an elasticity. In <code>statsmodels</code> a model is a formula, <code>"lnQ ~ lnP"</code> meaning “ln quantity on ln price”:</p>
+<div id="8f09a1e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.689843Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.689667Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.701347Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.700111Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>ols <span class="op">=</span> smf.ols(<span class="st">"lnQ ~ lnP"</span>, data<span class="op">=</span>markets).fit()</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"coef"</span>: ols.params, <span class="st">"std err"</span>: ols.bse}).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            coef  std err
+Intercept  5.592    0.144
+lnP       -0.005    0.055</code></pre>
+</div>
+</div>
+<p>The price coefficient is close to zero, as if quantity did not respond to price at all. The truth is a demand elasticity of <span class="math inline">\(-1\)</span> and a supply elasticity of <span class="math inline">\(+1.5\)</span>. The standard error is small compared with the gap from either truth, so this is not a small-sample accident. <strong>Collecting more data cannot fix it:</strong></p>
+<div id="9819da38" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.703621Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.703373Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.815889Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.815361Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">500</span>, <span class="dv">5_000</span>, <span class="dv">500_000</span>]:</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> simulate_markets(n, seed<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(<span class="st">"lnQ ~ lnP"</span>, data<span class="op">=</span>d).fit().params[<span class="st">"lnP"</span>]</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:&gt;8,}</span><span class="ss"> markets: OLS price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     500 markets: OLS price coefficient = -0.005
+   5,000 markets: OLS price coefficient = -0.094
+ 500,000 markets: OLS price coefficient = -0.106</code></pre>
+</div>
+</div>
+<p>The estimate settles on a number that is neither <span class="math inline">\(-1\)</span> nor <span class="math inline">\(1.5\)</span>. It is <strong>inconsistent</strong>: with more and more data it converges to the wrong value. The reason is in the equilibrium. A positive demand shock <span class="math inline">\(u_d\)</span> raises the price, and a positive supply shock <span class="math inline">\(u_s\)</span> lowers it, so <strong>price is correlated with both shocks</strong> (economists say price is <strong>endogenous</strong>). Regressing quantity on price therefore blends the two curves, exactly as in Week 8 Section 8:</p>
+<div id="3dae1f57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.820990Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.820817Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.838171Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.837055Z&quot;}}" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> simulate_markets(<span class="dv">100_000</span>, seed<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d[[<span class="st">"lnP"</span>, <span class="st">"u_d"</span>, <span class="st">"u_s"</span>]].corr().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      lnP   u_d   u_s
+lnP  1.00  0.36 -0.36
+u_d  0.36  1.00 -0.00
+u_s -0.36 -0.00  1.00</code></pre>
+</div>
+</div>
+<p>OLS needs the regressor to be uncorrelated with the shock in the equation you are estimating, and price is not. Adding the observed shifters as controls does not repair this:</p>
+<div id="67a41ec9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.843684Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.843503Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.907286Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.906215Z&quot;}}" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> formula <span class="kw">in</span> [<span class="st">"lnQ ~ lnP"</span>, <span class="st">"lnQ ~ lnP + lnM"</span>, <span class="st">"lnQ ~ lnP + lnW"</span>, <span class="st">"lnQ ~ lnP + lnM + lnW"</span>]:</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(formula, data<span class="op">=</span>d).fit().params[<span class="st">"lnP"</span>]</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>formula<span class="sc">:&lt;24}</span><span class="ss"> price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">   (demand -1.0, supply 1.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>lnQ ~ lnP                price coefficient = -0.104   (demand -1.0, supply 1.5)
+lnQ ~ lnP + lnM          price coefficient = -0.579   (demand -1.0, supply 1.5)
+lnQ ~ lnP + lnW          price coefficient =  0.841   (demand -1.0, supply 1.5)
+lnQ ~ lnP + lnM + lnW    price coefficient =  0.256   (demand -1.0, supply 1.5)</code></pre>
+</div>
+</div>
+<p>No version recovers either elasticity, and nothing in the output warns you: the standard errors are tiny and the fit looks reasonable. The regression is a perfectly good answer to a question you did not ask.</p>
+</section>
+<section id="what-works-use-the-shifters-not-the-price" class="level2">
+<h2 class="anchored" data-anchor-id="what-works-use-the-shifters-not-the-price">7. What works: use the shifters, not the price</h2>
+<p><span class="math inline">\(M\)</span> and <span class="math inline">\(W\)</span> are not correlated with the shocks, so a regression of <span class="math inline">\(\ln P\)</span> and of <span class="math inline">\(\ln Q\)</span> <em>on the shifters</em> is fine. These are the numerical version of the reduced forms you derived in Week 3:</p>
+<div id="9ab220da" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:12.911798Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:12.911645Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:12.947899Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:12.946823Z&quot;}}" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>rf_P <span class="op">=</span> smf.ols(<span class="st">"lnP ~ lnM + lnW"</span>, data<span class="op">=</span>d).fit().params</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>rf_Q <span class="op">=</span> smf.ols(<span class="st">"lnQ ~ lnM + lnW"</span>, data<span class="op">=</span>d).fit().params</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"ln P on shifters"</span>: rf_P, <span class="st">"ln Q on shifters"</span>: rf_Q}).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">income:      Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'lnM'</span>] <span class="op">/</span> rf_P[<span class="st">'lnM'</span>]<span class="sc">:6.3f}</span><span class="ss">   (supply elasticity 1.5)"</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"input cost:  Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'lnW'</span>] <span class="op">/</span> rf_P[<span class="st">'lnW'</span>]<span class="sc">:6.3f}</span><span class="ss">   (demand elasticity -1.0)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           ln P on shifters  ln Q on shifters
+Intercept            -0.829             4.918
+lnM                   0.401             0.598
+lnW                   0.603            -0.599
+
+income:      Q-response / P-response =  1.494   (supply elasticity 1.5)
+input cost:  Q-response / P-response = -0.994   (demand elasticity -1.0)</code></pre>
+</div>
+</div>
+<p>The ratio of the two coefficients on income recovers the <strong>supply</strong> elasticity, and the ratio on the input cost recovers the <strong>demand</strong> elasticity. This works because income moves demand but not supply, so it moves <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> <em>only along the supply curve</em> (the black dots of Section 3). The input cost does the same for demand. A variable that moves one curve and not the other is called an <strong>instrument</strong>, and this ratio is the idea of <strong>instrumental variables (IV)</strong>. In Week 14 you will do it as <strong>two-stage least squares (2SLS)</strong>, which also gives standard errors and handles several instruments.</p>
+<p><strong>The lesson of the week:</strong> a regression answers the question you ask it, and “how do quantity and price move together?” is not “how does demand respond to price?”. To learn a curve, you need variation that moves the <em>other</em> curve.</p>
 </section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">7. Working with an AI assistant</h2>
-<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to solve a consumer’s problem:</p>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">8. Working with an AI assistant</h2>
+<p>You don’t need to memorize the calls in this notebook. Ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example:</p>
 <blockquote class="blockquote">
-<p>Write a Python function that returns the utility-maximizing bundle (x, y) for the utility u(x, y) = (0.5 x^-1 + 0.5 y<sup>-1)</sup>-1 with prices px, py and income m. Use scipy.optimize.minimize_scalar by substituting the budget constraint, and explain each line.</p>
+<p>Simulate 500 markets with a Cobb–Douglas demand curve (price elasticity −1, income elasticity 1) and a supply curve with price elasticity 1.5 and input-cost elasticity −1.5, plus random shocks to both. Then estimate the demand elasticity with a regression, and tell me whether it is reliable.</p>
 </blockquote>
-<p>Before you trust what comes back, check:</p>
+<p>Before you trust the answer, check:</p>
 <ul>
-<li>Is the budget spent exactly: <span class="math inline">\(p_x x + p_y y = m\)</span>?</li>
-<li>Is the MRS at the answer equal to the price ratio (Section 2’s <code>mrs</code> function)?</li>
-<li>Does the code give the known Cobb–Douglas answer <span class="math inline">\(x = a m / p_x\)</span> when you swap in a Cobb–Douglas utility?</li>
-<li>Does demand fall when <span class="math inline">\(p_x\)</span> rises, and scale with income for these homothetic utilities?</li>
+<li>Is the equilibrium price computed from <em>both</em> curves, so that price and quantity come from the same market? (A common slip: drawing price at random and computing quantity from demand alone, which makes the regression look perfect.)</li>
+<li>Does the regression use logs on both sides, so the price coefficient is an elasticity?</li>
+<li>Does the estimate land near <span class="math inline">\(-1\)</span>? If it lands between <span class="math inline">\(-1\)</span> and <span class="math inline">\(+1.5\)</span>, that is the blend of Section 6, and an honest answer says so rather than reporting it as the demand elasticity.</li>
+<li>Did the assistant “fix” the problem by adding controls or more data? Section 6 showed neither works. The fix is a shifter that moves only one curve (Section 7).</li>
+<li>Do the elasticities of the underlying model match the textbook formulas (for example, <span class="math inline">\(a\,m/p_x\)</span> for Cobb–Douglas demand)?</li>
 </ul>
-<p>Common slips in AI-written code for consumer problems: no bounds on the search (so it tries negative or impossible quantities), a default tolerance too loose for the comparison you need, and a Lagrangian derivation with an algebra mistake. The checks above catch all three.</p>
+<p>Common slips in AI-written code for this topic: regressing in levels and calling the slope an elasticity, regressing price on quantity (the reverse regression), and reporting the OLS coefficient of an endogenous price without a warning.</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
-<p>The exercises for this week are in <strong>Lab 9</strong>. It appears in the <code>lab09</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
+<h2 class="anchored" data-anchor-id="in-class-lab">9. In-class lab</h2>
+<p>The exercises for this week are in <strong>Lab 9</strong>. It appears in the <code>lab09</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs. Exercises 1 to 4 are the core; the stretch question is ◇.</p>
+</section>
+<section id="capstone-corner" class="level2">
+<h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
+<p>Many capstone questions begin as a market: <em>who bears a tax, how much does a subsidy move quantity, what would an input-cost shock do to price?</em> If yours does, the check is the one from this week: simulate data from a model whose elasticities you know, run your estimator on it, and confirm that it recovers them. If it cannot recover numbers you chose, it cannot be trusted on numbers you did not.</p>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 10:</strong> Producer theory, competitive markets, and welfare. Spring break (March 15–19) comes first, so there is no class between Weeks 9 and 10.</p>
+<p><strong>Week 10:</strong> Present value and cake eating. Spring break (March 15–19) comes first, so there is no class between Weeks 9 and 10. Module 4 now moves from markets to optimization over time: how to compare dollars at different dates, and how to spread a fixed amount over several periods.</p>
 <p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a> (producer surplus and welfare) and the first example in <a href="https://intro.quantecon.org/lp_intro.html">FC 45. Linear Programming</a> (a firm’s production plan).</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/pv.html">FC 19. Present Values</a>, and <a href="https://python.quantecon.org/cake_eating.html">Optimal Savings I: Cake Eating</a> in <em>Intermediate Quantitative Economics with Python</em>.</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 9 is pushed by 11:50:59 am Thursday. Problem Set 9 is due on the date in Canvas (spring break follows this week). Exact dates are in Canvas.</p>
 
