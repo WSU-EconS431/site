@@ -63,12 +63,36 @@ above); your files are still there, and the editor saves changes automatically.
 
 ### Will I run out of codespace time?
 
-Unlikely if you stop your codespace when you're done. Your account includes about
-60 hours a month, or 90 with GitHub student benefits. Check your usage under
-**Settings > Billing** on GitHub. To use less: close the tab when you're done (it
-stops after 30 idle minutes), or stop it right away at
-[github.com/codespaces](https://github.com/codespaces) (**⋯ > Stop codespace**).
-If you're about to run out, [set up your own computer](setup-local.qmd) as a backup.
+Not if you stop your codespace when you're done. A free account includes about
+60 hours a month (about 90 with GitHub student benefits), and only *running* time
+counts. The most common cause of running out is leaving a codespace running:
+**closing the browser tab does not stop it.** To use less:
+
+1. Stop it at [github.com/codespaces](https://github.com/codespaces) (**⋯ > Stop codespace**).
+2. Set your default idle timeout to 15 minutes (it starts at 30): profile picture >
+   **Settings > Codespaces > Default idle timeout**.
+3. Keep one codespace, and delete old ones.
+4. Check your usage under **Settings > Billing and licensing**.
+
+Full steps are in [Make your hours last](workflow.qmd#conserve).
+
+### I ran out of codespace time {#out-of-hours}
+
+GitHub then blocks starting or reopening codespaces until your allowance resets at the
+start of the next month. Your pushed work is safe, and it is all still in your repo.
+
+1. **Don't add a credit card or raise a spending limit** to get more hours.
+2. **Check student benefits.** If your GitHub Education application is approved, your
+   allowance rises from about 60 to about 90 hours. See
+   [Get GitHub student benefits](setup.qmd#student-benefits).
+3. **Work on your own computer** with [Positron](setup-local.qmd). It's free, has no time
+   limit, and uses the same repo: pull before you start, and push when you finish.
+4. **No computer of your own?** Post on
+   [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) right
+   away, before a deadline, and we'll work something out.
+5. **Unpushed work in a blocked codespace?** Open [github.com/codespaces](https://github.com/codespaces);
+   GitHub may still let you export your changes to a new branch there (**⋯ > Export changes
+   to a branch**).
 
 ### My codespace disappeared
 
