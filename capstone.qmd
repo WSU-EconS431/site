@@ -5,8 +5,8 @@ title: "Capstone project"
 The capstone is a team project worth **30% of your grade**. Your team picks an economic
 question that has a number for an answer, builds a model in Python to answer it using data or
 published estimates, checks that the code is right, and presents the answer. It brings
-together everything in the course: data (Module 2), numerical methods (Module 3),
-microeconomic models (Module 4), and estimation and simulation (Module 5).
+together the course: data, numerical methods, models of choice and strategy, estimation, and
+simulation.
 
 The [Syllabus](syllabus.qmd) is the official statement of the capstone's weights and policies.
 **Due dates are in Canvas.**
@@ -28,28 +28,32 @@ in advance.
 ## Choosing a question
 
 A good capstone question is **narrow**, has a **number for an answer**, and can be answered
-with the tools from this course in the time you have. Most projects are one of three kinds:
+with the tools from this course in the time you have. The question can come from any part of
+economics, and your method can be any the course covers: a solver, an optimization or dynamic
+model, a game, a simulation, an agent-based model, or an estimate. Many projects combine two.
+The kinds below are starting points, not a menu; if your question doesn't fit, bring it to the
+instructor. Links go to chapters from QuantEcon's free textbooks
+([FC](https://intro.quantecon.org) is *A First Course in Quantitative Economics with Python*)
+and to the second series, [*Intermediate Quantitative Economics with Python*](https://python.quantecon.org).
 
-- **Market structure:** how do prices, output, and welfare compare under competition,
-  Cournot or Bertrand oligopoly, and monopoly in a real market? What would a merger do?
-- **Tax or welfare analysis:** who bears a tax, how large is its deadweight loss, or what
-  does a subsidy, price ceiling, or quota cost, using demand and supply elasticities you
-  estimate or take from published studies?
-- **A small general-equilibrium economy:** linked markets, an exchange economy, or an
-  input-output model, and how a shock spreads through it.
+| Kind | The question looks like | Places to start |
+|---|---|---|
+| **A decision over time** | When should a farm replant an orchard? Should a student pay down a loan or invest in a degree? How should a household draw down savings? | [FC 19. Present Values](https://intro.quantecon.org/pv.html); [Optimal Savings I: Cake Eating](https://python.quantecon.org/os.html); [FC 21. Consumption Smoothing](https://intro.quantecon.org/cons_smooth.html) |
+| **A shared or renewable resource** | What harvest or water use is sustainable, and what happens with open access versus a quota? | [FC 30. Fishery Management: Quotas and MSY](https://intro.quantecon.org/msy_fishery.html) |
+| **Choice under uncertainty** | How long should a job seeker hold out? How much inventory should a store carry? | [Job Search I: The McCall Search Model](https://python.quantecon.org/mccall_model.html); [Inventory Dynamics](https://python.quantecon.org/inventory_dynamics.html); [The Income Fluctuation Problem I: Discretization and VFI](https://python.quantecon.org/ifp_discrete.html) |
+| **A strategic decision** | Should a firm enter a market? Should two stores coordinate their hours? How do teams settle on a standard? | Cournot and matrix games from the course; the game theory tools in the `quantecon` Python package |
+| **Adoption, diffusion, or interaction among many people** | How fast does an app, a habit, a rumor, or a norm spread? Which seeding strategy works? | [FC 31. Racial Segregation](https://intro.quantecon.org/schelling.html) (local rules and tipping); [FC 50. Networks](https://intro.quantecon.org/networks.html) |
+| **A market, simply** | Who bears a tax? What does a subsidy or price ceiling cost? What would a merger do to prices? | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html); [FC 52. Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html); [FC 53. Market Equilibrium with Heterogeneity](https://intro.quantecon.org/supply_demand_heterogeneity.html); [FC 28. The Cobweb Model](https://intro.quantecon.org/cobweb.html) |
+| **Identify a causal effect** | How much does a price or income change move quantity, using an instrument or a natural experiment? | The estimation week of the course; published elasticity studies |
+| **Networks and linked sectors** | How does a shock spread through suppliers or banks? | [FC 48. Input-Output Models](https://intro.quantecon.org/input_output.html); [FC 50. Networks](https://intro.quantecon.org/networks.html); [FC 17. Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html) |
+| **Your own data question** | A pattern in public data (growth, recessions, prices) turned into a model | [FC 2. Long-Run Growth](https://intro.quantecon.org/long_run_growth.html); [FC 3. Business Cycles](https://intro.quantecon.org/business_cycle.html) |
 
-Two more kinds build on Module 5:
-
-- **Estimate, then simulate:** estimate an elasticity or a choice model from data
-  (Week 14), then use it in a model to evaluate a policy.
-- **An agent-based version of a textbook model:** what changes when agents are heterogeneous,
-  interact locally, or follow rules of thumb (Week 15)?
-
-**Examples of the right size:** "How much of Washington's cigarette tax is paid by
-smokers?" "How much would prices rise if two of the four largest US airlines on a route
-merged, in a Cournot model calibrated to published market shares?" "How do Washington
-apple export prices respond to a 25% tariff in a two-country model?" Too big: "What causes
-inflation?" Too small: re-running a lecture example with different numbers.
+**Examples of the right size:** "How long should a Washington apple orchard keep a tree before
+replanting?" "How fast would a new campus app tip if 5% of students seeded it?" "How much of
+Washington's cigarette tax is paid by smokers?" "How much would prices rise if two of the
+four largest US airlines on a route merged, in a Cournot model calibrated to published market
+shares?" Too big: "What causes inflation?" Too small: re-running a lecture example with
+different numbers.
 
 **Data.** Use public data: for example [FRED](https://fred.stlouisfed.org), the
 [Bureau of Labor Statistics](https://www.bls.gov/data/), [USDA ERS](https://www.ers.usda.gov/data-products/),
