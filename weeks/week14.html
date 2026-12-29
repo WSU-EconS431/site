@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 14: Estimation: regression, maximum likelihood, and prediction – ECONS 431 Computational Economics</title>
+<title>Week 14: Identification and two-stage least squares – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -230,11 +230,8 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#simultaneity-when-ols-fails-and-instruments-rescue-it" id="toc-simultaneity-when-ols-fails-and-instruments-rescue-it" class="nav-link" data-scroll-target="#simultaneity-when-ols-fails-and-instruments-rescue-it">Simultaneity: when OLS fails and instruments rescue it</a></li>
   </ul></li>
-  <li><a href="#panel-data-and-fixed-effects-with-pyfixest" id="toc-panel-data-and-fixed-effects-with-pyfixest" class="nav-link" data-scroll-target="#panel-data-and-fixed-effects-with-pyfixest">4. Panel data and fixed effects with <code>pyfixest</code></a></li>
-  <li><a href="#maximum-likelihood" id="toc-maximum-likelihood" class="nav-link" data-scroll-target="#maximum-likelihood">5. Maximum likelihood</a></li>
-  <li><a href="#prediction-and-a-first-look-at-machine-learning" id="toc-prediction-and-a-first-look-at-machine-learning" class="nav-link" data-scroll-target="#prediction-and-a-first-look-at-machine-learning">6. Prediction and a first look at machine learning</a></li>
-  <li><a href="#ai-assisted-analysis" id="toc-ai-assisted-analysis" class="nav-link" data-scroll-target="#ai-assisted-analysis">7. AI-assisted analysis</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#ai-assisted-analysis" id="toc-ai-assisted-analysis" class="nav-link" data-scroll-target="#ai-assisted-analysis">4. AI-assisted analysis</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">5. In-class lab</a></li>
   <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
@@ -245,7 +242,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 14: Estimation: regression, maximum likelihood, and prediction</h1>
+<h1 class="title">Week 14: Identification and two-stage least squares</h1>
 </div>
 
 
@@ -266,23 +263,22 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/simple_linear_regression.html">12. Simple Linear Regression Model</a> and <a href="https://intro.quantecon.org/mle_intro.html">13. Maximum Likelihood Estimation</a>. For reference: <a href="https://www.statsmodels.org/stable/example_formulas.html">statsmodels formulas</a> and the <a href="https://py-econometrics.github.io/pyfixest/quickstart.html">pyfixest quickstart</a>.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/simple_linear_regression.html">12. Simple Linear Regression Model</a>. For reference: <a href="https://www.statsmodels.org/stable/example_formulas.html">statsmodels formulas</a> and the <a href="https://py-econometrics.github.io/pyfixest/quickstart.html">pyfixest quickstart</a>.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 14</strong> (<code>lab14</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 14</strong> (the price elasticity of demand for medical care from the RAND Health Insurance Experiment, a logit by maximum likelihood, fixed effects in a panel, and checking AI-written code) is in the <code>probset14</code> folder of your repo. It’s the last problem set. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Problem Set 14</strong> (a log-log elasticity, checking AI-written code, interpretation, and two-stage least squares on the simulated market) is in the <code>probset14</code> folder of your repo. It follows Problem Set 15 (agents), which is released in Week 15. Released Monday; due the following Monday at 11:59:59 pm.</li>
 </ul>
 <p>Until now the parameters of every model came from us: a demand slope, an elasticity, a cost curve. This week we go the other way and <strong>estimate</strong> parameters from data, so a model can say something about a real market. The same tools then check whether an estimate deserves to be believed.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
 <li>fit a regression with <code>statsmodels</code> formulas and read its coefficients, standard errors, confidence intervals, and <span class="math inline">\(R^2\)</span></li>
 <li>estimate an elasticity with a log-log regression and use robust standard errors</li>
-<li>estimate panel regressions with fixed effects in <code>pyfixest</code>, and say what the fixed effects absorb</li>
-<li>write a likelihood, maximize it with <code>scipy.optimize</code>, and check the answer against <code>statsmodels</code></li>
-<li>tell a <strong>prediction</strong> question from a <strong>causal</strong> question, and measure out-of-sample fit with a train/test split</li>
+<li>explain why OLS fails when price and quantity are determined together, and fix it with an instrument and two-stage least squares</li>
+<li>tell a <strong>prediction</strong> question from a <strong>causal</strong> question</li>
 <li>use an AI assistant for analysis and check what it gives you</li>
 </ul>
 <p>You don’t need to memorize the commands. Keep this notebook as a reference, and ask an AI assistant for code when you need it. What you do need is to know which tool fits the question, what its output means, and how to check that the code did what you meant.</p>
@@ -292,12 +288,7 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyfixest <span class="im">as</span> pf</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pyfixest <span class="im">as</span> pf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="engels-law-a-first-regression" class="level2">
@@ -528,7 +519,7 @@ price coefficient, quality included: -2.973   (truth -3)</code></pre>
 <p>Leaving quality out makes the price effect vanish (the estimate is even slightly <em>positive</em>, as if higher prices raised sales), and a bigger sample doesn’t help: the estimate converges to the wrong number. This <strong>omitted variable bias</strong> is why a regression coefficient is a <em>causal</em> effect only when nothing left in the error term moves with <span class="math inline">\(x\)</span>. Randomized experiments guarantee that; with observational data you have to argue it.</p>
 <section id="simultaneity-when-ols-fails-and-instruments-rescue-it" class="level3">
 <h3 class="anchored" data-anchor-id="simultaneity-when-ols-fails-and-instruments-rescue-it">Simultaneity: when OLS fails and instruments rescue it</h3>
-<p>Week 10 simulated the supply-and-demand market from Weeks 3, 6 and 8,</p>
+<p>Week 9 simulated the supply-and-demand market from Weeks 3, 6 and 8,</p>
 <p><span class="math display">\[
 Q_d = \alpha_0 + \alpha_1 P + \alpha_2 M + \varepsilon_d,
 \qquad
@@ -618,421 +609,16 @@ supply cost effect -0.05:  2SLS demand slope   -0.19  (s.e.  0.76, truth -2.0)</
 <p>The standard error balloons as the instrument weakens, and the estimate itself can be far off. <strong>The lesson of IV is that it needs variation you can defend</strong>: an instrument that moves the price, and a reason to believe it touches the outcome only through the price. In simulated data you know both because you wrote the model. In real data you have to argue them, which is most of the work in an applied IV paper.</p>
 </section>
 </section>
-<section id="panel-data-and-fixed-effects-with-pyfixest" class="level2">
-<h2 class="anchored" data-anchor-id="panel-data-and-fixed-effects-with-pyfixest">4. Panel data and fixed effects with <code>pyfixest</code></h2>
-<p><strong>Panel data</strong> follow the same units over time. The Grunfeld data (also built into <code>statsmodels</code>) has annual gross investment, market value, and capital stock for 11 large US firms, 1935–1954: a classic test of how a firm’s investment responds to its value. Firms differ in many ways we don’t observe (management, industry, technology). A <strong>firm fixed effect</strong> gives each firm its own intercept, so the slope comes only from changes <em>within</em> a firm over time; a <strong>year fixed effect</strong> does the same for shocks that hit every firm in a year, like a recession.</p>
-<div id="5f3389c1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.065794Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.065604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.078180Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.077180Z&quot;}}" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>grun <span class="op">=</span> sm.datasets.grunfeld.load_pandas().data</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>grun[<span class="st">"year"</span>] <span class="op">=</span> grun[<span class="st">"year"</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(grun.groupby(<span class="st">"firm"</span>)[<span class="st">"invest"</span>].mean().sort_values(ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>).head(<span class="dv">4</span>))</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>grun.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>firm
-General Motors      608.0
-US Steel            410.5
-General Electric    102.3
-Chrysler             86.1
-Name: invest, dtype: float64</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="15">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">invest</th>
-<th data-quarto-table-cell-role="th">value</th>
-<th data-quarto-table-cell-role="th">capital</th>
-<th data-quarto-table-cell-role="th">firm</th>
-<th data-quarto-table-cell-role="th">year</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>317.6</td>
-<td>3078.5</td>
-<td>2.8</td>
-<td>General Motors</td>
-<td>1935</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>391.8</td>
-<td>4661.7</td>
-<td>52.6</td>
-<td>General Motors</td>
-<td>1936</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>410.6</td>
-<td>5387.1</td>
-<td>156.9</td>
-<td>General Motors</td>
-<td>1937</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>257.7</td>
-<td>2792.2</td>
-<td>209.2</td>
-<td>General Motors</td>
-<td>1938</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>330.8</td>
-<td>4313.2</td>
-<td>203.4</td>
-<td>General Motors</td>
-<td>1939</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p><code>pyfixest</code> reads formulas like <code>statsmodels</code>, with the fixed effects after a bar: <code>"invest ~ value + capital | firm + year"</code>. It absorbs them without printing a coefficient for every firm and year. With panel data, standard errors should allow errors to be correlated within a firm over time: <strong>cluster</strong> by firm with <code>vcov={"CRV1": "firm"}</code>.</p>
-<div id="8000d92f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.080205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.080017Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.517511Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.516207Z&quot;}}" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pooled <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>fe_firm <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital | firm"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>fe_both <span class="op">=</span> pf.feols(<span class="st">"invest ~ value + capital | firm + year"</span>, data<span class="op">=</span>grun, vcov<span class="op">=</span>{<span class="st">"CRV1"</span>: <span class="st">"firm"</span>})</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>pf.etable([pooled, fe_firm, fe_both])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="16">
-<div id="hjxevwbemp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>
-#hjxevwbemp table {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-
-#hjxevwbemp thead, tbody, tfoot, tr, td, th { border-style: none; }
- tr { background-color: transparent; }
-#hjxevwbemp p { margin: 0; padding: 0; }
- #hjxevwbemp .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: hidden; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
- #hjxevwbemp .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #hjxevwbemp .gt_title { color: #333333; font-size: 16px; font-weight: initial; padding-top: 6px; padding-bottom: 6px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #hjxevwbemp .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 5px; padding-bottom: 7px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #hjxevwbemp .gt_heading { background-color: #FFFFFF; text-align: center; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #hjxevwbemp .gt_bottom_border { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #hjxevwbemp .gt_col_headings { border-top-style: solid; border-top-width: 2px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #hjxevwbemp .gt_col_heading { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: normal; text-transform: inherit; border-left-style: none; border-left-width: 0px; border-left-color: white; border-right-style: none; border-right-width: 0px; border-right-color: white; vertical-align: bottom; padding-top: 2px; padding-bottom: 7px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #hjxevwbemp .gt_column_spanner_outer { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: normal; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
- #hjxevwbemp .gt_column_spanner_outer:first-child { padding-left: 0; }
- #hjxevwbemp .gt_column_spanner_outer:last-child { padding-right: 0; }
- #hjxevwbemp .gt_column_spanner { border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; vertical-align: bottom; padding-top: 2px; padding-bottom: 2px; overflow-x: hidden; display: inline-block; width: 100%; }
- #hjxevwbemp .gt_spanner_row { border-bottom-style: hidden; }
- #hjxevwbemp .gt_group_heading { padding-top: 0px; padding-bottom: 0px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 0px; font-weight: initial; text-transform: inherit; border-top-style: solid; border-top-width: 0.25px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; border-left-style: none; border-left-width: 1px; border-left-color: white; border-right-style: none; border-right-width: 1px; border-right-color: white; vertical-align: middle; text-align: left; }
- #hjxevwbemp .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 0px; font-weight: initial; border-top-style: solid; border-top-width: 0.25px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 0.25px; border-bottom-color: black; vertical-align: middle; }
- #hjxevwbemp .gt_from_md> :first-child { margin-top: 0; }
- #hjxevwbemp .gt_from_md> :last-child { margin-bottom: 0; }
- #hjxevwbemp .gt_row { padding-top: 2px; padding-bottom: 2px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: none; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 0px; border-left-color: white; border-right-style: none; border-right-width: 0px; border-right-color: white; vertical-align: middle; overflow-x: hidden; }
- #hjxevwbemp .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 16px; font-weight: initial; text-transform: inherit; border-right-style: hidden; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #hjxevwbemp .gt_indent_1 { text-indent: 5px; }
- #hjxevwbemp .gt_indent_2 { text-indent: calc(5px * 2); }
- #hjxevwbemp .gt_indent_3 { text-indent: calc(5px * 3); }
- #hjxevwbemp .gt_indent_4 { text-indent: calc(5px * 4); }
- #hjxevwbemp .gt_indent_5 { text-indent: calc(5px * 5); }
- #hjxevwbemp .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #hjxevwbemp .gt_row_group_first td { border-top-width: 0.25px; }
- #hjxevwbemp .gt_row_group_first th { border-top-width: 0.25px; }
- #hjxevwbemp .gt_striped { color: #333333; background-color: #F4F4F4; }
- #hjxevwbemp .gt_table_body { border-top-style: solid; border-top-width: 0px; border-top-color: black; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: black; }
- #hjxevwbemp .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #hjxevwbemp .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #hjxevwbemp .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #hjxevwbemp .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #hjxevwbemp .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #hjxevwbemp .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #hjxevwbemp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #hjxevwbemp .gt_sourcenote { font-size: 10px; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #hjxevwbemp .gt_left { text-align: left; }
- #hjxevwbemp .gt_center { text-align: center; }
- #hjxevwbemp .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
- #hjxevwbemp .gt_font_normal { font-weight: normal; }
- #hjxevwbemp .gt_font_bold { font-weight: bold; }
- #hjxevwbemp .gt_font_italic { font-style: italic; }
- #hjxevwbemp .gt_super { font-size: 65%; }
- #hjxevwbemp .gt_footnotes { color: font-color(#FFFFFF); background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #hjxevwbemp .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #hjxevwbemp .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #hjxevwbemp .gt_sourcenote { font-size: 10px; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; text-align: left; }
- #hjxevwbemp .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
- #hjxevwbemp .gt_asterisk { font-size: 100%; vertical-align: 0; }
- 
-</style>
-
-<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="gt_col_headings gt_spanner_row header">
-<th rowspan="2" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
-<th colspan="3" id="invest" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><span class="gt_column_spanner">invest</span></th>
-</tr>
-<tr class="gt_col_headings even">
-<th id="0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(1)</th>
-<th id="1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(2)</th>
-<th id="2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">(3)</th>
-</tr>
-</thead>
-<tbody class="gt_table_body">
-<tr class="gt_group_heading_row odd">
-<th colspan="4" id="coef" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">coef</th>
-</tr>
-<tr class="even">
-<th id="stub-1" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">value</th>
-<td class="gt_row gt_center" headers="coef stub-1 invest 0">0.115***<br>
-(0.016)</td>
-<td class="gt_row gt_center" headers="coef stub-1 invest 1">0.110***<br>
-(0.015)</td>
-<td class="gt_row gt_center" headers="coef stub-1 invest 2">0.117***<br>
-(0.011)</td>
-</tr>
-<tr class="odd">
-<th id="stub-2" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">capital</th>
-<td class="gt_row gt_center" headers="coef stub-2 invest 0">0.228*<br>
-(0.085)</td>
-<td class="gt_row gt_center" headers="coef stub-2 invest 1">0.310***<br>
-(0.052)</td>
-<td class="gt_row gt_center" headers="coef stub-2 invest 2">0.351***<br>
-(0.048)</td>
-</tr>
-<tr class="even">
-<th id="stub-3" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Intercept</th>
-<td class="gt_row gt_center" headers="coef stub-3 invest 0">-38.410<br>
-(18.136)</td>
-<td class="gt_row gt_center" headers="coef stub-3 invest 1"></td>
-<td class="gt_row gt_center" headers="coef stub-3 invest 2"></td>
-</tr>
-<tr class="gt_group_heading_row odd">
-<th colspan="4" id="fe" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">fe</th>
-</tr>
-<tr class="even">
-<th id="stub-4" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">firm</th>
-<td class="gt_row gt_center" headers="fe stub-4 invest 0">-</td>
-<td class="gt_row gt_center" headers="fe stub-4 invest 1">x</td>
-<td class="gt_row gt_center" headers="fe stub-4 invest 2">-</td>
-</tr>
-<tr class="odd">
-<th id="stub-5" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">year</th>
-<td class="gt_row gt_center" headers="fe stub-5 invest 0">-</td>
-<td class="gt_row gt_center" headers="fe stub-5 invest 1">-</td>
-<td class="gt_row gt_center" headers="fe stub-5 invest 2">-</td>
-</tr>
-<tr class="gt_group_heading_row even">
-<th colspan="4" id="stats" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">stats</th>
-</tr>
-<tr class="odd">
-<th id="stub-6" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">Observations</th>
-<td class="gt_row gt_center" headers="stats stub-6 invest 0">220</td>
-<td class="gt_row gt_center" headers="stats stub-6 invest 1">220</td>
-<td class="gt_row gt_center" headers="stats stub-6 invest 2">220</td>
-</tr>
-<tr class="even">
-<th id="stub-7" class="gt_row gt_left gt_stub" data-quarto-table-cell-role="th" scope="row">R<sup>2</sup></th>
-<td class="gt_row gt_center" headers="stats stub-7 invest 0">0.818</td>
-<td class="gt_row gt_center" headers="stats stub-7 invest 1">0.946</td>
-<td class="gt_row gt_center" headers="stats stub-7 invest 2">0.953</td>
-</tr>
-</tbody><tfoot>
-<tr class="gt_sourcenotes odd">
-<td colspan="4" class="gt_sourcenote"><span class="gt_from_md">Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001. Format of coefficient cell: Coefficient (Std. Error)</span></td>
-</tr>
-</tfoot>
-
-</table>
-
-
-</div>
-</div>
-</div>
-<p><code>etable</code> lines the models up side by side: coefficients with standard errors in parentheses and stars for significance, and the fixed effects listed at the bottom. To use the numbers in code, <code>fe_both.coef()</code>, <code>fe_both.se()</code>, <code>fe_both.confint()</code>, and <code>fe_both.tidy()</code> (a DataFrame) work as you’d expect.</p>
-<p>Adding firm effects raises the <code>capital</code> coefficient noticeably and shrinks its standard error: the pooled regression mixed the within-firm relationship with permanent differences between firms. Adding year effects moves the estimates less. <strong>Reading the coefficient:</strong> within a firm, a $1 rise in market value goes with about $0.12 more investment that year, holding capital fixed. Only 11 firms means only 11 clusters, which is on the low side for clustered standard errors; treat them as rough.</p>
-<div id="955b5718" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.519835Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.519600Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.526944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.525719Z&quot;}}" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fe_both.tidy().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>             Estimate  Std. Error  t value  Pr(&gt;|t|)    2.5%   97.5%
-Coefficient                                                         
-value          0.1167      0.0115  10.1679       0.0  0.0911  0.1423
-capital        0.3514      0.0479   7.3394       0.0  0.2447  0.4581</code></pre>
-</div>
-</div>
-</section>
-<section id="maximum-likelihood" class="level2">
-<h2 class="anchored" data-anchor-id="maximum-likelihood">5. Maximum likelihood</h2>
-<p>OLS minimizes squared errors. <strong>Maximum likelihood estimation (MLE)</strong> is more general: write down the probability of the data as a function of the parameters (the <strong>likelihood</strong>) and choose the parameters that make the observed data most probable. It’s the tool when the outcome is a yes/no choice, a count, or anything a straight line fits badly, and it’s just an optimization problem, so the Week 6 tools solve it.</p>
-<p><strong>A discrete choice.</strong> A store shows each of 1,000 shoppers a randomly chosen price for a product, and each shopper buys or doesn’t. Shoppers’ willingness to pay varies; we model the probability of buying at price <span class="math inline">\(p\)</span> as the <strong>logit</strong> <span class="math display">\[
-\Pr(\text{buy} \mid p) = \frac{1}{1 + e^{-(\alpha + \beta p)}},
-\]</span> with <span class="math inline">\(\beta &lt; 0\)</span> so higher prices mean fewer buyers. That <em>is</em> a demand curve: the share who buy at each price. We simulate the data from known <span class="math inline">\(\alpha = 4\)</span> and <span class="math inline">\(\beta = -0.5\)</span> so we can check the estimates.</p>
-<div id="1cac5699" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.528884Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.528692Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.533944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.532803Z&quot;}}" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2027</span>)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> rng.uniform(<span class="dv">2</span>, <span class="dv">14</span>, <span class="dv">1000</span>)</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>p_buy <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(<span class="dv">4</span> <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> price)))</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>shop <span class="op">=</span> pd.DataFrame({<span class="st">"price"</span>: price, <span class="st">"buy"</span>: (rng.uniform(size<span class="op">=</span><span class="dv">1000</span>) <span class="op">&lt;</span> p_buy).astype(<span class="bu">int</span>)})</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(shop[<span class="st">"buy"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>), <span class="st">"of shoppers bought"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>0.494 of shoppers bought</code></pre>
-</div>
-</div>
-<p>Each shopper contributes <span class="math inline">\(\Pr(\text{buy})\)</span> to the likelihood if they bought and <span class="math inline">\(1 - \Pr(\text{buy})\)</span> if not. Multiplying 1,000 small numbers underflows, so we add <strong>logs</strong> instead and <em>minimize the negative</em> log-likelihood: <span class="math display">\[
--\ln L(\alpha, \beta) = -\sum_i \Bigl[ y_i \ln \Pr_i + (1 - y_i)\ln(1 - \Pr_i) \Bigr].
-\]</span></p>
-<div id="0d70d56b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.535956Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.535783Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.548401Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.547458Z&quot;}}" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> neg_loglik(theta, p, y):</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> theta</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    prob <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(a <span class="op">+</span> b <span class="op">*</span> p)))</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    prob <span class="op">=</span> np.clip(prob, <span class="fl">1e-12</span>, <span class="dv">1</span> <span class="op">-</span> <span class="fl">1e-12</span>)       <span class="co"># avoid log(0)</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span>np.<span class="bu">sum</span>(y <span class="op">*</span> np.log(prob) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y) <span class="op">*</span> np.log(<span class="dv">1</span> <span class="op">-</span> prob))</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize(neg_loglik, x0<span class="op">=</span>[<span class="fl">0.0</span>, <span class="fl">0.0</span>], args<span class="op">=</span>(shop[<span class="st">"price"</span>].to_numpy(), shop[<span class="st">"buy"</span>].to_numpy()),</span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>               method<span class="op">=</span><span class="st">"Nelder-Mead"</span>)</span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"success:"</span>, res.success, <span class="st">" estimates:"</span>, res.x.<span class="bu">round</span>(<span class="dv">4</span>), <span class="st">" (truth 4, -0.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>success: True  estimates: [ 4.0443 -0.5051]  (truth 4, -0.5)</code></pre>
-</div>
-</div>
-<p>We used <code>method="Nelder-Mead"</code>, which needs no derivatives. With the default method, <code>minimize</code> reaches the same numbers here but reports <code>success: False</code> (“precision loss”), which is a reason to check the answer another way, not to trust it blindly.</p>
-<p><code>statsmodels</code> has the logit built in, and its answer should match ours. It also reports standard errors, which come from the curvature of the log-likelihood at the maximum.</p>
-<div id="6c7d5e86" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.552238Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.551946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.567510Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.566429Z&quot;}}" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>logit <span class="op">=</span> smf.logit(<span class="st">"buy ~ price"</span>, data<span class="op">=</span>shop).fit(disp<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(logit.params.<span class="bu">round</span>(<span class="dv">4</span>))</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"our MLE matches:"</span>, np.allclose(res.x, logit.params, atol<span class="op">=</span><span class="fl">1e-3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Intercept    4.0443
-price       -0.5051
-dtype: float64
-our MLE matches: True</code></pre>
-</div>
-</div>
-<p>Now the estimates <em>are</em> a demand curve. The fitted share who buy at each price, times the number of shoppers, is quantity demanded, and from there the Week 6 tools find the revenue-maximizing price:</p>
-<div id="006e8494" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.569763Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.569531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.703625Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.702745Z&quot;}}" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>a_hat, b_hat <span class="op">=</span> logit.params</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> <span class="kw">lambda</span> p: <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(a_hat <span class="op">+</span> b_hat <span class="op">*</span> p)))</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> np.linspace(<span class="dv">2</span>, <span class="dv">14</span>, <span class="dv">200</span>)</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> pd.cut(shop[<span class="st">"price"</span>], np.arange(<span class="dv">2</span>, <span class="dv">15</span>, <span class="dv">1</span>))</span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>binned <span class="op">=</span> shop.groupby(bins, observed<span class="op">=</span><span class="va">True</span>).agg(price<span class="op">=</span>(<span class="st">"price"</span>, <span class="st">"mean"</span>), buy<span class="op">=</span>(<span class="st">"buy"</span>, <span class="st">"mean"</span>))</span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>ax.scatter(binned[<span class="st">"price"</span>], binned[<span class="st">"buy"</span>], label<span class="op">=</span><span class="st">"share who bought (data, by $1 bins)"</span>)</span>
-<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>ax.plot(prices, share(prices), color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"fitted logit"</span>)</span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Price"</span>)</span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share who buy"</span>)</span>
-<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
-<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> minimize(<span class="kw">lambda</span> p: <span class="op">-</span>p[<span class="dv">0</span>] <span class="op">*</span> share(p[<span class="dv">0</span>]), x0<span class="op">=</span>[<span class="fl">5.0</span>], bounds<span class="op">=</span>[(<span class="dv">2</span>, <span class="dv">14</span>)])</span>
-<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"revenue-maximizing price: </span><span class="sc">{</span>best<span class="sc">.</span>x[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, share buying </span><span class="sc">{</span>share(best.x[<span class="dv">0</span>])<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week14_files/figure-html/cell-22-output-1.png" width="517" height="331" class="figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>revenue-maximizing price: 6.41, share buying 0.691</code></pre>
-</div>
-</div>
-</section>
-<section id="prediction-and-a-first-look-at-machine-learning" class="level2">
-<h2 class="anchored" data-anchor-id="prediction-and-a-first-look-at-machine-learning">6. Prediction and a first look at machine learning</h2>
-<p>Regression answers two different kinds of question:</p>
-<ul>
-<li><strong>Causal:</strong> <em>if</em> the price rose by $1, how much would sales fall? The coefficient matters, and omitted variables (Section 3) can ruin it.</li>
-<li><strong>Prediction:</strong> given what we know about this household, what will it spend on food? Only the accuracy of the prediction matters, not any single coefficient.</li>
-</ul>
-<p><strong>Machine learning</strong> is mostly about prediction. Its central idea: judge a model by how well it predicts data it <strong>hasn’t seen</strong>. A flexible enough model can fit the data it was trained on almost perfectly and still predict new data badly (<strong>overfitting</strong>). The standard check is to hold back part of the data as a <strong>test set</strong>, fit on the rest, and compare errors. Here we predict log food spending from log income with polynomials of increasing degree using <code>scikit-learn</code>:</p>
-<div id="4edb110a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.707660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.707462Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.736534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.735303Z&quot;}}" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.log(engel[[<span class="st">"income"</span>]].to_numpy())</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.log(engel[<span class="st">"foodexp"</span>].to_numpy())</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>x_train, x_test, y_train, y_test <span class="op">=</span> train_test_split(x, y, test_size<span class="op">=</span><span class="fl">0.3</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> degree <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>]:</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    poly <span class="op">=</span> PolynomialFeatures(degree)</span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    Z_train, Z_test <span class="op">=</span> poly.fit_transform(x_train), poly.transform(x_test)</span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> LinearRegression().fit(Z_train, y_train)</span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"degree"</span>: degree,</span>
-<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"train MSE"</span>: mean_squared_error(y_train, model.predict(Z_train)),</span>
-<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"test MSE"</span>: mean_squared_error(y_test, model.predict(Z_test))})</span>
-<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"degree"</span>).<span class="bu">round</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="22">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">train MSE</th>
-<th data-quarto-table-cell-role="th">test MSE</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">degree</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">1</th>
-<td>0.01661</td>
-<td>0.02459</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">2</th>
-<td>0.01661</td>
-<td>0.02462</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">3</th>
-<td>0.01632</td>
-<td>0.03537</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>0.01626</td>
-<td>0.04270</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">10</th>
-<td>0.01607</td>
-<td>0.11053</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">15</th>
-<td>0.01611</td>
-<td>0.56361</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p>Training error falls (apart from round-off) as the polynomial gets more flexible, but test error rises, sharply for the highest degrees, which chase noise in the training households. The straight line in logs (degree 1) predicts about as well as anything here. The <code>scikit-learn</code> pattern is the same for every model, from this one to random forests and neural networks: <code>model.fit(X_train, y_train)</code>, then <code>model.predict(X_test)</code>, then score on the test set.</p>
-<p><strong>For this course:</strong> use regression coefficients for economic questions and say why you believe they’re causal (or say that they aren’t); use a train/test split whenever the claim is “this model predicts well.”</p>
-</section>
 <section id="ai-assisted-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="ai-assisted-analysis">7. AI-assisted analysis</h2>
+<h2 class="anchored" data-anchor-id="ai-assisted-analysis">4. AI-assisted analysis</h2>
 <p>AI tools (chat assistants, autocomplete, and agentic tools that write and run code) are part of how you work in this course, and you document how you used them (see the <a href="https://wsu-econs431.github.io/site/syllabus.html">Syllabus</a> and <a href="https://wsu-econs431.github.io/site/policies.html">Policies</a>). AI tools are fast at writing analysis code, and they make mistakes that look exactly like correct code. Your job shifts from typing to <strong>checking</strong>.</p>
 <p>Here is code an AI assistant produced when asked for “the income elasticity of food spending in the engel data, with a regression”:</p>
-<div id="96422c9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.738572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.738399Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.743310Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.742767Z&quot;}}" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># AI-generated code, run as given</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>X_ai <span class="op">=</span> engel[<span class="st">"income"</span>]</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>y_ai <span class="op">=</span> engel[<span class="st">"foodexp"</span>]</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>ai_fit <span class="op">=</span> sm.OLS(y_ai, X_ai).fit()</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Income elasticity of food spending:"</span>, <span class="bu">round</span>(ai_fit.params[<span class="st">"income"</span>], <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="96422c9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:51.738572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:51.738399Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:51.743310Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:51.742767Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># AI-generated code, run as given</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>X_ai <span class="op">=</span> engel[<span class="st">"income"</span>]</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>y_ai <span class="op">=</span> engel[<span class="st">"foodexp"</span>]</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>ai_fit <span class="op">=</span> sm.OLS(y_ai, X_ai).fit()</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Income elasticity of food spending:"</span>, <span class="bu">round</span>(ai_fit.params[<span class="st">"income"</span>], <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Income elasticity of food spending: 0.603</code></pre>
 </div>
@@ -1054,7 +640,7 @@ our MLE matches: True</code></pre>
 </ol>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">5. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 14</strong>. It appears in the <code>lab14</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
 <section id="capstone-corner" class="level2">
@@ -1063,10 +649,10 @@ our MLE matches: True</code></pre>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 15:</strong> Agent-based modeling, and the agent-based model lab.</p>
+<p><strong>Week 15:</strong> Agents and interaction: a technology-adoption model with tipping. Lab 15 and Problem Set 15.</p>
 <p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/schelling.html">31. Racial Segregation</a> (the Schelling model, written with classes rather than arrays). Optional: <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>.</li>
+<li>Optional: <a href="https://intro.quantecon.org/schelling.html">FC 31. Racial Segregation</a> (local rules and tipping, written with classes rather than arrays), and <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>.</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 14 is pushed by 11:50:59 am Thursday. Problem Set 14 is due Monday of Week 15 at 11:59:59 pm. Exact dates are in Canvas.</p>
 
