@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The capstone is a team project worth <strong>30% of your grade</strong>. Your team picks an economic question that has a number for an answer, builds a model in Python to answer it using data or published estimates, checks that the code is right, and presents the answer. It brings together everything in the course: data (Module 2), numerical methods (Module 3), microeconomic models (Module 4), and estimation and simulation (Module 5).</p>
+<p>The capstone is a team project worth <strong>30% of your grade</strong>. Your team picks an economic question that has a number for an answer, builds a model in Python to answer it using data or published estimates, checks that the code is right, and presents the answer. It brings together the course: data, numerical methods, models of choice and strategy, estimation, and simulation.</p>
 <p>The <a href="./syllabus.html">Syllabus</a> is the official statement of the capstone’s weights and policies. <strong>Due dates are in Canvas.</strong></p>
 <section id="timeline" class="level2">
 <h2 class="anchored" data-anchor-id="timeline">Timeline</h2>
@@ -241,18 +241,64 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="choosing-a-question" class="level2">
 <h2 class="anchored" data-anchor-id="choosing-a-question">Choosing a question</h2>
-<p>A good capstone question is <strong>narrow</strong>, has a <strong>number for an answer</strong>, and can be answered with the tools from this course in the time you have. Most projects are one of three kinds:</p>
-<ul>
-<li><strong>Market structure:</strong> how do prices, output, and welfare compare under competition, Cournot or Bertrand oligopoly, and monopoly in a real market? What would a merger do?</li>
-<li><strong>Tax or welfare analysis:</strong> who bears a tax, how large is its deadweight loss, or what does a subsidy, price ceiling, or quota cost, using demand and supply elasticities you estimate or take from published studies?</li>
-<li><strong>A small general-equilibrium economy:</strong> linked markets, an exchange economy, or an input-output model, and how a shock spreads through it.</li>
-</ul>
-<p>Two more kinds build on Module 5:</p>
-<ul>
-<li><strong>Estimate, then simulate:</strong> estimate an elasticity or a choice model from data (Week 14), then use it in a model to evaluate a policy.</li>
-<li><strong>An agent-based version of a textbook model:</strong> what changes when agents are heterogeneous, interact locally, or follow rules of thumb (Week 15)?</li>
-</ul>
-<p><strong>Examples of the right size:</strong> “How much of Washington’s cigarette tax is paid by smokers?” “How much would prices rise if two of the four largest US airlines on a route merged, in a Cournot model calibrated to published market shares?” “How do Washington apple export prices respond to a 25% tariff in a two-country model?” Too big: “What causes inflation?” Too small: re-running a lecture example with different numbers.</p>
+<p>A good capstone question is <strong>narrow</strong>, has a <strong>number for an answer</strong>, and can be answered with the tools from this course in the time you have. The question can come from any part of economics, and your method can be any the course covers: a solver, an optimization or dynamic model, a game, a simulation, an agent-based model, or an estimate. Many projects combine two. The kinds below are starting points, not a menu; if your question doesn’t fit, bring it to the instructor. Links go to chapters from QuantEcon’s free textbooks (<a href="https://intro.quantecon.org">FC</a> is <em>A First Course in Quantitative Economics with Python</em>) and to the second series, <a href="https://python.quantecon.org"><em>Intermediate Quantitative Economics with Python</em></a>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>The question looks like</th>
+<th>Places to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A decision over time</strong></td>
+<td>When should a farm replant an orchard? Should a student pay down a loan or invest in a degree? How should a household draw down savings?</td>
+<td><a href="https://intro.quantecon.org/pv.html">FC 19. Present Values</a>; <a href="https://python.quantecon.org/os.html">Optimal Savings I: Cake Eating</a>; <a href="https://intro.quantecon.org/cons_smooth.html">FC 21. Consumption Smoothing</a></td>
+</tr>
+<tr class="even">
+<td><strong>A shared or renewable resource</strong></td>
+<td>What harvest or water use is sustainable, and what happens with open access versus a quota?</td>
+<td><a href="https://intro.quantecon.org/msy_fishery.html">FC 30. Fishery Management: Quotas and MSY</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Choice under uncertainty</strong></td>
+<td>How long should a job seeker hold out? How much inventory should a store carry?</td>
+<td><a href="https://python.quantecon.org/mccall_model.html">Job Search I: The McCall Search Model</a>; <a href="https://python.quantecon.org/inventory_dynamics.html">Inventory Dynamics</a>; <a href="https://python.quantecon.org/ifp_discrete.html">The Income Fluctuation Problem I: Discretization and VFI</a></td>
+</tr>
+<tr class="even">
+<td><strong>A strategic decision</strong></td>
+<td>Should a firm enter a market? Should two stores coordinate their hours? How do teams settle on a standard?</td>
+<td>Cournot and matrix games from the course; the game theory tools in the <code>quantecon</code> Python package</td>
+</tr>
+<tr class="odd">
+<td><strong>Adoption, diffusion, or interaction among many people</strong></td>
+<td>How fast does an app, a habit, a rumor, or a norm spread? Which seeding strategy works?</td>
+<td><a href="https://intro.quantecon.org/schelling.html">FC 31. Racial Segregation</a> (local rules and tipping); <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a></td>
+</tr>
+<tr class="even">
+<td><strong>A market, simply</strong></td>
+<td>Who bears a tax? What does a subsidy or price ceiling cost? What would a merger do to prices?</td>
+<td><a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a>; <a href="https://intro.quantecon.org/supply_demand_multiple_goods.html">FC 52. Supply and Demand with Many Goods</a>; <a href="https://intro.quantecon.org/supply_demand_heterogeneity.html">FC 53. Market Equilibrium with Heterogeneity</a>; <a href="https://intro.quantecon.org/cobweb.html">FC 28. The Cobweb Model</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Identify a causal effect</strong></td>
+<td>How much does a price or income change move quantity, using an instrument or a natural experiment?</td>
+<td>The estimation week of the course; published elasticity studies</td>
+</tr>
+<tr class="even">
+<td><strong>Networks and linked sectors</strong></td>
+<td>How does a shock spread through suppliers or banks?</td>
+<td><a href="https://intro.quantecon.org/input_output.html">FC 48. Input-Output Models</a>; <a href="https://intro.quantecon.org/networks.html">FC 50. Networks</a>; <a href="https://intro.quantecon.org/linear_equations.html">FC 17. Linear Equations and Matrix Algebra</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Your own data question</strong></td>
+<td>A pattern in public data (growth, recessions, prices) turned into a model</td>
+<td><a href="https://intro.quantecon.org/long_run_growth.html">FC 2. Long-Run Growth</a>; <a href="https://intro.quantecon.org/business_cycle.html">FC 3. Business Cycles</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples of the right size:</strong> “How long should a Washington apple orchard keep a tree before replanting?” “How fast would a new campus app tip if 5% of students seeded it?” “How much of Washington’s cigarette tax is paid by smokers?” “How much would prices rise if two of the four largest US airlines on a route merged, in a Cournot model calibrated to published market shares?” Too big: “What causes inflation?” Too small: re-running a lecture example with different numbers.</p>
 <p><strong>Data.</strong> Use public data: for example <a href="https://fred.stlouisfed.org">FRED</a>, the <a href="https://www.bls.gov/data/">Bureau of Labor Statistics</a>, <a href="https://www.ers.usda.gov/data-products/">USDA ERS</a>, the <a href="https://data.worldbank.org">World Bank</a> (the <code>wbgapi</code> package is in the course environment), or the <a href="https://data.census.gov">Census Bureau</a>. Or calibrate a model from published estimates and cite them. Keep data files under 50 MB, record the source and download date of every file in <code>data/README.md</code>, and never commit private or licensed data.</p>
 </section>
 <section id="your-team-repository" class="level2">

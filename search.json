@@ -315,6 +315,13 @@
     "text": "10. In-class lab\nThe exercises for this week are in Lab 12. It appears in the lab12 folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs. Capstone teams also have their progress check-in this week."
   },
   {
+    "objectID": "weeks/week12.html#capstone-corner",
+    "href": "weeks/week12.html#capstone-corner",
+    "title": "Week 12: Oligopoly and game theory",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nYour progress check-in is this week: checkin.md (about half a page) plus a project.ipynb that runs and shows at least one draft result figure. Sign up in Canvas for a 10-minute meeting with the instructor and come with your questions. Make sure your project has a check, such as comparing your code with a case you can solve by hand."
+  },
+  {
     "objectID": "weeks/week12.html#next-week",
     "href": "weeks/week12.html#next-week",
     "title": "Week 12: Oligopoly and game theory",
@@ -467,6 +474,13 @@
     "title": "Week 15: Agent-based models",
     "section": "6. The agent-based model lab",
     "text": "6. The agent-based model lab\nThis week’s two class sessions are work time for the agent-based model lab, worth 10% of your grade. It appears in the abmlab15 folder of your repository; work individually or in a pair. You build a market of buyers and sellers who trade with no intelligence at all, bidding at random subject only to never trading at a loss, and test whether the market still finds the competitive equilibrium you’d compute from supply and demand. The due date is in Canvas."
+  },
+  {
+    "objectID": "weeks/week15.html#capstone-corner",
+    "href": "weeks/week15.html#capstone-corner",
+    "title": "Week 15: Agent-based models",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nThe final repository and written summary are due in Week 16 (12% of your grade): project.ipynb, summary.md, AI_DISCLOSURE.md, data/README.md, and README.md. Check that project.ipynb runs from top to bottom (Restart, then Run All) in a fresh codespace. Presentations (8%) are in the final exam slot; the checklist and rubric are on the Capstone page."
   },
   {
     "objectID": "weeks/week15.html#next-week",
@@ -623,6 +637,13 @@
     "text": "9. In-class work\nThere is no Lab 8: the midterm is this week. Week 7’s lab was the practice run. After the midterm, the second class session is a regular lecture on this notebook."
   },
   {
+    "objectID": "weeks/week08.html#capstone-corner",
+    "href": "weeks/week08.html#capstone-corner",
+    "title": "Week 8: Randomness and simulation",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nWritten feedback on your proposal arrives within a week of the deadline, and most proposals are asked to narrow the question. Read it after the midterm. There is no other capstone work this week."
+  },
+  {
     "objectID": "weeks/week08.html#next-week",
     "href": "weeks/week08.html#next-week",
     "title": "Week 8: Randomness and simulation",
@@ -669,7 +690,7 @@
     "href": "capstone.html",
     "title": "Capstone project",
     "section": "",
-    "text": "The capstone is a team project worth 30% of your grade. Your team picks an economic question that has a number for an answer, builds a model in Python to answer it using data or published estimates, checks that the code is right, and presents the answer. It brings together everything in the course: data (Module 2), numerical methods (Module 3), microeconomic models (Module 4), and estimation and simulation (Module 5).\nThe Syllabus is the official statement of the capstone’s weights and policies. Due dates are in Canvas."
+    "text": "The capstone is a team project worth 30% of your grade. Your team picks an economic question that has a number for an answer, builds a model in Python to answer it using data or published estimates, checks that the code is right, and presents the answer. It brings together the course: data, numerical methods, models of choice and strategy, estimation, and simulation.\nThe Syllabus is the official statement of the capstone’s weights and policies. Due dates are in Canvas."
   },
   {
     "objectID": "capstone.html#timeline",
@@ -683,7 +704,7 @@
     "href": "capstone.html#choosing-a-question",
     "title": "Capstone project",
     "section": "Choosing a question",
-    "text": "Choosing a question\nA good capstone question is narrow, has a number for an answer, and can be answered with the tools from this course in the time you have. Most projects are one of three kinds:\n\nMarket structure: how do prices, output, and welfare compare under competition, Cournot or Bertrand oligopoly, and monopoly in a real market? What would a merger do?\nTax or welfare analysis: who bears a tax, how large is its deadweight loss, or what does a subsidy, price ceiling, or quota cost, using demand and supply elasticities you estimate or take from published studies?\nA small general-equilibrium economy: linked markets, an exchange economy, or an input-output model, and how a shock spreads through it.\n\nTwo more kinds build on Module 5:\n\nEstimate, then simulate: estimate an elasticity or a choice model from data (Week 14), then use it in a model to evaluate a policy.\nAn agent-based version of a textbook model: what changes when agents are heterogeneous, interact locally, or follow rules of thumb (Week 15)?\n\nExamples of the right size: “How much of Washington’s cigarette tax is paid by smokers?” “How much would prices rise if two of the four largest US airlines on a route merged, in a Cournot model calibrated to published market shares?” “How do Washington apple export prices respond to a 25% tariff in a two-country model?” Too big: “What causes inflation?” Too small: re-running a lecture example with different numbers.\nData. Use public data: for example FRED, the Bureau of Labor Statistics, USDA ERS, the World Bank (the wbgapi package is in the course environment), or the Census Bureau. Or calibrate a model from published estimates and cite them. Keep data files under 50 MB, record the source and download date of every file in data/README.md, and never commit private or licensed data."
+    "text": "Choosing a question\nA good capstone question is narrow, has a number for an answer, and can be answered with the tools from this course in the time you have. The question can come from any part of economics, and your method can be any the course covers: a solver, an optimization or dynamic model, a game, a simulation, an agent-based model, or an estimate. Many projects combine two. The kinds below are starting points, not a menu; if your question doesn’t fit, bring it to the instructor. Links go to chapters from QuantEcon’s free textbooks (FC is A First Course in Quantitative Economics with Python) and to the second series, Intermediate Quantitative Economics with Python.\n\n\n\nKind\nThe question looks like\nPlaces to start\n\n\n\n\nA decision over time\nWhen should a farm replant an orchard? Should a student pay down a loan or invest in a degree? How should a household draw down savings?\nFC 19. Present Values; Optimal Savings I: Cake Eating; FC 21. Consumption Smoothing\n\n\nA shared or renewable resource\nWhat harvest or water use is sustainable, and what happens with open access versus a quota?\nFC 30. Fishery Management: Quotas and MSY\n\n\nChoice under uncertainty\nHow long should a job seeker hold out? How much inventory should a store carry?\nJob Search I: The McCall Search Model; Inventory Dynamics; The Income Fluctuation Problem I: Discretization and VFI\n\n\nA strategic decision\nShould a firm enter a market? Should two stores coordinate their hours? How do teams settle on a standard?\nCournot and matrix games from the course; the game theory tools in the quantecon Python package\n\n\nAdoption, diffusion, or interaction among many people\nHow fast does an app, a habit, a rumor, or a norm spread? Which seeding strategy works?\nFC 31. Racial Segregation (local rules and tipping); FC 50. Networks\n\n\nA market, simply\nWho bears a tax? What does a subsidy or price ceiling cost? What would a merger do to prices?\nFC 16. Introduction to Supply and Demand; FC 52. Supply and Demand with Many Goods; FC 53. Market Equilibrium with Heterogeneity; FC 28. The Cobweb Model\n\n\nIdentify a causal effect\nHow much does a price or income change move quantity, using an instrument or a natural experiment?\nThe estimation week of the course; published elasticity studies\n\n\nNetworks and linked sectors\nHow does a shock spread through suppliers or banks?\nFC 48. Input-Output Models; FC 50. Networks; FC 17. Linear Equations and Matrix Algebra\n\n\nYour own data question\nA pattern in public data (growth, recessions, prices) turned into a model\nFC 2. Long-Run Growth; FC 3. Business Cycles\n\n\n\nExamples of the right size: “How long should a Washington apple orchard keep a tree before replanting?” “How fast would a new campus app tip if 5% of students seeded it?” “How much of Washington’s cigarette tax is paid by smokers?” “How much would prices rise if two of the four largest US airlines on a route merged, in a Cournot model calibrated to published market shares?” Too big: “What causes inflation?” Too small: re-running a lecture example with different numbers.\nData. Use public data: for example FRED, the Bureau of Labor Statistics, USDA ERS, the World Bank (the wbgapi package is in the course environment), or the Census Bureau. Or calibrate a model from published estimates and cite them. Keep data files under 50 MB, record the source and download date of every file in data/README.md, and never commit private or licensed data."
   },
   {
     "objectID": "capstone.html#your-team-repository",
@@ -1082,7 +1103,7 @@
     "href": "weeks/week03.html#how-much-faster",
     "title": "Week 3: NumPy arrays, vectorization, and plotting",
     "section": "5. How much faster?",
-    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.257 s\nvectorized: 0.0094 s  (27x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
+    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.255 s\nvectorized: 0.0084 s  (30x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
   },
   {
     "objectID": "weeks/week03.html#searching-a-grid",
@@ -1118,6 +1139,13 @@
     "title": "Week 3: NumPy arrays, vectorization, and plotting",
     "section": "10. In-class lab",
     "text": "10. In-class lab\nThe exercises for this week are in Lab 3. It appears in the lab03 folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs."
+  },
+  {
+    "objectID": "weeks/week03.html#capstone-corner",
+    "href": "weeks/week03.html#capstone-corner",
+    "title": "Week 3: NumPy arrays, vectorization, and plotting",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nIn Week 5 your capstone team forms, and in Week 7 you propose a question. Start a running list now of economic questions that interest you, in any area. A good capstone question has a number for an answer; this week’s shifters show how a question about price and quantity becomes an equation you can solve."
   },
   {
     "objectID": "weeks/week03.html#next-week",
@@ -1195,6 +1223,13 @@
     "title": "Week 7: Linear algebra and Markov chains",
     "section": "7. In-class lab",
     "text": "7. In-class lab\nThe exercises for this week are in Lab 7, which doubles as a practice run for the midterm: it uses the same format (released and collected by script, paper part first, then the codespace). It appears in the lab07 folder of your repository at the start of the second class session (pull to see it)."
+  },
+  {
+    "objectID": "weeks/week07.html#capstone-corner",
+    "href": "weeks/week07.html#capstone-corner",
+    "title": "Week 7: Linear algebra and Markov chains",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nYour one-page capstone proposal is due this week (proposal.md in your team repository; the due date is in Canvas). It states the question, why it matters, the model and data with sources, the method, the check you’ll use to know your code is right, the main figure you expect, who does what, and risks with a fallback. A check can be as simple as comparing your solver with a case you can solve by hand, as in Weeks 2 and 6. Lab 7 is the midterm practice run, so work on the proposal outside class. See the Capstone page."
   },
   {
     "objectID": "weeks/week07.html#next-week",
@@ -1286,6 +1321,13 @@
     "title": "Week 5: Exploratory data analysis and visualization",
     "section": "9. In-class lab",
     "text": "9. In-class lab\nThe exercises for this week are in Lab 5. It appears in the lab05 folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs."
+  },
+  {
+    "objectID": "weeks/week05.html#capstone-corner",
+    "href": "weeks/week05.html#capstone-corner",
+    "title": "Week 5: Exploratory data analysis and visualization",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nCapstone teams form this week. Choose your teammates (2 or 3) or ask to be placed, and your team’s private repository, capstone-&lt;team&gt;, appears on GitHub. Read the Capstone page and bring three candidate questions to class. The data sources from Weeks 4 and 5, and the list on the Capstone page, are good places to look."
   },
   {
     "objectID": "weeks/week05.html#next-week",
@@ -1552,6 +1594,13 @@
     "title": "Week 14: Estimation: regression, maximum likelihood, and prediction",
     "section": "8. In-class lab",
     "text": "8. In-class lab\nThe exercises for this week are in Lab 14. It appears in the lab14 folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs."
+  },
+  {
+    "objectID": "weeks/week14.html#capstone-corner",
+    "href": "weeks/week14.html#capstone-corner",
+    "title": "Week 14: Estimation: regression, maximum likelihood, and prediction",
+    "section": "Capstone corner",
+    "text": "Capstone corner\nEstimation helps a capstone in two ways: estimate an elasticity or a relationship from data, or calibrate your model from published estimates and cite them. Keep notes now on how you use AI on the project, because AI_DISCLOSURE.md asks for the tools, what you used them for, how you checked the output, and one error your team caught. Details are on the Capstone page."
   },
   {
     "objectID": "weeks/week14.html#next-week",
