@@ -28,6 +28,15 @@ Lab and problem-set buttons that live in a student repo carry data-repo-path="pr
 once the student enters a username in the prompt that appears on their first click (remembered
 for the open browser tab only, never across sessions, because lab computers are shared). Without JavaScript they open the org's
 repository list, which shows only that student's own repo. Lab 1 links to the setup guide, so it has no data-repo-path.
+Capstone lines: in these weeks add one bullet to the week's block, after the buttons
+(copy it as is; the Capstone page is capstone.qmd):
+  Week 5:  - **Capstone:** teams form this week and your team repository appears on GitHub. Read the [Capstone page](capstone.qmd) and bring three candidate questions.
+  Week 7:  - **Capstone:** your one-page proposal is due this week (see the [Capstone page](capstone.qmd)).
+  Week 8:  - **Capstone:** written feedback on your proposal arrives this week.
+  Week 12: - **Capstone:** your progress check-in is due this week. Sign up in Canvas for a 10-minute meeting.
+  Week 14: - **Capstone:** the final repository and written summary are due in Week 16.
+  Week 15: - **Capstone:** presentations are in the final exam slot. See the [Capstone page](capstone.qmd).
+(The instructor release script prints a matching reminder in these weeks.)
 -->
 
 ### Week 1 · Jan 11–15: Course introduction and setup {#week-01}
