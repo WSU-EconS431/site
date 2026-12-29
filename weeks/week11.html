@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 11: Monopoly and price discrimination – ECONS 431 Computational Economics</title>
+<title>Week 11: Renewable resources and optimal rotation – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -221,13 +221,15 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#the-monopoly-price-and-the-markup-rule" id="toc-the-monopoly-price-and-the-markup-rule" class="nav-link" data-scroll-target="#the-monopoly-price-and-the-markup-rule">1. The monopoly price and the markup rule</a></li>
-  <li><a href="#what-monopoly-costs-society" id="toc-what-monopoly-costs-society" class="nav-link" data-scroll-target="#what-monopoly-costs-society">2. What monopoly costs society</a></li>
-  <li><a href="#third-degree-price-discrimination" id="toc-third-degree-price-discrimination" class="nav-link" data-scroll-target="#third-degree-price-discrimination">3. Third-degree price discrimination</a></li>
-  <li><a href="#two-part-tariffs" id="toc-two-part-tariffs" class="nav-link" data-scroll-target="#two-part-tariffs">4. Two-part tariffs</a></li>
-  <li><a href="#bundling-by-simulation" id="toc-bundling-by-simulation" class="nav-link" data-scroll-target="#bundling-by-simulation">5. Bundling, by simulation</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">6. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">7. In-class lab</a></li>
+  <li><a href="#growth-of-a-renewable-stock" id="toc-growth-of-a-renewable-stock" class="nav-link" data-scroll-target="#growth-of-a-renewable-stock">1. Growth of a renewable stock</a></li>
+  <li><a href="#steady-states-and-what-happens-above-the-msy" id="toc-steady-states-and-what-happens-above-the-msy" class="nav-link" data-scroll-target="#steady-states-and-what-happens-above-the-msy">2. Steady states, and what happens above the MSY</a></li>
+  <li><a href="#open-access-versus-a-sole-owner" id="toc-open-access-versus-a-sole-owner" class="nav-link" data-scroll-target="#open-access-versus-a-sole-owner">3. Open access versus a sole owner</a></li>
+  <li><a href="#a-quota-when-growth-is-random" id="toc-a-quota-when-growth-is-random" class="nav-link" data-scroll-target="#a-quota-when-growth-is-random">4. ◇ A quota when growth is random</a></li>
+  <li><a href="#a-forest-the-best-age-to-cut" id="toc-a-forest-the-best-age-to-cut" class="nav-link" data-scroll-target="#a-forest-the-best-age-to-cut">5. A forest: the best age to cut</a></li>
+  <li><a href="#repeating-the-rotation-faustmann" id="toc-repeating-the-rotation-faustmann" class="nav-link" data-scroll-target="#repeating-the-rotation-faustmann">6. ◇ Repeating the rotation (Faustmann)</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
@@ -237,7 +239,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 11: Monopoly and price discrimination</h1>
+<h1 class="title">Week 11: Renewable resources and optimal rotation</h1>
 </div>
 
 
@@ -258,226 +260,307 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>No QuantEcon chapter this week: the notebook is the reading. Review Week 6 Sections 4–6 (<code>minimize_scalar</code>, <code>minimize</code>, and <code>quad</code>), which this week uses throughout.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/msy_fishery.html">FC 30. Fishery Management: Quotas and MSY</a> (logistic growth, maximum sustainable yield, and what a quota does).</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 11</strong> (<code>lab11</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 11</strong> (a monopoly markup, the cost of monopoly, price discrimination, a two-part tariff, and bundling) is in the <code>probset11</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Problem Set 11</strong> (a fish stock, open access versus a sole owner, and the best age to cut a forest) is in the <code>probset11</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Droppable parts.</strong> Anything marked ◇ is optional practice. The unmarked core earns full credit, and nothing in Week 12 or later depends on a ◇ part.</li>
 </ul>
-<p>A competitive firm takes the price as given. A firm with market power chooses it, and it can do better still by charging different buyers different prices, charging an entry fee, or selling goods in bundles. This week you compute the monopoly price for demand curves of any shape, measure what market power costs society, and compare pricing strategies that are hard to analyze on paper but easy to simulate.</p>
+<p>Last week’s cake never grew back, so using it up was the only question. Fish, forests, and groundwater (with recharge) are <strong>renewable</strong>: the stock regrows, so a careful user can take something every year forever. That changes the questions. How much can be taken each year without destroying the stock? What happens when nobody owns the resource and anyone can fish? And for a forest, which is cut and replanted, how old should the trees be when they are cut? This week answers each with a model small enough to solve with <code>minimize_scalar</code> and <code>brentq</code>, and the open-access result sets up next week’s game theory (the commons dilemma).</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
-<li>find a monopolist’s profit-maximizing price for any demand curve and check it against the markup (Lerner) rule</li>
-<li>compute the deadweight loss of monopoly compared with competition</li>
-<li>solve for third-degree price discrimination across two markets with <code>minimize</code>, and compare profit and welfare with a single price</li>
-<li>design a two-part tariff (an entry fee plus a price per unit)</li>
-<li>simulate many consumers to compare selling goods separately with selling them as a bundle</li>
+<li>compute the maximum sustainable yield of a stock with logistic growth, and the steady-state stock for a given harvest</li>
+<li>simulate a harvested stock and see why a harvest above the maximum sustainable yield can collapse it</li>
+<li>compare the open-access outcome with the profit-maximizing outcome of a sole owner, and explain why open access dissipates the profit</li>
+<li>find the profit-maximizing age to cut a stand of trees, and show how it changes with the interest rate</li>
+<li>◇ simulate a fishery with random growth, and add the repeated-rotation (Faustmann) version of the forest problem</li>
 </ul>
-<div id="06c3aa0b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.128810Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.128625Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.699520Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.697911Z&quot;}}" data-execution_count="1">
+<div id="21b16024" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.094952Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.094678Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.677512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.675950Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, minimize</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="the-monopoly-price-and-the-markup-rule" class="level2">
-<h2 class="anchored" data-anchor-id="the-monopoly-price-and-the-markup-rule">1. The monopoly price and the markup rule</h2>
-<p>A monopolist with constant marginal cost <span class="math inline">\(c\)</span> faces demand <span class="math inline">\(Q(p)\)</span> and chooses the price to maximize <span class="math inline">\((p - c)\,Q(p)\)</span>. With constant-elasticity demand <span class="math inline">\(Q = A p^{-\varepsilon}\)</span> (<span class="math inline">\(\varepsilon &gt; 1\)</span>) calculus gives the <strong>Lerner rule</strong></p>
-<p><span class="math display">\[\frac{p - c}{p} = \frac{1}{\varepsilon} \qquad\Longleftrightarrow\qquad p = \frac{\varepsilon}{\varepsilon - 1}\,c :\]</span></p>
-<p>the less elastic the demand, the higher the markup. Check it numerically for several elasticities:</p>
-<div id="d0d9d86a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.702658Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.702295Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.709468Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.708214Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A, c <span class="op">=</span> <span class="fl">500.0</span>, <span class="fl">2.0</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> monopoly_price(eps, c<span class="op">=</span>c):</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>(p <span class="op">-</span> c) <span class="op">*</span> A <span class="op">*</span> p <span class="op">**</span> <span class="op">-</span>eps, bounds<span class="op">=</span>(c, <span class="dv">100</span> <span class="op">*</span> c),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                          method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.x</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  eps   solver price   rule   Lerner index (p-c)/p"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eps <span class="kw">in</span> [<span class="fl">1.2</span>, <span class="fl">1.5</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">6.0</span>]:</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> monopoly_price(eps)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>eps<span class="sc">:5.1f}</span><span class="ss">   </span><span class="sc">{</span>p<span class="sc">:10.4f}</span><span class="ss">  </span><span class="sc">{</span>eps <span class="op">/</span> (eps <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> c<span class="sc">:7.4f}</span><span class="ss">   </span><span class="sc">{</span>(p <span class="op">-</span> c) <span class="op">/</span> p<span class="sc">:.4f}</span><span class="ss">  (1/eps = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> eps<span class="sc">:.4f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="growth-of-a-renewable-stock" class="level2">
+<h2 class="anchored" data-anchor-id="growth-of-a-renewable-stock">1. Growth of a renewable stock</h2>
+<p>Let <span class="math inline">\(x_t\)</span> be the stock (tonnes of fish) at the start of year <span class="math inline">\(t\)</span>. Without harvesting, the stock grows by <span class="math inline">\(G(x)\)</span>, and a standard form is <strong>logistic growth</strong></p>
+<p><span class="math display">\[G(x) = r\,x\left(1 - \frac{x}{K}\right),\]</span></p>
+<p>where <span class="math inline">\(r\)</span> is the intrinsic growth rate and <span class="math inline">\(K\)</span> is the <strong>carrying capacity</strong>, the stock the environment supports with no harvest. Growth is small when the stock is small (few fish to breed) and small when the stock is near <span class="math inline">\(K\)</span> (crowding), so it is largest in between. The largest growth the stock can ever produce is the <strong>maximum sustainable yield (MSY)</strong>: harvest that much every year and the stock stays where it is.</p>
+<div id="536ab695" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.680814Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.680455Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.867891Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.866674Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>r, K <span class="op">=</span> <span class="fl">0.5</span>, <span class="fl">1000.0</span>          <span class="co"># growth rate and carrying capacity (tonnes)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="kw">lambda</span> x: r <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x <span class="op">/</span> K)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> x: <span class="op">-</span>G(x), bounds<span class="op">=</span>(<span class="dv">0</span>, K), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>x_msy, msy <span class="op">=</span> res.x, G(res.x)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"numerical: MSY = </span><span class="sc">{</span>msy<span class="sc">:.2f}</span><span class="ss"> at stock </span><span class="sc">{</span>x_msy<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"closed form: MSY = rK/4 = </span><span class="sc">{</span>r <span class="op">*</span> K <span class="op">/</span> <span class="dv">4</span><span class="sc">:.2f}</span><span class="ss"> at stock K/2 = </span><span class="sc">{</span>K <span class="op">/</span> <span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> np.linspace(<span class="dv">0</span>, K, <span class="dv">200</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ax.plot(xs, G(xs))<span class="op">;</span> ax.plot(x_msy, msy, <span class="st">"o"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"stock $x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"growth $G(x)$"</span>)<span class="op">;</span> ax.set_title(<span class="st">"Logistic growth"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  eps   solver price   rule   Lerner index (p-c)/p
-  1.2      12.0000  12.0000   0.8333  (1/eps = 0.8333)
-  1.5       6.0000   6.0000   0.6667  (1/eps = 0.6667)
-  2.0       4.0000   4.0000   0.5000  (1/eps = 0.5000)
-  3.0       3.0000   3.0000   0.3333  (1/eps = 0.3333)
-  6.0       2.4000   2.4000   0.1667  (1/eps = 0.1667)</code></pre>
+<pre><code>numerical: MSY = 125.00 at stock 500.00
+closed form: MSY = rK/4 = 125.00 at stock K/2 = 500.00</code></pre>
 </div>
-</div>
-<p>With <span class="math inline">\(\varepsilon = 1.2\)</span> the price is six times marginal cost; with <span class="math inline">\(\varepsilon = 6\)</span> the markup is 20%. The rule holds only where demand is elastic (<span class="math inline">\(\varepsilon &gt; 1\)</span>): a monopolist never prices on the inelastic part of a demand curve, because raising the price would then raise revenue <em>and</em> cut cost.</p>
-</section>
-<section id="what-monopoly-costs-society" class="level2">
-<h2 class="anchored" data-anchor-id="what-monopoly-costs-society">2. What monopoly costs society</h2>
-<p>Take a market with inverse demand <span class="math inline">\(P(Q) = 60 - 0.05Q\)</span> and rising marginal cost <span class="math inline">\(MC(Q) = 10 + 0.02Q\)</span> (cost <span class="math inline">\(C(Q) = 10Q + 0.01Q^2\)</span>). A competitive industry would produce where <span class="math inline">\(P = MC\)</span>. A monopolist produces where marginal revenue equals marginal cost, which is a smaller quantity at a higher price. The <strong>deadweight loss</strong> is the surplus on the units that are not produced:</p>
-<p><span class="math display">\[DWL = \int_{Q_m}^{Q_c} \bigl(P(Q) - MC(Q)\bigr)\,dQ\]</span></p>
-<div id="81e39822" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.711696Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.711500Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.718268Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.716729Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> <span class="kw">lambda</span> Q: <span class="dv">60</span> <span class="op">-</span> <span class="fl">0.05</span> <span class="op">*</span> Q</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>MC <span class="op">=</span> <span class="kw">lambda</span> Q: <span class="dv">10</span> <span class="op">+</span> <span class="fl">0.02</span> <span class="op">*</span> Q</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> <span class="kw">lambda</span> Q: <span class="dv">10</span> <span class="op">*</span> Q <span class="op">+</span> <span class="fl">0.01</span> <span class="op">*</span> Q <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>Q_m <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> Q: <span class="op">-</span>(P(Q) <span class="op">*</span> Q <span class="op">-</span> C(Q)), bounds<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>Q_c <span class="op">=</span> (<span class="dv">60</span> <span class="op">-</span> <span class="dv">10</span>) <span class="op">/</span> (<span class="fl">0.05</span> <span class="op">+</span> <span class="fl">0.02</span>)                          <span class="co"># P = MC</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>dwl <span class="op">=</span> quad(<span class="kw">lambda</span> Q: P(Q) <span class="op">-</span> MC(Q), Q_m, Q_c)[<span class="dv">0</span>]</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> surplus(Q, price):</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    cs <span class="op">=</span> quad(<span class="kw">lambda</span> q: P(q) <span class="op">-</span> price, <span class="dv">0</span>, Q)[<span class="dv">0</span>]</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ps <span class="op">=</span> quad(<span class="kw">lambda</span> q: price <span class="op">-</span> MC(q), <span class="dv">0</span>, Q)[<span class="dv">0</span>]</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cs, ps</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, Q <span class="kw">in</span> [(<span class="st">"competition"</span>, Q_c), (<span class="st">"monopoly"</span>, Q_m)]:</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    cs, ps <span class="op">=</span> surplus(Q, P(Q))</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;12}</span><span class="ss"> Q = </span><span class="sc">{</span>Q<span class="sc">:7.2f}</span><span class="ss">, P = </span><span class="sc">{</span>P(Q)<span class="sc">:6.2f}</span><span class="ss">, CS = </span><span class="sc">{</span>cs<span class="sc">:8.1f}</span><span class="ss">, PS = </span><span class="sc">{</span>ps<span class="sc">:8.1f}</span><span class="ss">, total = </span><span class="sc">{</span>cs <span class="op">+</span> ps<span class="sc">:8.1f}</span><span class="ss">"</span>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"deadweight loss of monopoly: </span><span class="sc">{</span>dwl<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>competition  Q =  714.29, P =  24.29, CS =  12755.1, PS =   5102.0, total =  17857.1
-monopoly     Q =  416.67, P =  39.17, CS =   4340.3, PS =  10416.7, total =  14756.9
-deadweight loss of monopoly: 3100.2</code></pre>
-</div>
-</div>
-<p>The monopolist gains producer surplus at consumers’ expense, but total surplus falls: the difference is exactly the deadweight loss.</p>
-<div id="d20b18c2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.720872Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.720634Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.874020Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.872631Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Qs <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1000</span>, <span class="dv">300</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ax.plot(Qs, P(Qs), label<span class="op">=</span><span class="st">"demand"</span>)<span class="op">;</span> ax.plot(Qs, <span class="dv">60</span> <span class="op">-</span> <span class="fl">0.1</span> <span class="op">*</span> Qs, label<span class="op">=</span><span class="st">"marginal revenue"</span>)<span class="op">;</span> ax.plot(Qs, MC(Qs), label<span class="op">=</span><span class="st">"marginal cost"</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fill <span class="op">=</span> np.linspace(Q_m, Q_c, <span class="dv">100</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax.fill_between(fill, MC(fill), P(fill), alpha<span class="op">=</span><span class="fl">0.3</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"deadweight loss"</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>ax.plot([Q_m, Q_m], [<span class="dv">0</span>, P(Q_m)], <span class="st">"k:"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">65</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"quantity"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"price"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week11_files/figure-html/cell-5-output-1.png" width="513" height="347" class="figure-img"></p>
+<p><img src="week11_files/figure-html/cell-3-output-2.png" width="519" height="356" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="third-degree-price-discrimination" class="level2">
-<h2 class="anchored" data-anchor-id="third-degree-price-discrimination">3. Third-degree price discrimination</h2>
-<p>If a seller can tell groups apart (students and everyone else, two countries, business and leisure travelers) and stop resale between them, it can charge each group its own price. Two groups with constant-elasticity demands <span class="math inline">\(Q_1 = 300\,p_1^{-1.8}\)</span> and <span class="math inline">\(Q_2 = 900\,p_2^{-3}\)</span> and a common marginal cost of 2. Now the firm chooses a <strong>vector</strong> of prices, so use <code>minimize</code> (Week 6) on minus profit.</p>
-<div id="07563624" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.877129Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.876928Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.893053Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.886361Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">2.0</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Q1 <span class="op">=</span> <span class="kw">lambda</span> p: <span class="dv">300</span> <span class="op">*</span> p <span class="op">**</span> <span class="op">-</span><span class="fl">1.8</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Q2 <span class="op">=</span> <span class="kw">lambda</span> p: <span class="dv">900</span> <span class="op">*</span> p <span class="op">**</span> <span class="op">-</span><span class="fl">3.0</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> profit_two(prices):</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    p1, p2 <span class="op">=</span> prices</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (p1 <span class="op">-</span> c) <span class="op">*</span> Q1(p1) <span class="op">+</span> (p2 <span class="op">-</span> c) <span class="op">*</span> Q2(p2)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize(<span class="kw">lambda</span> z: <span class="op">-</span>profit_two(z), x0<span class="op">=</span>[<span class="fl">4.0</span>, <span class="fl">4.0</span>], bounds<span class="op">=</span>[(c, <span class="dv">100</span>), (c, <span class="dv">100</span>)])</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>p1_d, p2_d <span class="op">=</span> res.x</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"discrimination: p1 = </span><span class="sc">{</span>p1_d<span class="sc">:.3f}</span><span class="ss"> (rule </span><span class="sc">{</span><span class="fl">1.8</span> <span class="op">/</span> <span class="fl">0.8</span> <span class="op">*</span> c<span class="sc">:.3f}</span><span class="ss">),  p2 = </span><span class="sc">{</span>p2_d<span class="sc">:.3f}</span><span class="ss"> (rule </span><span class="sc">{</span><span class="dv">3</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> c<span class="sc">:.3f}</span><span class="ss">),  profit = </span><span class="sc">{</span><span class="op">-</span>res<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>uni <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>profit_two([p, p]), bounds<span class="op">=</span>(c, <span class="dv">100</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>p_u <span class="op">=</span> uni.x</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"one price:      p  = </span><span class="sc">{</span>p_u<span class="sc">:.3f}</span><span class="ss">,  profit = </span><span class="sc">{</span><span class="op">-</span>uni<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="steady-states-and-what-happens-above-the-msy" class="level2">
+<h2 class="anchored" data-anchor-id="steady-states-and-what-happens-above-the-msy">2. Steady states, and what happens above the MSY</h2>
+<p>Suppose each year the stock grows and then a fixed harvest <span class="math inline">\(h\)</span> is taken: <span class="math inline">\(x_{t+1} = x_t + G(x_t) - h\)</span>. A <strong>steady state</strong> is a stock where the stock does not change, <span class="math inline">\(G(x) = h\)</span>. For any harvest below the MSY there are two of them, one on each side of the peak. Find both with <code>brentq</code>, bracketing each side of <span class="math inline">\(x_{MSY}\)</span>.</p>
+<div id="29252d13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.869886Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.869601Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.874307Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.873178Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">100.0</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>x_low <span class="op">=</span> brentq(<span class="kw">lambda</span> x: G(x) <span class="op">-</span> h, <span class="fl">1e-6</span>, x_msy)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>x_high <span class="op">=</span> brentq(<span class="kw">lambda</span> x: G(x) <span class="op">-</span> h, x_msy, K)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"harvest </span><span class="sc">{</span>h<span class="sc">:.0f}</span><span class="ss">: steady states at </span><span class="sc">{</span>x_low<span class="sc">:.1f}</span><span class="ss"> and </span><span class="sc">{</span>x_high<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>discrimination: p1 = 4.500 (rule 4.500),  p2 = 3.000 (rule 3.000),  profit = 83.37
-one price:      p  = 3.571,  profit = 78.72</code></pre>
+<pre><code>harvest 100: steady states at 276.4 and 723.6</code></pre>
 </div>
 </div>
-<p>The less elastic group (1) pays much more. Is discrimination bad for consumers? Compare consumer surplus in each group, <span class="math inline">\(CS_i = \int_{p_i}^{\infty} Q_i(p)\,dp\)</span> (<code>quad</code> accepts <code>np.inf</code> as a limit), and total output.</p>
-<div id="4596461b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.894718Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.894534Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.899445Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.898521Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>CS <span class="op">=</span> <span class="kw">lambda</span> Qf, p: quad(Qf, p, np.inf)[<span class="dv">0</span>]</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cs_d <span class="op">=</span> CS(Q1, p1_d) <span class="op">+</span> CS(Q2, p2_d)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cs_u <span class="op">=</span> CS(Q1, p_u) <span class="op">+</span> CS(Q2, p_u)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"consumer surplus: discrimination </span><span class="sc">{</span>cs_d<span class="sc">:.2f}</span><span class="ss">, one price </span><span class="sc">{</span>cs_u<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total welfare:    discrimination </span><span class="sc">{</span>cs_d <span class="op">-</span> res<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss">, one price </span><span class="sc">{</span>cs_u <span class="op">-</span> uni<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total output:     discrimination </span><span class="sc">{</span>Q1(p1_d) <span class="op">+</span> Q2(p2_d)<span class="sc">:.1f}</span><span class="ss">, one price </span><span class="sc">{</span>Q1(p_u) <span class="op">+</span> Q2(p_u)<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Which one lasts? Simulate the stock year by year from different starting points, with the harvest capped at what is there.</p>
+<div id="dd909978" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.876648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.876453Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.095473Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.094000Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stock_path(x0, h, years<span class="op">=</span><span class="dv">60</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> [x0]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(years):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        x.append(<span class="bu">max</span>(x[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> G(x[<span class="op">-</span><span class="dv">1</span>]) <span class="op">-</span> h, <span class="fl">0.0</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(x)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0, h_, lab <span class="kw">in</span> [(<span class="dv">800</span>, <span class="dv">100</span>, <span class="st">"h = 100, start 800"</span>), (<span class="dv">200</span>, <span class="dv">100</span>, <span class="st">"h = 100, start 200"</span>),</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                    (<span class="dv">800</span>, <span class="dv">125</span>, <span class="st">"h = 125 (MSY), start 800"</span>), (<span class="dv">800</span>, <span class="dv">130</span>, <span class="st">"h = 130, start 800"</span>)]:</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> stock_path(x0, h_)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    ax.plot(path, label<span class="op">=</span>lab)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">: stock after 60 years = </span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"year"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"stock"</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>consumer surplus: discrimination 162.58, one price 170.76
-total welfare:    discrimination 245.95, one price 249.48
-total output:     discrimination 53.3, one price 50.1</code></pre>
-</div>
-</div>
-<p>Group 2 gains, group 1 loses, and the effect on total welfare depends on the demand curves; a known result is that discrimination can raise total welfare only if it raises total output. Here output does rise, but not by enough: total welfare still falls a little. Rising output is necessary, not sufficient, and computing both regimes is how you find out for a given market.</p>
-</section>
-<section id="two-part-tariffs" class="level2">
-<h2 class="anchored" data-anchor-id="two-part-tariffs">4. Two-part tariffs</h2>
-<p>Gyms, phone plans, and warehouse clubs charge an <strong>entry fee</strong> plus a <strong>price per unit</strong>. If all customers are identical, with demand <span class="math inline">\(q(p)\)</span>, the best two-part tariff sets the unit price at marginal cost (so the customer buys the efficient amount) and takes the whole consumer surplus as the fee. With two kinds of customers and one tariff for all, the fee is limited by the low-demand customers, and the best unit price is <em>above</em> marginal cost.</p>
-<p>Example: 50 high-demand customers with <span class="math inline">\(q = 24 - 2p\)</span>, 50 low-demand customers with <span class="math inline">\(q = 12 - 2p\)</span>, and marginal cost 1. The fee is set so the low types just want to join: their consumer surplus at price <span class="math inline">\(p\)</span>, <span class="math inline">\((12 - 2p)^2/4\)</span>.</p>
-<div id="ba66ba91" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.900838Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.900678Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:04.906026Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:04.904882Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="fl">1.0</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cs_low <span class="op">=</span> <span class="kw">lambda</span> p: (<span class="dv">12</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> p) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">4</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tariff_profit(p):</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    fee <span class="op">=</span> cs_low(p)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">50</span> <span class="op">*</span> (p <span class="op">-</span> c) <span class="op">*</span> (<span class="dv">24</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> p) <span class="op">+</span> <span class="dv">50</span> <span class="op">*</span> (p <span class="op">-</span> c) <span class="op">*</span> (<span class="dv">12</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> p) <span class="op">+</span> <span class="dv">100</span> <span class="op">*</span> fee</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> p: <span class="op">-</span>tariff_profit(p), bounds<span class="op">=</span>(c, <span class="dv">6</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best unit price </span><span class="sc">{</span>res<span class="sc">.</span>x<span class="sc">:.3f}</span><span class="ss"> (marginal cost </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">), fee </span><span class="sc">{</span>cs_low(res.x)<span class="sc">:.3f}</span><span class="ss">, profit </span><span class="sc">{</span><span class="op">-</span>res<span class="sc">.</span>fun<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"with price = marginal cost: fee </span><span class="sc">{</span>cs_low(c)<span class="sc">:.2f}</span><span class="ss">, profit </span><span class="sc">{</span>tariff_profit(c)<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>best unit price 4.000 (marginal cost 1.0), fee 4.000, profit 3400.0
-with price = marginal cost: fee 25.00, profit 2500.0</code></pre>
-</div>
-</div>
-<p>Raising the unit price above cost loses a little on the low types’ fee but earns a margin on the high types’ extra units. Another option is to set the fee so only the high types join; comparing those strategies is a question in this week’s problem set.</p>
-</section>
-<section id="bundling-by-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="bundling-by-simulation">5. Bundling, by simulation</h2>
-<p>Cable packages and software suites sell goods together. Why? Simulate 20,000 consumers whose values for two goods are independent draws between 0 and 1 (marginal cost zero). Selling separately, the best price for each good is found by a grid search (Week 3), because profit, <code>price × share who buy</code>, is a step function in a simulation. Selling only the bundle, search over the bundle price.</p>
-<div id="1b734471" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:12:04.907919Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:12:04.907602Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:12:05.057500Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:12:05.056126Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">11</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">20_000</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>v1, v2 <span class="op">=</span> rng.uniform(size<span class="op">=</span>n), rng.uniform(size<span class="op">=</span>n)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">801</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>sep <span class="op">=</span> np.array([p <span class="op">*</span> np.mean(v1 <span class="op">&gt;=</span> p) <span class="cf">for</span> p <span class="kw">in</span> grid[grid <span class="op">&lt;=</span> <span class="dv">1</span>]])</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>bun <span class="op">=</span> np.array([p <span class="op">*</span> np.mean(v1 <span class="op">+</span> v2 <span class="op">&gt;=</span> p) <span class="cf">for</span> p <span class="kw">in</span> grid])</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>p_sep <span class="op">=</span> grid[grid <span class="op">&lt;=</span> <span class="dv">1</span>][sep.argmax()]<span class="op">;</span> p_bun <span class="op">=</span> grid[bun.argmax()]</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"separately: price </span><span class="sc">{</span>p_sep<span class="sc">:.3f}</span><span class="ss"> for each good, profit per consumer </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> sep<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"bundle:     price </span><span class="sc">{</span>p_bun<span class="sc">:.3f}</span><span class="ss">, profit per consumer </span><span class="sc">{</span>bun<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>))</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> rng.choice(n, <span class="dv">2000</span>, replace<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>buys <span class="op">=</span> (v1 <span class="op">+</span> v2 <span class="op">&gt;=</span> p_bun)[idx]</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>ax.scatter(v1[idx][buys], v2[idx][buys], s<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"buys the bundle"</span>)<span class="op">;</span> ax.scatter(v1[idx][<span class="op">~</span>buys], v2[idx][<span class="op">~</span>buys], s<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"doesn't"</span>)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"value of good 1"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"value of good 2"</span>)<span class="op">;</span> ax.legend(loc<span class="op">=</span><span class="st">"upper right"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>separately: price 0.505 for each good, profit per consumer 0.4943
-bundle:     price 0.787, profit per consumer 0.5415</code></pre>
+<pre><code>h = 100, start 800: stock after 60 years = 723.6
+h = 100, start 200: stock after 60 years = 0.0
+h = 125 (MSY), start 800: stock after 60 years = 529.0
+h = 130, start 800: stock after 60 years = 0.0</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week11_files/figure-html/cell-9-output-2.png" width="405" height="399" class="figure-img"></p>
+<p><img src="week11_files/figure-html/cell-5-output-2.png" width="559" height="362" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Bundling earns more because the <em>sum</em> of two independent values is less spread out than either value alone (the law of large numbers in miniature, Week 8): the seller can set a price that captures more of the typical buyer’s value. When values are negatively correlated (people who love one good care little for the other), the effect is stronger.</p>
+<p>The upper steady state (723.6) is <strong>stable</strong>: start nearby and the stock returns to it. The lower one (276.4) is a <strong>tipping point</strong>: start below it and the stock keeps falling until it is gone, because the harvest exceeds growth at every stock level below the threshold. A harvest at the MSY is on a knife edge (the stock drifts slowly toward 500 and any bad year sends it lower), and a harvest of 130, only 4% above the MSY, eventually drives the stock to zero, even though it looks fine for many years. That delay is the danger of managing by this year’s catch.</p>
+</section>
+<section id="open-access-versus-a-sole-owner" class="level2">
+<h2 class="anchored" data-anchor-id="open-access-versus-a-sole-owner">3. Open access versus a sole owner</h2>
+<p>So far the harvest was given. Now let the harvest come from fishing effort. Let <span class="math inline">\(E\)</span> be the number of boat-days and <span class="math inline">\(q\)</span> the <strong>catchability</strong>: each boat-day takes the fraction <span class="math inline">\(q\)</span> of the stock, so the harvest is <span class="math inline">\(h = qEx\)</span>. Fish sell at price <span class="math inline">\(p\)</span>, and a boat-day costs <span class="math inline">\(c\)</span>. In a steady state harvest equals growth, <span class="math inline">\(qEx = G(x)\)</span>, which for logistic growth gives the steady-state stock and yield for each level of effort:</p>
+<p><span class="math display">\[x(E) = K\left(1 - \frac{qE}{r}\right), \qquad h(E) = qE\,x(E), \qquad \pi(E) = p\,h(E) - cE.\]</span></p>
+<p>More effort means a smaller stock, and yield first rises and then falls. Now compare two ways the fishery can be run.</p>
+<ul>
+<li>A <strong>sole owner</strong> (or a perfectly managed fishery) picks the effort that maximizes steady-state profit.</li>
+<li>With <strong>open access</strong> anyone can fish, so boats enter while profit is positive and leave while it is negative. Effort settles where profit is zero.</li>
+</ul>
+<div id="969c4c4a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.097734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.097473Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.103993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.102747Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>q, p, c <span class="op">=</span> <span class="fl">0.0005</span>, <span class="fl">40.0</span>, <span class="fl">8.0</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>x_ss <span class="op">=</span> <span class="kw">lambda</span> E: K <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> q <span class="op">*</span> E <span class="op">/</span> r)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>yield_ <span class="op">=</span> <span class="kw">lambda</span> E: q <span class="op">*</span> E <span class="op">*</span> x_ss(E)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>profit <span class="op">=</span> <span class="kw">lambda</span> E: p <span class="op">*</span> yield_(E) <span class="op">-</span> c <span class="op">*</span> E</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>E_max <span class="op">=</span> r <span class="op">/</span> q                                   <span class="co"># effort at which the stock is driven to zero</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> E: <span class="op">-</span>profit(E), bounds<span class="op">=</span>(<span class="dv">0</span>, E_max), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>E_so <span class="op">=</span> res.x                                    <span class="co"># sole owner</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>E_oa <span class="op">=</span> brentq(profit, E_so, E_max)              <span class="co"># open access: zero profit, on the high-effort side</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">''</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'effort'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'stock'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'harvest'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'profit'</span><span class="sc">:&gt;8}</span><span class="ss">"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'sole owner'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>E_so<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>x_ss(E_so)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>yield_(E_so)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(E_so)<span class="sc">:8.1f}</span><span class="ss">"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'open access'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>E_oa<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>x_ss(E_oa)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>yield_(E_oa)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(E_oa)<span class="sc">:8.1f}</span><span class="ss">"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'MSY'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>r <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> q)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>K <span class="op">/</span> <span class="dv">2</span><span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>r <span class="op">*</span> K <span class="op">/</span> <span class="dv">4</span><span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(r <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> q))<span class="sc">:8.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 effort    stock  harvest   profit
+    sole owner    300.0    700.0    105.0   1800.0
+   open access    600.0    400.0    120.0      0.0
+           MSY    500.0    500.0    125.0   1000.0</code></pre>
+</div>
+</div>
+<p>Open access uses <strong>twice</strong> the effort of the sole owner (this is a property of the logistic model with constant costs) and earns nothing: the profit has been competed away, which is called <strong>rent dissipation</strong>. The sole owner leaves a bigger stock (700 against 400), catches fewer fish (105 against 120), and earns the profit of 1,800 a year with half the effort. Notice also that the profit-maximizing stock (700) is <em>above</em> the stock that gives the MSY (500): fishing at the MSY wastes effort for the last bit of catch. Plot the revenue and cost curves to see where each outcome sits.</p>
+<div id="281dd215" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.106670Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.106421Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.256787Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.255416Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Es <span class="op">=</span> np.linspace(<span class="dv">0</span>, E_max, <span class="dv">300</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.plot(Es, p <span class="op">*</span> yield_(Es), label<span class="op">=</span><span class="st">"revenue $p</span><span class="ch">\\</span><span class="st">,h(E)$"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax.plot(Es, c <span class="op">*</span> Es, label<span class="op">=</span><span class="st">"cost $cE$"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(E_so, color<span class="op">=</span><span class="st">"C2"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"sole owner"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax.axvline(E_oa, color<span class="op">=</span><span class="st">"C3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"open access"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"effort $E$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"dollars per year"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week11_files/figure-html/cell-7-output-1.png" width="567" height="362" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Open access sits where revenue meets cost. The sole owner sits where the gap between them is largest. What happens if the fish price doubles (a new export market) and nobody controls entry?</p>
+<div id="4b9e5623" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.259010Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.258803Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.263976Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.262923Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p_ <span class="kw">in</span> [<span class="dv">40</span>, <span class="dv">80</span>]:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    prof <span class="op">=</span> <span class="kw">lambda</span> E: p_ <span class="op">*</span> yield_(E) <span class="op">-</span> c <span class="op">*</span> E</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    E_s <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> E: <span class="op">-</span>prof(E), bounds<span class="op">=</span>(<span class="dv">0</span>, E_max), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    E_o <span class="op">=</span> brentq(prof, E_s, E_max <span class="op">-</span> <span class="fl">1e-9</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"price </span><span class="sc">{</span>p_<span class="sc">}</span><span class="ss">: open-access stock </span><span class="sc">{</span>x_ss(E_o)<span class="sc">:6.1f}</span><span class="ss"> (= c/(p q) = </span><span class="sc">{</span>c <span class="op">/</span> (p_ <span class="op">*</span> q)<span class="sc">:.1f}</span><span class="ss">), sole-owner stock </span><span class="sc">{</span>x_ss(E_s)<span class="sc">:6.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>price 40: open-access stock  400.0 (= c/(p q) = 400.0), sole-owner stock  700.0
+price 80: open-access stock  200.0 (= c/(p q) = 200.0), sole-owner stock  600.0</code></pre>
+</div>
+</div>
+<p>With open access the steady-state stock is <span class="math inline">\(c/(pq)\)</span>, which depends on the <em>cost</em> of a boat-day and the price, and not on how fast the fish grow: a higher price pulls in more boats and cuts the stock in half. The sole owner keeps the stock higher when the price rises. This is why the same species can be healthy under a managed fishery and depleted without one, and why policies such as a limited number of licenses, a tax on effort, or a catch quota that equals the sole owner’s harvest are compared in the policy literature. (Next week’s commons dilemma shows the same logic with two players.)</p>
+</section>
+<section id="a-quota-when-growth-is-random" class="level2">
+<h2 class="anchored" data-anchor-id="a-quota-when-growth-is-random">4. ◇ A quota when growth is random</h2>
+<p><em>This section is optional (◇).</em> Real fish stocks do not grow by exactly <span class="math inline">\(G(x)\)</span> every year. Multiply the growth by a random factor <span class="math inline">\(e^{\varepsilon}\)</span> with <span class="math inline">\(\varepsilon \sim N(0, 0.2^2)\)</span> (Week 8), and compare three rules over 60 years starting from 700 tonnes, using 5,000 simulated fisheries each: a fixed quota of 100 (below the MSY), a fixed quota of 125 (the MSY), and a proportional rule that takes 25% of the stock each year. A fishery has collapsed if the stock falls below one tonne.</p>
+<div id="c0638b61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.265928Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.265739Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.296159Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.294636Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_fishery(rule, n<span class="op">=</span><span class="dv">5000</span>, years<span class="op">=</span><span class="dv">60</span>, x0<span class="op">=</span><span class="fl">700.0</span>, sd<span class="op">=</span><span class="fl">0.2</span>, seed<span class="op">=</span><span class="dv">11</span>):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    x, total <span class="op">=</span> np.full(n, x0), np.zeros(n)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(years):</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        grown <span class="op">=</span> x <span class="op">+</span> G(x) <span class="op">*</span> np.exp(rng.normal(<span class="dv">0</span>, sd, n))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> np.minimum(rule(grown), grown)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> h</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.where(grown <span class="op">-</span> h <span class="op">&lt;</span> <span class="dv">1</span>, <span class="fl">0.0</span>, grown <span class="op">-</span> h)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x <span class="op">==</span> <span class="dv">0</span>).mean(), total.mean()</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>rules <span class="op">=</span> {<span class="st">"quota 100"</span>: <span class="kw">lambda</span> s: np.full_like(s, <span class="fl">100.0</span>),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>         <span class="st">"quota 125 (MSY)"</span>: <span class="kw">lambda</span> s: np.full_like(s, <span class="fl">125.0</span>),</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>         <span class="st">"25</span><span class="sc">% o</span><span class="st">f stock"</span>: <span class="kw">lambda</span> s: <span class="fl">0.25</span> <span class="op">*</span> s}</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, rule <span class="kw">in</span> rules.items():</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    collapsed, total <span class="op">=</span> simulate_fishery(rule)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&gt;16}</span><span class="ss">: share of fisheries collapsed </span><span class="sc">{</span>collapsed<span class="sc">:6.1%}</span><span class="ss">, mean total catch </span><span class="sc">{</span>total<span class="sc">:8.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       quota 100: share of fisheries collapsed   0.0%, mean total catch     6000
+ quota 125 (MSY): share of fisheries collapsed  10.7%, mean total catch     7332
+    25% of stock: share of fisheries collapsed   0.0%, mean total catch     7343</code></pre>
+</div>
+</div>
+<p>A quota at the MSY, which is optimal in a world without randomness, collapses about one fishery in ten, because a bad year pushes the stock below the level where the fixed quota exceeds growth. The proportional rule never collapses here (it takes less when the stock is low) and catches more in total than the safe fixed quota. A fixed number is the dangerous kind of rule when the stock is uncertain, which is one reason managers use rules that move with the stock.</p>
+</section>
+<section id="a-forest-the-best-age-to-cut" class="level2">
+<h2 class="anchored" data-anchor-id="a-forest-the-best-age-to-cut">5. A forest: the best age to cut</h2>
+<p>A forest is also a renewable resource, but it is managed in stands that are planted, grown, and cut. The owner chooses the <strong>rotation age</strong> <span class="math inline">\(T\)</span>. The timber volume of a stand at age <span class="math inline">\(T\)</span> follows an S-shaped curve (slow at first, fast in the middle, slow when mature), and here we use</p>
+<p><span class="math display">\[V(T) = V_{\max}\,(1 - e^{-bT})^3 \quad \text{(cubic meters per hectare)}.\]</span></p>
+<p>Timber sells for a net price <span class="math inline">\(p\)</span> per cubic meter (after harvest cost), planting costs <span class="math inline">\(c\)</span> per hectare, and the interest rate is <span class="math inline">\(r\)</span>. Start with a single rotation: plant now at cost <span class="math inline">\(c\)</span>, cut at age <span class="math inline">\(T\)</span>. The owner chooses <span class="math inline">\(T\)</span> to maximize the present value</p>
+<p><span class="math display">\[PV(T) = e^{-rT}\,p\,V(T) - c.\]</span></p>
+<p>Cutting earlier brings the revenue sooner (more discounting), cutting later means more wood; the optimum balances them.</p>
+<div id="ecb55f85" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.298461Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.298197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.558426Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.556896Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Vmax, b <span class="op">=</span> <span class="fl">600.0</span>, <span class="fl">0.06</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> <span class="kw">lambda</span> T: Vmax <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>b <span class="op">*</span> T)) <span class="op">**</span> <span class="dv">3</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>p_t, c_t, rate <span class="op">=</span> <span class="fl">30.0</span>, <span class="fl">1500.0</span>, <span class="fl">0.05</span>            <span class="co"># net timber price, planting cost, interest rate</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>PV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate: np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>PV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>T_star <span class="op">=</span> res.x</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best age to cut: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss"> years, volume </span><span class="sc">{</span>V(T_star)<span class="sc">:.1f}</span><span class="ss"> m3/ha, present value </span><span class="sc">{</span>PV(T_star)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">300</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.6</span>))</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(Ts, V(Ts))<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"volume (m$^3$/ha)"</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(Ts, PV(Ts))<span class="op">;</span> ax[<span class="dv">1</span>].axvline(T_star, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"present value ($/ha)"</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>best age to cut: 25.43 years, volume 287.6 m3/ha, present value 918.8</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week11_files/figure-html/cell-10-output-2.png" width="819" height="335" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The first-order condition has a clean economic meaning. Setting the derivative to zero gives <span class="math inline">\(\dfrac{V'(T)}{V(T)} = r\)</span>: <strong>cut when the stand’s value is growing at exactly the interest rate</strong>, because after that point the money would earn more in the bank than in the trees. Check it numerically with a central difference:</p>
+<div id="87d3b0f3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.561357Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.561071Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.567920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.566473Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>h_ <span class="op">=</span> <span class="fl">1e-5</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>growth_rate <span class="op">=</span> (V(T_star <span class="op">+</span> h_) <span class="op">-</span> V(T_star <span class="op">-</span> h_)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h_) <span class="op">/</span> V(T_star)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"growth rate of volume at the optimum: </span><span class="sc">{</span>growth_rate<span class="sc">:.5f}</span><span class="ss">, interest rate: </span><span class="sc">{</span>rate<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the age that maximizes the mean annual increment V(T)/T (the 'sustainable yield' age)</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>T_mai <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>V(T) <span class="op">/</span> T, bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"age that maximizes volume per year (V/T): </span><span class="sc">{</span>T_mai<span class="sc">:.2f}</span><span class="ss">; profit-maximizing age: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>growth rate of volume at the optimum: 0.05000, interest rate: 0.05
+age that maximizes volume per year (V/T): 31.73; profit-maximizing age: 25.43</code></pre>
+</div>
+</div>
+<p>A forester who maximized wood per year would cut at the age of maximum mean annual increment (31.7 years), the forest analog of the MSY. The owner who cares about money cuts earlier (25.4 years) because waiting is costly. How does the best age depend on the interest rate?</p>
+<div id="79b3b50e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.570245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.570068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.576453Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.574990Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'rate'</span><span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'best age'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'PV'</span><span class="sc">:&gt;9}</span><span class="ss">"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rate_ <span class="kw">in</span> [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.07</span>]:</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    pv_ <span class="op">=</span> <span class="kw">lambda</span> T: np.exp(<span class="op">-</span>rate_ <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    T_ <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>pv_(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">300</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>rate_<span class="sc">:&gt;6.2f}</span><span class="ss"> </span><span class="sc">{</span>T_<span class="sc">:&gt;9.2f}</span><span class="ss"> </span><span class="sc">{</span>pv_(T_)<span class="sc">:&gt;9.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  rate  best age        PV
+  0.01     49.07    7869.2
+  0.02     38.38    4590.7
+  0.03     32.43    2784.3
+  0.05     25.43     918.8
+  0.07     21.22      21.6</code></pre>
+</div>
+</div>
+<p>A higher interest rate shortens the rotation and lowers the value of the stand, and at a high enough rate the present value is negative: the stand is not worth planting at all. Low discount rates, which characterize public forests and long-lived owners, favor long rotations and older, larger trees. This is the same discounting logic as last week, applied to a stock that grows.</p>
+</section>
+<section id="repeating-the-rotation-faustmann" class="level2">
+<h2 class="anchored" data-anchor-id="repeating-the-rotation-faustmann">6. ◇ Repeating the rotation (Faustmann)</h2>
+<p><em>This section is optional (◇).</em> A forest owner does not plant just once: after cutting, the land can be replanted, and so on forever. The value of the bare land is the present value of an infinite sequence of identical rotations, the <strong>land expectation value</strong></p>
+<p><span class="math display">\[LEV(T) = \frac{e^{-rT}\,p\,V(T) - c}{1 - e^{-rT}},\]</span></p>
+<p>and the owner (Faustmann, 1849) chooses <span class="math inline">\(T\)</span> to maximize it. The next rotation makes waiting more costly, because it delays the whole sequence, so the best age is <em>shorter</em> than for a single rotation.</p>
+<div id="c897915e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.579313Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.578987Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.587109Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.584862Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>LEV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate: (np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>rate <span class="op">*</span> T))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>LEV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Faustmann rotation: </span><span class="sc">{</span>res<span class="sc">.</span>x<span class="sc">:.2f}</span><span class="ss"> years (single rotation: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">), land value </span><span class="sc">{</span>LEV(res.x)<span class="sc">:,.0f}</span><span class="ss"> $/ha"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Faustmann rotation: 23.44 years (single rotation: 25.43), land value 1,303 $/ha</code></pre>
+</div>
+</div>
+<p>The land is worth more than a single rotation’s value (here about 1,300 against 919) because it can be used again and again; a land owner who ignores the future rotations cuts too late. The condition now includes an interest charge on the land itself: the stand should be cut when the value of its growth equals the interest on the timber <em>and on the land</em>.</p>
 </section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">6. Working with an AI assistant</h2>
-<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to price with market power:</p>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">7. Working with an AI assistant</h2>
+<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example:</p>
 <blockquote class="blockquote">
-<p>A seller faces demand Q = 300 p^-1.8 in market 1 and Q = 900 p^-3 in market 2 with marginal cost 2. Write Python to find the profit-maximizing price in each market and the best single price, and compute consumer surplus in each case.</p>
+<p>A lake’s fish stock has logistic growth with r = 0.3 and K = 5,000 tonnes. Write Python that finds the maximum sustainable yield, the two steady states for a harvest of 300, and simulates the stock for 50 years from 4,000 tonnes with a harvest of 400. Then find the profit-maximizing and open-access effort when the price is 20, a boat-day costs 15, and the catchability is 0.0001.</p>
 </blockquote>
 <p>Before you trust what comes back, check:</p>
 <ul>
-<li>Do the prices satisfy the Lerner rule <span class="math inline">\((p - c)/p = 1/\varepsilon\)</span> for constant-elasticity demand?</li>
-<li>Is profit with two prices at least as large as with the best single price?</li>
-<li>Plot profit against price: is the answer at the highest peak, not a local one or a bound?</li>
-<li>Are the consumer-surplus integrals taken over the right range (from the price up, or from 0 to the quantity)?</li>
+<li>Is the MSY equal to <span class="math inline">\(rK/4\)</span>, at a stock of <span class="math inline">\(K/2\)</span>? At each steady state, does growth equal the harvest?</li>
+<li>In the simulation, is the stock ever allowed to go negative? Does it collapse when the harvest is above the MSY?</li>
+<li>At the open-access effort, is profit zero? At the sole owner’s effort, is the profit larger than at any nearby effort (and is the open-access effort about twice as large)?</li>
+<li>For a rotation problem, is the interest rate in the units of the age (per year, with age in years)? At the optimum, does the growth rate of volume equal the interest rate?</li>
 </ul>
-<p>Common slips: profit functions with kinks where a group stops buying (the optimizer can stop at the wrong peak, as in Lab 11), surplus integrals with the limits reversed, and prices below marginal cost when the search bounds are wrong.</p>
+<p>Common slips: letting the harvest exceed the stock, bracketing the open-access root so that the solver returns zero effort (profit is also zero there) or the sole owner’s effort instead of the high-effort root, and confusing the stock that gives the MSY with the stock that maximizes profit.</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">7. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 11</strong>. It appears in the <code>lab11</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
+</section>
+<section id="capstone-corner" class="level2">
+<h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
+<p>A project on a renewable resource (a fishery, a forest, a water source that recharges) needs a growth rule you can defend with data or a cited source, a price and a cost per unit of effort, and a comparison of open access with the managed outcome. For your check, confirm that harvest equals growth at every steady state your code reports, and that the closed form for the logistic case reproduces your numerical answer.</p>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 12:</strong> Oligopoly and game theory.</p>
+<p><strong>Week 12:</strong> Cournot and game theory. When two firms share a market (or two fishing fleets share a stock), each one’s best choice depends on what the other does. The open-access result you saw this week reappears as the commons dilemma.</p>
 <p>Before class:</p>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/scalar_dynam.html">FC 26. Dynamics in One Dimension</a> (fixed points and stability, which is what best-response dynamics are).</li>
+<li>No QuantEcon chapter this week: the notebook is the reading. Review the best-response idea from your Week 6 consumer and firm problems (<code>minimize_scalar</code> over one variable, holding the other fixed).</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 11 is pushed by 11:50:59 am Thursday. Problem Set 11 is due Monday of Week 12 at 11:59:59 pm. Exact dates are in Canvas.</p>
 

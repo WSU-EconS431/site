@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 10: Producer theory, competitive markets, and welfare – ECONS 431 Computational Economics</title>
+<title>Week 10: Present value and cake eating – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -221,16 +221,15 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#from-production-to-cost" id="toc-from-production-to-cost" class="nav-link" data-scroll-target="#from-production-to-cost">1. From production to cost</a></li>
-  <li><a href="#short-run-cost-curves" id="toc-short-run-cost-curves" class="nav-link" data-scroll-target="#short-run-cost-curves">2. Short-run cost curves</a></li>
-  <li><a href="#a-competitive-firms-supply-curve" id="toc-a-competitive-firms-supply-curve" class="nav-link" data-scroll-target="#a-competitive-firms-supply-curve">3. A competitive firm’s supply curve</a></li>
-  <li><a href="#a-competitive-market-in-the-short-run" id="toc-a-competitive-market-in-the-short-run" class="nav-link" data-scroll-target="#a-competitive-market-in-the-short-run">4. A competitive market in the short run</a></li>
-  <li><a href="#the-long-run-free-entry" id="toc-the-long-run-free-entry" class="nav-link" data-scroll-target="#the-long-run-free-entry">5. The long run: free entry</a></li>
-  <li><a href="#who-bears-a-tax-elasticities-decide" id="toc-who-bears-a-tax-elasticities-decide" class="nav-link" data-scroll-target="#who-bears-a-tax-elasticities-decide">6. Who bears a tax? Elasticities decide</a></li>
-  <li><a href="#welfare-and-a-price-ceiling" id="toc-welfare-and-a-price-ceiling" class="nav-link" data-scroll-target="#welfare-and-a-price-ceiling">7. Welfare and a price ceiling</a></li>
-  <li><a href="#a-first-regression-and-why-it-fails-for-a-market" id="toc-a-first-regression-and-why-it-fails-for-a-market" class="nav-link" data-scroll-target="#a-first-regression-and-why-it-fails-for-a-market">8. A first regression, and why it fails for a market</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">9. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">10. In-class lab</a></li>
+  <li><a href="#present-value-and-discounting" id="toc-present-value-and-discounting" class="nav-link" data-scroll-target="#present-value-and-discounting">1. Present value and discounting</a></li>
+  <li><a href="#loans-the-payment-that-makes-the-present-value-work" id="toc-loans-the-payment-that-makes-the-present-value-work" class="nav-link" data-scroll-target="#loans-the-payment-that-makes-the-present-value-work">2. Loans: the payment that makes the present value work</a></li>
+  <li><a href="#investing-net-present-value-and-the-internal-rate-of-return" id="toc-investing-net-present-value-and-the-internal-rate-of-return" class="nav-link" data-scroll-target="#investing-net-present-value-and-the-internal-rate-of-return">3. Investing: net present value and the internal rate of return</a></li>
+  <li><a href="#a-two-period-choice-saving-and-borrowing" id="toc-a-two-period-choice-saving-and-borrowing" class="nav-link" data-scroll-target="#a-two-period-choice-saving-and-borrowing">4. A two-period choice: saving and borrowing</a></li>
+  <li><a href="#cake-eating-using-up-a-stock-over-time" id="toc-cake-eating-using-up-a-stock-over-time" class="nav-link" data-scroll-target="#cake-eating-using-up-a-stock-over-time">5. Cake eating: using up a stock over time</a></li>
+  <li><a href="#longer-horizons-and-the-infinite-horizon-cake" id="toc-longer-horizons-and-the-infinite-horizon-cake" class="nav-link" data-scroll-target="#longer-horizons-and-the-infinite-horizon-cake">6. ◇ Longer horizons, and the infinite-horizon cake</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
 </nav>
@@ -240,7 +239,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 10: Producer theory, competitive markets, and welfare</h1>
+<h1 class="title">Week 10: Present value and cake eating</h1>
 </div>
 
 
@@ -261,345 +260,348 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/intro_supply_demand.html">FC 16. Introduction to Supply and Demand</a> (producer surplus and welfare) and the first example in <a href="https://intro.quantecon.org/lp_intro.html">FC 45. Linear Programming</a> (a firm’s production plan).</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/pv.html">FC 19. Present Values</a> (discounting and the formulas for annuities and perpetuities).</li>
+<li>Read <em>Intermediate Quantitative Economics with Python</em>: <a href="https://python.quantecon.org/os.html">Optimal Savings I: Cake Eating</a>. Read the set-up and the closed-form solution; you can skim the numerical sections, because this notebook builds a simpler version.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 10</strong> (<code>lab10</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 10</strong> (costs, a firm’s supply, a market with many firms, the long run, and a price ceiling) is in the <code>probset10</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Problem Set 10</strong> (loans and investments, a two-period choice, and a cake-eating problem) is in the <code>probset10</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li>Spring break (March 15–19) comes just before this week, so Week 10 starts on March 22.</li>
+<li><strong>Droppable parts.</strong> Anything marked ◇ is optional practice. The unmarked core earns full credit, and nothing in Week 11 or later depends on a ◇ part.</li>
 </ul>
-<p>Last week built demand from consumers. This week builds supply from firms: a production function gives a cost function, the cost function gives a supply curve, and many firms add up to market supply. Put the two sides together and you have a competitive market whose equilibrium, long-run adjustment, and welfare you can compute for cost and demand curves that have no tidy formula.</p>
+<p>Almost every interesting economic decision trades something now for something later: borrowing to buy a house, going to college, saving for retirement, or deciding how fast to draw down a stock that cannot be replaced. To compare money at different dates you need a <strong>discount rate</strong>, and to choose well over time you need a model of how a decision today changes what is possible tomorrow. This week builds both. You compute present values and loan payments, solve a two-period consumer choice, and then solve <strong>cake eating</strong>, the simplest problem of using up a stock over time, by a method (backward induction) that Week 13 reuses for much harder problems.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
-<li>find the cheapest way to produce a given output (cost minimization) with <code>minimize_scalar</code></li>
-<li>compute total, average, and marginal cost curves and find the bottom of the average cost curve</li>
-<li>derive a competitive firm’s supply curve by maximizing profit at each price</li>
-<li>solve for a short-run market equilibrium with many firms, and for the long-run number of firms with free entry</li>
-<li>show numerically why the less elastic side of a market bears more of a tax</li>
-<li>measure the deadweight loss of a price ceiling with <code>quad</code></li>
+<li>compute a present value, a loan payment, and an internal rate of return, and say what each means</li>
+<li>solve a two-period saving problem with <code>minimize_scalar</code> and check it against the Euler equation</li>
+<li>solve a finite-horizon cake-eating problem by backward induction on a grid, and check it against a closed form</li>
+<li>explain why the discount factor makes consumption fall over time, and what changes when the horizon grows</li>
+<li>◇ solve the infinite-horizon cake problem with CRRA utility and recognize its constant-fraction rule</li>
 </ul>
-<div id="f35df513" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:52.548537Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:52.548284Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.230219Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.228742Z&quot;}}" data-execution_count="1">
+<div id="1c997de0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:00.218547Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:00.218321Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.067381Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.065799Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="from-production-to-cost" class="level2">
-<h2 class="anchored" data-anchor-id="from-production-to-cost">1. From production to cost</h2>
-<p>A firm makes output <span class="math inline">\(q\)</span> from labor <span class="math inline">\(L\)</span> and capital <span class="math inline">\(K\)</span> with the Cobb–Douglas production function <span class="math inline">\(q = f(L, K) = L^{\alpha} K^{\beta}\)</span>, and pays a wage <span class="math inline">\(w\)</span> and a rental rate <span class="math inline">\(r\)</span>. The <strong>cost function</strong> <span class="math inline">\(C(q)\)</span> is the cheapest way to make <span class="math inline">\(q\)</span>:</p>
-<p><span class="math display">\[C(q) = \min_{L, K}\; wL + rK \quad \text{subject to} \quad L^{\alpha} K^{\beta} = q\]</span></p>
-<p>As with the budget last week, the constraint removes one unknown: for any <span class="math inline">\(L\)</span>, the capital needed is <span class="math inline">\(K = (q / L^{\alpha})^{1/\beta}\)</span>. So cost minimization is a one-variable problem in <span class="math inline">\(L\)</span>.</p>
-<div id="ccb80481" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.232443Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.232089Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.237566Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.236265Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>alpha, beta <span class="op">=</span> <span class="fl">0.6</span>, <span class="fl">0.4</span>          <span class="co"># constant returns to scale: alpha + beta = 1</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>w, r <span class="op">=</span> <span class="fl">10.0</span>, <span class="fl">20.0</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cost_min(q):</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Cheapest (L, K, cost) to produce q."""</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    K_of <span class="op">=</span> <span class="kw">lambda</span> L: (q <span class="op">/</span> L <span class="op">**</span> alpha) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> beta)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> L: w <span class="op">*</span> L <span class="op">+</span> r <span class="op">*</span> K_of(L), bounds<span class="op">=</span>(<span class="fl">1e-6</span>, <span class="dv">100</span> <span class="op">*</span> q),</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                          method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> res.x</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> L, K_of(L), res.fun</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>L_, K_, c_ <span class="op">=</span> cost_min(<span class="dv">50</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"to make 50: L = </span><span class="sc">{</span>L_<span class="sc">:.3f}</span><span class="ss">, K = </span><span class="sc">{</span>K_<span class="sc">:.3f}</span><span class="ss">, cost = </span><span class="sc">{</span>c_<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cost share of labor: </span><span class="sc">{</span>w <span class="op">*</span> L_ <span class="op">/</span> c_<span class="sc">:.3f}</span><span class="ss"> (alpha = </span><span class="sc">{</span>alpha<span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"marginal products per dollar: MP_L/w = </span><span class="sc">{</span>alpha <span class="op">*</span> <span class="dv">50</span> <span class="op">/</span> L_ <span class="op">/</span> w<span class="sc">:.4f}</span><span class="ss">,  MP_K/r = </span><span class="sc">{</span>beta <span class="op">*</span> <span class="dv">50</span> <span class="op">/</span> K_ <span class="op">/</span> r<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="present-value-and-discounting" class="level2">
+<h2 class="anchored" data-anchor-id="present-value-and-discounting">1. Present value and discounting</h2>
+<p>A dollar next year is worth less than a dollar today, because today’s dollar could be saved at an interest rate <span class="math inline">\(r\)</span> and grow to <span class="math inline">\(1 + r\)</span>. Turn that around: what is a promise of <span class="math inline">\(F\)</span> dollars, <span class="math inline">\(t\)</span> years from now, worth today? It is its <strong>present value</strong></p>
+<p><span class="math display">\[PV = \frac{F}{(1+r)^t}.\]</span></p>
+<p>A stream of payments <span class="math inline">\(F_0, F_1, \dots, F_T\)</span> (where <span class="math inline">\(F_t\)</span> arrives at the end of year <span class="math inline">\(t\)</span>, and <span class="math inline">\(F_0\)</span> is today) has present value <span class="math inline">\(\sum_{t=0}^{T} F_t/(1+r)^t\)</span>. The function below does this for any list of payments.</p>
+<div id="e25ea299" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.070959Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.070640Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.077373Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.075815Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pv(flows, r):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Present value of flows[t], received at the end of year t (flows[0] is today)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.arange(<span class="bu">len</span>(flows))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(np.asarray(flows) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r) <span class="op">**</span> t)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"$1,000 in 10 years at 5%: </span><span class="sc">{</span>pv([<span class="dv">0</span>]<span class="op">*</span><span class="dv">10</span> <span class="op">+</span> [<span class="dv">1000</span>], <span class="fl">0.05</span>)<span class="sc">:.2f}</span><span class="ss"> today"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Two formulas to check the function against: an annuity and a perpetuity</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>r, pay, T <span class="op">=</span> <span class="fl">0.05</span>, <span class="dv">100</span>, <span class="dv">30</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>annuity <span class="op">=</span> pay <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> (<span class="dv">1</span> <span class="op">+</span> r) <span class="op">**</span> <span class="op">-</span>T) <span class="op">/</span> r</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"annuity of $100 a year for 30 years: formula </span><span class="sc">{</span>annuity<span class="sc">:.2f}</span><span class="ss">, pv() </span><span class="sc">{</span>pv([<span class="dv">0</span>] <span class="op">+</span> [pay]<span class="op">*</span>T, r)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"perpetuity of $100 a year: formula </span><span class="sc">{</span>pay <span class="op">/</span> r<span class="sc">:.2f}</span><span class="ss">, 1,000 years of pv() </span><span class="sc">{</span>pv([<span class="dv">0</span>] <span class="op">+</span> [pay]<span class="op">*</span><span class="dv">1000</span>, r)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>to make 50: L = 77.592, K = 25.864, cost = 1293.205
-cost share of labor: 0.600 (alpha = 0.6)
-marginal products per dollar: MP_L/w = 0.0387,  MP_K/r = 0.0387</code></pre>
+<pre><code>$1,000 in 10 years at 5%: 613.91 today
+annuity of $100 a year for 30 years: formula 1537.25, pv() 1537.25
+perpetuity of $100 a year: formula 2000.00, 1,000 years of pv() 2000.00</code></pre>
 </div>
 </div>
-<p>Two checks without a formula: the cost-minimizing firm spends the share <span class="math inline">\(\alpha\)</span> of cost on labor, and the last dollar spent on each input buys the same extra output (<span class="math inline">\(MP_L/w = MP_K/r\)</span>). With constant returns to scale, doubling output doubles cost, so long-run average cost is flat:</p>
-<div id="00d3136a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.239567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.239382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.247534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.243706Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">200</span>]:</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"q = </span><span class="sc">{</span>q<span class="sc">:&gt;3}</span><span class="ss">: cost </span><span class="sc">{</span>cost_min(q)[<span class="dv">2</span>]<span class="sc">:9.3f}</span><span class="ss">, average cost </span><span class="sc">{</span>cost_min(q)[<span class="dv">2</span>] <span class="op">/</span> q<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>q =  10: cost   258.641, average cost 25.8641
-q =  50: cost  1293.205, average cost 25.8641
-q = 200: cost  5172.819, average cost 25.8641</code></pre>
-</div>
-</div>
-</section>
-<section id="short-run-cost-curves" class="level2">
-<h2 class="anchored" data-anchor-id="short-run-cost-curves">2. Short-run cost curves</h2>
-<p>In the short run the firm’s capital is fixed at <span class="math inline">\(\bar K\)</span> (its plant). Only labor varies, so to make <span class="math inline">\(q\)</span> it needs <span class="math inline">\(L = (q/\bar K^{\beta})^{1/\alpha}\)</span>, and its costs are</p>
-<ul>
-<li>variable cost <span class="math inline">\(VC(q) = wL(q)\)</span>, fixed cost <span class="math inline">\(FC = r\bar K\)</span>, total cost <span class="math inline">\(TC = VC + FC\)</span></li>
-<li>average cost <span class="math inline">\(AC = TC/q\)</span>, average variable cost <span class="math inline">\(AVC = VC/q\)</span></li>
-<li>marginal cost <span class="math inline">\(MC = dTC/dq\)</span>, computed with a central difference.</li>
-</ul>
-<div id="484fa2f6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.249618Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.249442Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.546901Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.545724Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>K_bar <span class="op">=</span> <span class="fl">10.0</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>FC <span class="op">=</span> r <span class="op">*</span> K_bar</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> VC(q):</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> w <span class="op">*</span> (q <span class="op">/</span> K_bar <span class="op">**</span> beta) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> alpha)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> MC(q, h<span class="op">=</span><span class="fl">1e-5</span>):</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (VC(q <span class="op">+</span> h) <span class="op">-</span> VC(q <span class="op">-</span> h)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>AC <span class="op">=</span> <span class="kw">lambda</span> q: (VC(q) <span class="op">+</span> FC) <span class="op">/</span> q</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>AVC <span class="op">=</span> <span class="kw">lambda</span> q: VC(q) <span class="op">/</span> q</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(AC, bounds<span class="op">=</span>(<span class="fl">0.1</span>, <span class="dv">500</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>q_eff, ac_min <span class="op">=</span> res.x, res.fun</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"average cost is lowest at q = </span><span class="sc">{</span>q_eff<span class="sc">:.3f}</span><span class="ss">, where AC = </span><span class="sc">{</span>ac_min<span class="sc">:.3f}</span><span class="ss"> and MC = </span><span class="sc">{</span>MC(q_eff)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>qs <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">40</span>, <span class="dv">200</span>)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>ax.plot(qs, AC(qs), label<span class="op">=</span><span class="st">"AC"</span>)<span class="op">;</span> ax.plot(qs, AVC(qs), label<span class="op">=</span><span class="st">"AVC"</span>)<span class="op">;</span> ax.plot(qs, MC(qs), label<span class="op">=</span><span class="st">"MC"</span>)</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>ax.plot(q_eff, ac_min, <span class="st">"ko"</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">80</span>)</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"output $q$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"dollars per unit"</span>)<span class="op">;</span> ax.set_title(<span class="st">"Short-run cost curves (capital fixed)"</span>)</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>average cost is lowest at q = 19.332, where AC = 25.864 and MC = 25.864</code></pre>
-</div>
+<p>The perpetuity formula <span class="math inline">\(PV = \text{pay}/r\)</span> is the limit of the annuity formula as the horizon grows, and the cell above confirms it. Notice how much the discount rate matters for long payment streams:</p>
+<div id="c6739841" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.080764Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.080452Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.251457Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.250292Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rates <span class="op">=</span> np.linspace(<span class="fl">0.01</span>, <span class="fl">0.12</span>, <span class="dv">100</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> [pv([<span class="dv">0</span>] <span class="op">+</span> [<span class="dv">100</span>]<span class="op">*</span><span class="dv">30</span>, r) <span class="cf">for</span> r <span class="kw">in</span> rates]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ax.plot(rates <span class="op">*</span> <span class="dv">100</span>, vals)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"discount rate (%)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"present value ($)"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Present value of $100 a year for 30 years"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week10_files/figure-html/cell-5-output-2.png" width="513" height="371" class="figure-img"></p>
+<p><img src="week10_files/figure-html/cell-4-output-1.png" width="530" height="356" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Marginal cost crosses average cost at the bottom of the AC curve: when the next unit costs less than the average, it pulls the average down, and when it costs more, it pushes the average up. Here AVC rises from zero, so the firm covers its variable cost at any positive price.</p>
+<p>Going from 2% to 8% cuts the value of the same 30 payments by more than half. This is why the choice of discount rate is the most argued-over number in long-run policy analysis (climate damages, infrastructure, and pensions all hang on it), and why a good report shows its answer at more than one rate.</p>
 </section>
-<section id="a-competitive-firms-supply-curve" class="level2">
-<h2 class="anchored" data-anchor-id="a-competitive-firms-supply-curve">3. A competitive firm’s supply curve</h2>
-<p>A competitive firm takes the price <span class="math inline">\(p\)</span> as given and chooses <span class="math inline">\(q\)</span> to maximize profit <span class="math inline">\(pq - TC(q)\)</span>. Fixed cost does not change the best <span class="math inline">\(q\)</span> in the short run (it is paid whatever the firm does), so maximize <span class="math inline">\(pq - VC(q)\)</span>. Solving at each price traces the firm’s <strong>supply curve</strong>, which should be its marginal cost curve.</p>
-<div id="7588f2fc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.549280Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.549082Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.554680Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.553174Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> q_firm(p):</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> q: <span class="op">-</span>(p <span class="op">*</span> q <span class="op">-</span> VC(q)), bounds<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1000</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.x</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]:</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> q_firm(p)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">: q = </span><span class="sc">{</span>q<span class="sc">:.4f}</span><span class="ss">, MC(q) = </span><span class="sc">{</span>MC(q)<span class="sc">:.4f}</span><span class="ss">, profit = </span><span class="sc">{</span>p <span class="op">*</span> q <span class="op">-</span> VC(q) <span class="op">-</span> FC<span class="sc">:8.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="loans-the-payment-that-makes-the-present-value-work" class="level2">
+<h2 class="anchored" data-anchor-id="loans-the-payment-that-makes-the-present-value-work">2. Loans: the payment that makes the present value work</h2>
+<p>A borrower receives a loan <span class="math inline">\(L\)</span> today and repays it with <span class="math inline">\(n\)</span> equal payments at the end of each year. The lender is willing if the present value of the payments, discounted at the loan’s interest rate, equals the amount lent: <span class="math inline">\(L = \text{pay}\cdot\frac{1-(1+r)^{-n}}{r}\)</span>. Solving for the payment gives the formula every loan calculator uses. A table of the <strong>balance</strong> shows where each payment goes: interest first, then principal.</p>
+<div id="dc814f42" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.253508Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.253306Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.259058Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.257894Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>L, r, n <span class="op">=</span> <span class="dv">15_000</span>, <span class="fl">0.07</span>, <span class="dv">4</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pay <span class="op">=</span> L <span class="op">*</span> r <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> (<span class="dv">1</span> <span class="op">+</span> r) <span class="op">**</span> <span class="op">-</span>n)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"payment on a $</span><span class="sc">{</span>L<span class="sc">:,}</span><span class="ss"> loan at </span><span class="sc">{</span>r<span class="sc">:.0%}</span><span class="ss"> for </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> years: $</span><span class="sc">{</span>pay<span class="sc">:,.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"pv of the payments at </span><span class="sc">{</span>r<span class="sc">:.0%}</span><span class="ss">: $</span><span class="sc">{</span>pv([<span class="dv">0</span>] <span class="op">+</span> [pay]<span class="op">*</span>n, r)<span class="sc">:,.2f}</span><span class="ss"> (should equal the loan)"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>balance <span class="op">=</span> L</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="st">'year'</span><span class="sc">:&gt;4}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'interest'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'principal'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'balance'</span><span class="sc">:&gt;10}</span><span class="ss">"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    interest <span class="op">=</span> r <span class="op">*</span> balance</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    principal <span class="op">=</span> pay <span class="op">-</span> interest</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    balance <span class="op">-=</span> principal</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>year<span class="sc">:&gt;4}</span><span class="ss"> </span><span class="sc">{</span>interest<span class="sc">:&gt;10,.2f}</span><span class="ss"> </span><span class="sc">{</span>principal<span class="sc">:&gt;10,.2f}</span><span class="ss"> </span><span class="sc">{</span>balance<span class="sc">:&gt;10,.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>p = 10: q = 4.6476, MC(q) = 10.0000, profit = -181.410
-p = 20: q = 13.1453, MC(q) = 20.0000, profit =  -94.837
-p = 30: q = 24.1495, MC(q) = 30.0000, profit =   89.794</code></pre>
-</div>
-</div>
-</section>
-<section id="a-competitive-market-in-the-short-run" class="level2">
-<h2 class="anchored" data-anchor-id="a-competitive-market-in-the-short-run">4. A competitive market in the short run</h2>
-<p>Fifty identical firms, each with the plant above, sell to consumers with market demand <span class="math inline">\(Q_d = 2400 - 40p\)</span>. Market supply is the sum of the firms’ supplies, <span class="math inline">\(Q_s(p) = 50\,q(p)\)</span>, and the equilibrium price makes excess demand zero (<code>brentq</code>, as in Week 6).</p>
-<div id="b8ab9609" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.557383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.557096Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.564754Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.563073Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">50</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>Q_d <span class="op">=</span> <span class="kw">lambda</span> p: <span class="dv">2400</span> <span class="op">-</span> <span class="dv">40</span> <span class="op">*</span> p</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Q_s <span class="op">=</span> <span class="kw">lambda</span> p: N <span class="op">*</span> q_firm(p)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>p_sr <span class="op">=</span> brentq(<span class="kw">lambda</span> p: Q_d(p) <span class="op">-</span> Q_s(p), <span class="fl">0.01</span>, <span class="fl">59.9</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>q_sr <span class="op">=</span> q_firm(p_sr)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>profit_sr <span class="op">=</span> p_sr <span class="op">*</span> q_sr <span class="op">-</span> VC(q_sr) <span class="op">-</span> FC</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"short run: p = </span><span class="sc">{</span>p_sr<span class="sc">:.3f}</span><span class="ss">, market Q = </span><span class="sc">{</span>Q_d(p_sr)<span class="sc">:.2f}</span><span class="ss">, each firm makes </span><span class="sc">{</span>q_sr<span class="sc">:.3f}</span><span class="ss">, profit per firm </span><span class="sc">{</span>profit_sr<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"the bottom of average cost is </span><span class="sc">{</span>ac_min<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>short run: p = 29.925, market Q = 1202.98, each firm makes 24.060, profit per firm 88.00
-the bottom of average cost is 25.864</code></pre>
-</div>
-</div>
-</section>
-<section id="the-long-run-free-entry" class="level2">
-<h2 class="anchored" data-anchor-id="the-long-run-free-entry">5. The long run: free entry</h2>
-<p>The price is above the bottom of average cost, so each firm makes a profit, and new firms with the same technology want to enter. Entry shifts supply out and lowers the price until profit is zero: in the <strong>long run</strong> the price equals minimum average cost, each firm produces at the bottom of its AC curve, and demand at that price sets how many firms there are.</p>
-<div id="8d2cd06a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.567212Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.566966Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.574712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.573163Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>p_lr <span class="op">=</span> ac_min</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>N_lr <span class="op">=</span> Q_d(p_lr) <span class="op">/</span> q_eff</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"long run: p = </span><span class="sc">{</span>p_lr<span class="sc">:.3f}</span><span class="ss">, each firm makes </span><span class="sc">{</span>q_eff<span class="sc">:.3f}</span><span class="ss">, market Q = </span><span class="sc">{</span>Q_d(p_lr)<span class="sc">:.2f}</span><span class="ss">, number of firms = </span><span class="sc">{</span>N_lr<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># check: with that many firms the market clears at minimum average cost</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>p_check <span class="op">=</span> brentq(<span class="kw">lambda</span> p: Q_d(p) <span class="op">-</span> N_lr <span class="op">*</span> q_firm(p), <span class="fl">0.01</span>, <span class="fl">59.9</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"market price with </span><span class="sc">{</span>N_lr<span class="sc">:.1f}</span><span class="ss"> firms: </span><span class="sc">{</span>p_check<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>long run: p = 25.864, each firm makes 19.332, market Q = 1365.44, number of firms = 70.6
-market price with 70.6 firms: 25.864</code></pre>
-</div>
-</div>
-<p>The number of firms comes out as a fraction; in practice it is rounded down (one more firm would make losses). The point is the direction and size of the adjustment, which in a real industry also depends on how fast plants can be built.</p>
-</section>
-<section id="who-bears-a-tax-elasticities-decide" class="level2">
-<h2 class="anchored" data-anchor-id="who-bears-a-tax-elasticities-decide">6. Who bears a tax? Elasticities decide</h2>
-<p>In Week 6 consumers bore about 40% of a tax in a market with demand elasticity 1.5 and supply elasticity 0.8. The rule of thumb is that for a small tax the share borne by buyers is</p>
-<p><span class="math display">\[\text{buyers' share} \approx \frac{\varepsilon_s}{\varepsilon_s + \lvert\varepsilon_d\rvert}\]</span></p>
-<p>so <strong>the less elastic side bears more</strong>. We can check it numerically for many elasticities with the Week 6 market, <span class="math inline">\(Q_d = A p^{-\varepsilon_d}\)</span> and <span class="math inline">\(Q_s = B (p - t)^{\varepsilon_s}\)</span>, and a small tax.</p>
-<div id="3aaed96e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.577084Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.576885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.583239Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.581530Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> buyer_share(ed, es, t<span class="op">=</span><span class="fl">0.01</span>, A<span class="op">=</span><span class="dv">100</span>, B<span class="op">=</span><span class="dv">100</span>):</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    p0 <span class="op">=</span> brentq(<span class="kw">lambda</span> p: A <span class="op">*</span> p <span class="op">**</span> <span class="op">-</span>ed <span class="op">-</span> B <span class="op">*</span> p <span class="op">**</span> es, <span class="fl">1e-3</span>, <span class="fl">1e3</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    p1 <span class="op">=</span> brentq(<span class="kw">lambda</span> p: A <span class="op">*</span> p <span class="op">**</span> <span class="op">-</span>ed <span class="op">-</span> B <span class="op">*</span> (p <span class="op">-</span> t) <span class="op">**</span> es, t <span class="op">+</span> <span class="fl">1e-9</span>, <span class="fl">1e3</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (p1 <span class="op">-</span> p0) <span class="op">/</span> t</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" eps_d  eps_s   computed  rule of thumb"</span>)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ed, es <span class="kw">in</span> [(<span class="fl">0.5</span>, <span class="fl">2.0</span>), (<span class="fl">1.0</span>, <span class="fl">1.0</span>), (<span class="fl">1.5</span>, <span class="fl">0.8</span>), (<span class="fl">2.0</span>, <span class="fl">0.5</span>), (<span class="fl">4.0</span>, <span class="fl">0.2</span>)]:</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>ed<span class="sc">:6.1f}</span><span class="ss"> </span><span class="sc">{</span>es<span class="sc">:6.1f}</span><span class="ss">   </span><span class="sc">{</span>buyer_share(ed, es)<span class="sc">:8.3f}</span><span class="ss">  </span><span class="sc">{</span>es <span class="op">/</span> (es <span class="op">+</span> ed)<span class="sc">:8.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> eps_d  eps_s   computed  rule of thumb
-   0.5    2.0      0.801     0.800
-   1.0    1.0      0.501     0.500
-   1.5    0.8      0.349     0.348
-   2.0    0.5      0.201     0.200
-   4.0    0.2      0.048     0.048</code></pre>
-</div>
-</div>
-</section>
-<section id="welfare-and-a-price-ceiling" class="level2">
-<h2 class="anchored" data-anchor-id="welfare-and-a-price-ceiling">7. Welfare and a price ceiling</h2>
-<p>Back to the short-run market of Section 4. Suppose a <strong>price ceiling</strong> of 25 (below the equilibrium price). Firms sell only what they want to supply at 25, so the quantity traded falls. Consumers who still buy pay less, but some trades that were worth more to buyers than they cost sellers no longer happen: the <strong>deadweight loss</strong> is the area between the inverse demand and inverse supply curves over the lost quantity,</p>
-<p><span class="math display">\[DWL = \int_{Q_c}^{Q^*} \bigl(P_d(Q) - P_s(Q)\bigr)\,dQ,\]</span></p>
-<p>where the inverse supply <span class="math inline">\(P_s(Q)\)</span> is each firm’s marginal cost at <span class="math inline">\(Q/N\)</span>, and the inverse demand is <span class="math inline">\(P_d(Q) = (2400 - Q)/40\)</span>.</p>
-<div id="2198e1e0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:11:53.585828Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:11:53.585594Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:11:53.738574Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:11:53.736266Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>p_ceiling <span class="op">=</span> <span class="fl">25.0</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Q_c <span class="op">=</span> Q_s(p_ceiling)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>Q_star <span class="op">=</span> Q_d(p_sr)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>P_d <span class="op">=</span> <span class="kw">lambda</span> Q: (<span class="dv">2400</span> <span class="op">-</span> Q) <span class="op">/</span> <span class="dv">40</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>P_s <span class="op">=</span> <span class="kw">lambda</span> Q: MC(Q <span class="op">/</span> N)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>dwl <span class="op">=</span> quad(<span class="kw">lambda</span> Q: P_d(Q) <span class="op">-</span> P_s(Q), Q_c, Q_star)[<span class="dv">0</span>]</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"with a ceiling of </span><span class="sc">{</span>p_ceiling<span class="sc">}</span><span class="ss">: quantity supplied </span><span class="sc">{</span>Q_c<span class="sc">:.1f}</span><span class="ss">, demanded </span><span class="sc">{</span>Q_d(p_ceiling)<span class="sc">:.1f}</span><span class="ss">, shortage </span><span class="sc">{</span>Q_d(p_ceiling) <span class="op">-</span> Q_c<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"deadweight loss: </span><span class="sc">{</span>dwl<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>Qs_grid <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">1500</span>, <span class="dv">300</span>)</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>ax.plot(Qs_grid, P_d(Qs_grid), label<span class="op">=</span><span class="st">"demand"</span>)<span class="op">;</span> ax.plot(Qs_grid, P_s(Qs_grid), label<span class="op">=</span><span class="st">"supply (sum of MC)"</span>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>ax.axhline(p_ceiling, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"price ceiling"</span>)</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>fill <span class="op">=</span> np.linspace(Q_c, Q_star, <span class="dv">100</span>)</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>ax.fill_between(fill, P_s(fill), P_d(fill), alpha<span class="op">=</span><span class="fl">0.3</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"deadweight loss"</span>)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">60</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"market quantity"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"price"</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>with a ceiling of 25.0: quantity supplied 918.6, demanded 1400.0, shortage 481.4
-deadweight loss: 1701.18</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week10_files/figure-html/cell-10-output-2.png" width="513" height="353" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>This assumes the scarce units go to the buyers who value them most. If they are rationed by queue or lottery, some go to buyers with low values and the loss is larger. A model makes that assumption explicit; a quick diagram tends to hide it.</p>
-</section>
-<section id="a-first-regression-and-why-it-fails-for-a-market" class="level2">
-<h2 class="anchored" data-anchor-id="a-first-regression-and-why-it-fails-for-a-market">8. A first regression, and why it fails for a market</h2>
-<p>Week 8 showed that a cloud of prices and quantities does not trace out a demand curve when both curves are shocked. This section runs the same experiment as a <strong>regression</strong>. You will not need to memorize regression syntax in this course, and AI assistants write it well. What matters is reading the output and judging whether it answers your question. (Week 14 returns to regression in earnest.)</p>
-<p>A regression fits a straight line through data by least squares. Called <strong>ordinary least squares (OLS)</strong>, it reports a <strong>coefficient</strong> for each variable (how much <span class="math inline">\(y\)</span> changes on average when that variable rises by one unit, other things in the regression held fixed) and a <strong>standard error</strong> (how much that coefficient would vary from sample to sample). In <code>statsmodels</code> the model is written as a formula, <code>"Q ~ P"</code> meaning “quantity on price”.</p>
-<p>Generate data from the linear market with income and input-cost shifters from Week 3, now with random shocks <span class="math inline">\(\varepsilon_d\)</span> and <span class="math inline">\(\varepsilon_s\)</span> that we cannot observe in real data:</p>
-<p><span class="math display">\[
-Q_d = \alpha_0 + \alpha_1 P + \alpha_2 M + \varepsilon_d,
-\qquad
-Q_s = \beta_0 + \beta_1 P + \beta_2 W + \varepsilon_s .
-\]</span></p>
-<p>We choose <span class="math inline">\(\alpha_1 = -2\)</span> and <span class="math inline">\(\beta_1 = 1.5\)</span>, so we know the right answers.</p>
-<div id="9974ba6d" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>al0, al1, al2 <span class="op">=</span> <span class="dv">100</span>, <span class="op">-</span><span class="fl">2.0</span>, <span class="fl">0.5</span>     <span class="co"># demand parameters</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>be0, be1, be2 <span class="op">=</span> <span class="dv">10</span>, <span class="fl">1.5</span>, <span class="op">-</span><span class="fl">0.8</span>      <span class="co"># supply parameters</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_markets(n, seed, sd_d<span class="op">=</span><span class="dv">5</span>, sd_s<span class="op">=</span><span class="dv">5</span>):</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""n markets: observed shifters M and W, unobserved shocks, equilibrium P and Q."""</span></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    M, W <span class="op">=</span> rng.normal(<span class="dv">60</span>, <span class="dv">10</span>, n), rng.normal(<span class="dv">20</span>, <span class="dv">4</span>, n)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    e_d, e_s <span class="op">=</span> rng.normal(<span class="dv">0</span>, sd_d, n), rng.normal(<span class="dv">0</span>, sd_s, n)</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> (al0 <span class="op">-</span> be0 <span class="op">+</span> al2 <span class="op">*</span> M <span class="op">-</span> be2 <span class="op">*</span> W <span class="op">+</span> e_d <span class="op">-</span> e_s) <span class="op">/</span> (be1 <span class="op">-</span> al1)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    Q <span class="op">=</span> be0 <span class="op">+</span> be1 <span class="op">*</span> P <span class="op">+</span> be2 <span class="op">*</span> W <span class="op">+</span> e_s</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame({<span class="st">"Q"</span>: Q, <span class="st">"P"</span>: P, <span class="st">"M"</span>: M, <span class="st">"W"</span>: W, <span class="st">"e_d"</span>: e_d, <span class="st">"e_s"</span>: e_s})</span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>markets <span class="op">=</span> simulate_markets(<span class="dv">500</span>, seed<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>ols <span class="op">=</span> smf.ols(<span class="st">"Q ~ P"</span>, data<span class="op">=</span>markets).fit()</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"coef"</span>: ols.params, <span class="st">"std err"</span>: ols.bse}).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>             coef  std err
-Intercept  45.557    2.975
-P           0.170    0.077</code></pre>
-</div>
-</div>
-<p>The price coefficient is close to zero, as if quantity did not respond to price at all. The truth is a demand slope of <span class="math inline">\(-2\)</span> and a supply slope of <span class="math inline">\(+1.5\)</span>. The standard error is small compared with the gap from either true value, so this is not a small-sample accident. <strong>Collecting more data cannot fix it:</strong></p>
-<div id="e690f795" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">500</span>, <span class="dv">5_000</span>, <span class="dv">500_000</span>]:</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> simulate_markets(n, seed<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(<span class="st">"Q ~ P"</span>, data<span class="op">=</span>d).fit().params[<span class="st">"P"</span>]</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:&gt;8,}</span><span class="ss"> markets: OLS price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>     500 markets: OLS price coefficient =  0.170
-   5,000 markets: OLS price coefficient =  0.075
- 500,000 markets: OLS price coefficient =  0.054</code></pre>
-</div>
-</div>
-<p>The estimate settles on a number that is neither <span class="math inline">\(-2\)</span> nor <span class="math inline">\(1.5\)</span>. It is <strong>inconsistent</strong>: it converges to the wrong value as the sample grows. The reason is in the equilibrium. A positive demand shock <span class="math inline">\(\varepsilon_d\)</span> raises price, and a positive supply shock <span class="math inline">\(\varepsilon_s\)</span> lowers it, so <strong>the price is correlated with both shocks</strong>. (Economists call a regressor like this <strong>endogenous</strong>.) Regressing quantity on price therefore blends the two curves, just as in Week 8:</p>
-<div id="c401b2f9" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> simulate_markets(<span class="dv">100_000</span>, seed<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d[[<span class="st">"P"</span>, <span class="st">"e_d"</span>, <span class="st">"e_s"</span>]].corr().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>        P   e_d   e_s
-P    1.00  0.54 -0.54
-e_d  0.54  1.00 -0.00
-e_s -0.54 -0.00  1.00</code></pre>
-</div>
-</div>
-<p>Price is positively correlated with the demand shock and negatively with the supply shock. In the supply equation <span class="math inline">\(Q = \beta_1 P + \ldots + \varepsilon_s\)</span>, OLS needs the regressor <span class="math inline">\(P\)</span> to be uncorrelated with <span class="math inline">\(\varepsilon_s\)</span>, and it is not. Adding the observed shifters as controls does not repair this:</p>
-<div id="31d3df41" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> formula <span class="kw">in</span> [<span class="st">"Q ~ P"</span>, <span class="st">"Q ~ P + M"</span>, <span class="st">"Q ~ P + W"</span>, <span class="st">"Q ~ P + M + W"</span>]:</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> smf.ols(formula, data<span class="op">=</span>d).fit().params[<span class="st">"P"</span>]</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>formula<span class="sc">:&lt;16}</span><span class="ss"> price coefficient = </span><span class="sc">{</span>b<span class="sc">:6.3f}</span><span class="ss">   (demand -2.0, supply 1.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Q ~ P            price coefficient =  0.058   (demand -2.0, supply 1.5)
-Q ~ P + M        price coefficient = -0.542   (demand -2.0, supply 1.5)
-Q ~ P + W        price coefficient =  0.336   (demand -2.0, supply 1.5)
-Q ~ P + M + W    price coefficient = -0.247   (demand -2.0, supply 1.5)</code></pre>
-</div>
-</div>
-<p>No version recovers either slope, and nothing in the output warns you: the standard errors are small and the fit looks reasonable. The regression is a perfectly good answer to a question you did not ask.</p>
-<p><strong>What does work: use the shifters, not the price.</strong> <span class="math inline">\(M\)</span> and <span class="math inline">\(W\)</span> are not correlated with the shocks, so regressions of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> <em>on the shifters</em> are fine. They are the numerical version of the reduced form from Week 3:</p>
-<div id="b5d78f03" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>rf_P <span class="op">=</span> smf.ols(<span class="st">"P ~ M + W"</span>, data<span class="op">=</span>d).fit().params</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>rf_Q <span class="op">=</span> smf.ols(<span class="st">"Q ~ M + W"</span>, data<span class="op">=</span>d).fit().params</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame({<span class="st">"P on shifters"</span>: rf_P, <span class="st">"Q on shifters"</span>: rf_Q}).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">income:      Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'M'</span>] <span class="op">/</span> rf_P[<span class="st">'M'</span>]<span class="sc">:6.3f}</span><span class="ss">   (supply slope </span><span class="sc">{</span>be1<span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"input cost:  Q-response / P-response = </span><span class="sc">{</span>rf_Q[<span class="st">'W'</span>] <span class="op">/</span> rf_P[<span class="st">'W'</span>]<span class="sc">:6.3f}</span><span class="ss">   (demand slope </span><span class="sc">{</span>al1<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>           P on shifters  Q on shifters
-Intercept         25.695         48.476
-M                  0.143          0.214
-W                  0.229         -0.452
+<pre><code>payment on a $15,000 loan at 7% for 4 years: $4,428.42
+pv of the payments at 7%: $15,000.00 (should equal the loan)
 
-income:      Q-response / P-response =  1.496   (supply slope 1.5)
-input cost:  Q-response / P-response = -1.974   (demand slope -2.0)</code></pre>
+year   interest  principal    balance
+   1   1,050.00   3,378.42  11,621.58
+   2     813.51   3,614.91   8,006.67
+   3     560.47   3,867.96   4,138.71
+   4     289.71   4,138.71       0.00</code></pre>
 </div>
 </div>
-<p>The ratio of the two regression coefficients recovers the supply slope when income is the shifter, and the demand slope when the input cost is. This works because <span class="math inline">\(M\)</span> moves demand but not supply, so it moves <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> only along the supply curve. It is the idea of an <strong>instrumental variable (IV)</strong>. In Week 14 you will do it as <strong>two-stage least squares (2SLS)</strong>, which also provides standard errors and handles several instruments.</p>
+<p>The balance falls to zero exactly when the last payment is made, which is a second check on the formula. Total interest paid is the number of payments times the payment, minus the loan.</p>
+</section>
+<section id="investing-net-present-value-and-the-internal-rate-of-return" class="level2">
+<h2 class="anchored" data-anchor-id="investing-net-present-value-and-the-internal-rate-of-return">3. Investing: net present value and the internal rate of return</h2>
+<p>Is it worth paying a cost now for a stream of benefits later? Compute the <strong>net present value (NPV)</strong>, the present value of the benefits minus the present value of the costs, at the discount rate <span class="math inline">\(r\)</span> that represents your best alternative use of the money. Invest if the NPV is positive.</p>
+<p>An example: a two-year certificate program costs $20{,}000 a year in tuition and forgone earnings (paid at the end of years 0 and 1) and raises earnings by $4{,}000 a year for the next 30 years (years 2 through 31).</p>
+<div id="11d4ad26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.261346Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.261162Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.265897Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.264639Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>flows <span class="op">=</span> [<span class="op">-</span><span class="dv">20_000</span>, <span class="op">-</span><span class="dv">20_000</span>] <span class="op">+</span> [<span class="dv">4_000</span>] <span class="op">*</span> <span class="dv">30</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> [<span class="fl">0.03</span>, <span class="fl">0.07</span>, <span class="fl">0.12</span>]:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"NPV at </span><span class="sc">{</span>r<span class="sc">:.0%}</span><span class="ss">: </span><span class="sc">{</span>pv(flows, r)<span class="sc">:&gt;10,.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NPV at 3%:     36,701
+NPV at 7%:      7,697
+NPV at 12%:     -9,089</code></pre>
+</div>
+</div>
+<p>The program pays off at low discount rates and not at high ones. The <strong>internal rate of return (IRR)</strong> is the discount rate at which the NPV is exactly zero: invest if your alternative return is below it. There is no formula, but you already have the tool: <code>brentq</code> finds the root of the NPV function (Week 6).</p>
+<div id="bae3834a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.268177Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.267987Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.427984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.426402Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>irr <span class="op">=</span> brentq(<span class="kw">lambda</span> r: pv(flows, r), <span class="fl">0.001</span>, <span class="fl">1.0</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"IRR = </span><span class="sc">{</span>irr<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>rs <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="dv">200</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>ax.plot(rs <span class="op">*</span> <span class="dv">100</span>, [pv(flows, r) <span class="cf">for</span> r <span class="kw">in</span> rs])</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)<span class="op">;</span> ax.axvline(irr <span class="op">*</span> <span class="dv">100</span>, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"IRR = </span><span class="sc">{</span>irr<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"discount rate (%)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"NPV ($)"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>IRR = 0.0882</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week10_files/figure-html/cell-7-output-2.png" width="547" height="332" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The NPV curve crosses zero once, at the IRR. One caution: when the payment stream changes sign more than once (for example, a project with a large cleanup cost at the end), the NPV can cross zero several times and the IRR is not unique. NPV at a stated discount rate always gives a clear answer, which is why economists prefer it.</p>
+</section>
+<section id="a-two-period-choice-saving-and-borrowing" class="level2">
+<h2 class="anchored" data-anchor-id="a-two-period-choice-saving-and-borrowing">4. A two-period choice: saving and borrowing</h2>
+<p>Now let the decision-maker choose. A consumer has income <span class="math inline">\(y_1\)</span> today and <span class="math inline">\(y_2\)</span> next year, can save or borrow at the interest rate <span class="math inline">\(r\)</span>, and picks consumption <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> to maximize lifetime utility</p>
+<p><span class="math display">\[u(c_1) + \beta\, u(c_2), \qquad u(c) = \ln c,\]</span></p>
+<p>where <span class="math inline">\(\beta &lt; 1\)</span> is the <strong>discount factor</strong> (impatience). The budget constraint says the present value of consumption equals the present value of income: <span class="math inline">\(c_1 + \frac{c_2}{1+r} = y_1 + \frac{y_2}{1+r} = W\)</span>. As in Week 9, substitute the budget into the objective so there is only one variable to search over: <span class="math inline">\(c_2 = (1+r)(W - c_1)\)</span>.</p>
+<div id="ab643f78" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.430325Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.430044Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.437244Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.435751Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>y1, y2, beta, r <span class="op">=</span> <span class="fl">40.0</span>, <span class="fl">20.0</span>, <span class="fl">0.9</span>, <span class="fl">0.04</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> y1 <span class="op">+</span> y2 <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r)                       <span class="co"># lifetime wealth in today's dollars</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lifetime_utility(c1, r<span class="op">=</span>r, beta<span class="op">=</span>beta, W<span class="op">=</span>W):</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    c2 <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> r) <span class="op">*</span> (W <span class="op">-</span> c1)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.log(c1) <span class="op">+</span> beta <span class="op">*</span> np.log(c2)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> c1: <span class="op">-</span>lifetime_utility(c1), bounds<span class="op">=</span>(<span class="fl">1e-6</span>, W <span class="op">-</span> <span class="fl">1e-6</span>),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>                      method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>c1 <span class="op">=</span> res.x</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>c2 <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> r) <span class="op">*</span> (W <span class="op">-</span> c1)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"c1 = </span><span class="sc">{</span>c1<span class="sc">:.4f}</span><span class="ss">, c2 = </span><span class="sc">{</span>c2<span class="sc">:.4f}</span><span class="ss">, saving = </span><span class="sc">{</span>y1 <span class="op">-</span> c1<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>c1 = 31.1741, c2 = 29.1789, saving = 8.8259</code></pre>
+</div>
+</div>
+<p>The consumer gives up some of today’s income to smooth consumption over time (saving is positive because income falls from 40 to 20). Two checks. First, with log utility the answer has a closed form, <span class="math inline">\(c_1 = W/(1+\beta)\)</span>. Second, at the optimum the <strong>Euler equation</strong> holds: giving up one unit today raises tomorrow’s consumption by <span class="math inline">\(1+r\)</span>, so the optimum equates the marginal utility cost with the discounted marginal utility gain, <span class="math inline">\(u'(c_1) = \beta(1+r)\,u'(c_2)\)</span>, which for log utility says <span class="math inline">\(c_2/c_1 = \beta(1+r)\)</span>.</p>
+<div id="71ababeb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.439563Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.439299Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.444937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.442841Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"closed form c1 = </span><span class="sc">{</span>W <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> beta)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"c2/c1 = </span><span class="sc">{</span>c2 <span class="op">/</span> c1<span class="sc">:.4f}</span><span class="ss">, beta * (1 + r) = </span><span class="sc">{</span>beta <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> r)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>closed form c1 = 31.1741
+c2/c1 = 0.9360, beta * (1 + r) = 0.9360</code></pre>
+</div>
+</div>
+<p>Because <span class="math inline">\(\beta(1+r) = 0.936 &lt; 1\)</span>, the consumer is more impatient than the market rate rewards, so consumption falls from <span class="math inline">\(c_1\)</span> to <span class="math inline">\(c_2\)</span>. When <span class="math inline">\(\beta(1+r) = 1\)</span> consumption is perfectly smooth. What happens when the interest rate changes? Let the loop find out:</p>
+<div id="378aee88" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.447257Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.447076Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.601362Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.600173Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rs <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">0.15</span>, <span class="dv">16</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>c1s, saving <span class="op">=</span> [], []</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_ <span class="kw">in</span> rs:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    W_ <span class="op">=</span> y1 <span class="op">+</span> y2 <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r_)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> c: <span class="op">-</span>lifetime_utility(c, r<span class="op">=</span>r_, W<span class="op">=</span>W_), bounds<span class="op">=</span>(<span class="fl">1e-6</span>, W_ <span class="op">-</span> <span class="fl">1e-6</span>),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>                          method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    c1s.append(res.x)<span class="op">;</span> saving.append(y1 <span class="op">-</span> res.x)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>))</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>ax.plot(rs <span class="op">*</span> <span class="dv">100</span>, c1s, label<span class="op">=</span><span class="st">"consumption today $c_1$"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>ax.plot(rs <span class="op">*</span> <span class="dv">100</span>, saving, label<span class="op">=</span><span class="st">"saving $y_1 - c_1$"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"interest rate (%)"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week10_files/figure-html/cell-10-output-1.png" width="492" height="332" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>A higher interest rate makes saving more rewarding (a <strong>substitution effect</strong>: shift consumption to the future), but it also lowers the present value of the income that arrives next year, so the consumer is effectively poorer today (a <strong>wealth effect</strong>: spend less now). With log utility the share of lifetime wealth spent today, <span class="math inline">\(1/(1+\beta)\)</span>, does not depend on <span class="math inline">\(r\)</span>, so only the wealth effect shows up: <span class="math inline">\(c_1 = W/(1+\beta)\)</span> falls as <span class="math inline">\(W\)</span> falls, and saving rises. Utility functions with a different curvature can give a different answer, which is why the sign of this response is an empirical question.</p>
+</section>
+<section id="cake-eating-using-up-a-stock-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="cake-eating-using-up-a-stock-over-time">5. Cake eating: using up a stock over time</h2>
+<p>Now the simplest dynamic problem in economics. You have a cake of size <span class="math inline">\(x_0\)</span>. Each period you eat some, <span class="math inline">\(c_t\)</span>, and the rest is left for later: <span class="math inline">\(x_{t+1} = x_t - c_t\)</span>. The cake does not grow, and it does not spoil. You live for <span class="math inline">\(T\)</span> periods (<span class="math inline">\(t = 0, 1, \dots, T-1\)</span>) and maximize</p>
+<p><span class="math display">\[\sum_{t=0}^{T-1} \beta^t \ln c_t.\]</span></p>
+<p>This is the problem of extracting an exhaustible resource (a mineral deposit, an aquifer with no recharge) or of living off a fixed pot of savings with no interest. The unknowns are a whole <strong>path</strong> <span class="math inline">\(c_0, \dots, c_{T-1}\)</span>. Two ways to find it.</p>
+<p><strong>Closed form.</strong> The Euler equation says that eating a little less today and a little more tomorrow must not help: <span class="math inline">\(u'(c_t) = \beta u'(c_{t+1})\)</span>, so <span class="math inline">\(c_{t+1} = \beta c_t\)</span>. Consumption falls by the factor <span class="math inline">\(\beta\)</span> each period, and the path must use up the cake: <span class="math inline">\(\sum_t c_t = x_0\)</span>. Together these give, with <span class="math inline">\(T-t\)</span> periods left and <span class="math inline">\(x_t\)</span> left in the cake,</p>
+<p><span class="math display">\[c_t = \frac{x_t}{1 + \beta + \beta^2 + \dots + \beta^{T-t-1}}.\]</span></p>
+<p>The rule is a <strong>policy function</strong>: it says how much to eat given the cake you have and the time left.</p>
+<div id="df511293" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.604185Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.603982Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.609849Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.608596Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>beta, T, x0 <span class="op">=</span> <span class="fl">0.8</span>, <span class="dv">5</span>, <span class="fl">1.0</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cake_path(x0, beta, T):</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    x, cs <span class="op">=</span> x0, []</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        left <span class="op">=</span> T <span class="op">-</span> t</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> x <span class="op">/</span> <span class="bu">sum</span>(beta <span class="op">**</span> s <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(left))     <span class="co"># the policy function</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        cs.append(c)<span class="op">;</span> x <span class="op">-=</span> c</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(cs)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> cake_path(x0, beta, T)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"consumption:"</span>, np.<span class="bu">round</span>(path, <span class="dv">4</span>))</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sum ="</span>, path.<span class="bu">sum</span>().<span class="bu">round</span>(<span class="dv">10</span>), <span class="st">"| ratios c[t+1]/c[t]:"</span>, np.<span class="bu">round</span>(path[<span class="dv">1</span>:] <span class="op">/</span> path[:<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>consumption: [0.2975 0.238  0.1904 0.1523 0.1218]
+sum = 1.0 | ratios c[t+1]/c[t]: [0.8 0.8 0.8 0.8]</code></pre>
+</div>
+</div>
+<p>The cake is used up exactly, and each period’s consumption is 0.8 of the last. A more patient consumer (<span class="math inline">\(\beta\)</span> closer to 1) eats more evenly; an impatient one front-loads.</p>
+<p><strong>Backward induction.</strong> The closed form relies on log utility. A method that works for any utility function starts at the end. In the last period you eat what is left, so the value of having <span class="math inline">\(x\)</span> left in the final period is <span class="math inline">\(V_{T-1}(x) = \ln x\)</span>. One period earlier, you choose how much to carry forward, <span class="math inline">\(x' \in [0, x]\)</span>, and the best choice balances eating now against the value of what remains:</p>
+<p><span class="math display">\[V_t(x) = \max_{0 \le x' &lt; x}\; \ln(x - x') + \beta\, V_{t+1}(x').\]</span></p>
+<p>Work backward from <span class="math inline">\(T-1\)</span> to <span class="math inline">\(0\)</span>, and record the maximizing <span class="math inline">\(x'\)</span> at each step. Computationally: lay down a <strong>grid</strong> of possible cake sizes, make a table of the payoff <span class="math inline">\(\ln(x - x')\)</span> for every pair on the grid, and take the best row entry. The first step below builds that table; the loop works backward. (Reading this once is enough: the point is how the loop is organized, and the next section shows you how to check an answer.)</p>
+<div id="35f2e8da" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.611733Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.611503Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.640834Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.639601Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_cake(T, beta, n<span class="op">=</span><span class="dv">801</span>, xmax<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, xmax, n)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    X, Xnext <span class="op">=</span> np.meshgrid(grid, grid, indexing<span class="op">=</span><span class="st">"ij"</span>)          <span class="co"># rows: today's cake; columns: tomorrow's</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> np.errstate(divide<span class="op">=</span><span class="st">"ignore"</span>, invalid<span class="op">=</span><span class="st">"ignore"</span>):</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        payoff <span class="op">=</span> np.where(Xnext <span class="op">&lt;</span> X, np.log(X <span class="op">-</span> Xnext), <span class="op">-</span>np.inf)   <span class="co"># eat X - Xnext; infeasible if Xnext &gt;= X</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> np.zeros(n)                                            <span class="co"># value after the last period</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    policy <span class="op">=</span> []</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):                             <span class="co"># t = T-1, ..., 0</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>        total <span class="op">=</span> payoff <span class="op">+</span> beta <span class="op">*</span> V[<span class="va">None</span>, :]</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> total.argmax(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        V <span class="op">=</span> total[np.arange(n), best]</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>        policy.append(grid <span class="op">-</span> grid[best])                       <span class="co"># consumption = x - x'</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> grid, V, policy[::<span class="op">-</span><span class="dv">1</span>]                               <span class="co"># policy[t][i]: consumption at time t with cake grid[i]</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>grid, V0, policy <span class="op">=</span> solve_cake(T<span class="op">=</span><span class="dv">5</span>, beta<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="bu">len</span>(grid) <span class="op">-</span> <span class="dv">1</span>                                              <span class="co"># the full cake, x = 1</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"first-period consumption, grid method:"</span>, policy[<span class="dv">0</span>][i].<span class="bu">round</span>(<span class="dv">4</span>), <span class="st">"| closed form:"</span>, path[<span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>first-period consumption, grid method: 0.2975 | closed form: 0.2975</code></pre>
+</div>
+</div>
+<p>The grid answer is close to the closed form but not identical: a grid can only choose cake sizes that sit on it. Does the error shrink as the grid is refined? This comparison, a numerical answer against a case with a known answer, is the check to run every time you write a new solver.</p>
+<div id="32932fe3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.643336Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.643125Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.667836Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.666645Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">51</span>, <span class="dv">101</span>, <span class="dv">201</span>, <span class="dv">401</span>, <span class="dv">801</span>]:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    g, _, pol <span class="op">=</span> solve_cake(T<span class="op">=</span><span class="dv">5</span>, beta<span class="op">=</span><span class="fl">0.8</span>, n<span class="op">=</span>n)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    rule <span class="op">=</span> g <span class="op">/</span> <span class="bu">sum</span>(<span class="fl">0.8</span> <span class="op">**</span> s <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>))                 <span class="co"># closed-form first-period policy at every grid point</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    err <span class="op">=</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(pol[<span class="dv">0</span>][<span class="dv">5</span>:] <span class="op">-</span> rule[<span class="dv">5</span>:]))                <span class="co"># skip the first few points near zero</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"grid of </span><span class="sc">{</span>n<span class="sc">:&gt;4}</span><span class="ss"> points: largest error in the first-period policy = </span><span class="sc">{</span>err<span class="sc">:.5f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>grid of   51 points: largest error in the first-period policy = 0.01368
+grid of  101 points: largest error in the first-period policy = 0.00714
+grid of  201 points: largest error in the first-period policy = 0.00357
+grid of  401 points: largest error in the first-period policy = 0.00188
+grid of  801 points: largest error in the first-period policy = 0.00101</code></pre>
+</div>
+</div>
+<div id="49f4a8f4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.670032Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.669817Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.831854Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.830529Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    ax.plot(grid, policy[t], label<span class="op">=</span><span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"cake left, $x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"consumption, $c_t(x)$"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Policy functions: the share eaten rises as time runs out"</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week10_files/figure-html/cell-14-output-1.png" width="517" height="371" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The policy functions are straight lines through the origin: with log utility you always eat a fixed <em>share</em> of the cake you have, and the share rises as the end approaches (in the last period you eat all of it). That “policy function as a function of the state” picture is the one to carry into Week 13, where the state also includes income or employment.</p>
+</section>
+<section id="longer-horizons-and-the-infinite-horizon-cake" class="level2">
+<h2 class="anchored" data-anchor-id="longer-horizons-and-the-infinite-horizon-cake">6. ◇ Longer horizons, and the infinite-horizon cake</h2>
+<p><em>This section is optional (◇).</em> What happens as the horizon grows? With log utility the first-period share is <span class="math inline">\(c_0/x_0 = (1-\beta)/(1-\beta^T)\)</span>, which approaches <span class="math inline">\(1 - \beta\)</span> as <span class="math inline">\(T \to \infty\)</span>:</p>
+<div id="375d6741" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.833926Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.833686Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.838255Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.837070Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> T_ <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">25</span>, <span class="dv">100</span>]:</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"T = </span><span class="sc">{</span>T_<span class="sc">:&gt;3}</span><span class="ss">: first-period share </span><span class="sc">{</span>(<span class="dv">1</span> <span class="op">-</span> beta) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta <span class="op">**</span> T_)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"limit, 1 - beta: </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> beta<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>T =   2: first-period share 0.5263
+T =   5: first-period share 0.2442
+T =  10: first-period share 0.1535
+T =  25: first-period share 0.1077
+T = 100: first-period share 0.1000
+limit, 1 - beta: 0.1000</code></pre>
+</div>
+</div>
+<p>With an infinite horizon the cake is never finished, and (as in the QuantEcon chapter) the answer with CRRA utility <span class="math inline">\(u(c) = c^{1-\gamma}/(1-\gamma)\)</span> is again a <strong>constant fraction</strong> of what is left: <span class="math inline">\(c_t = (1 - \beta^{1/\gamma})\,x_t\)</span>. You can check that claim without any dynamic programming. Suppose you eat the same share <span class="math inline">\(s\)</span> every period, so <span class="math inline">\(c_t = s(1-s)^t x_0\)</span>, and compute lifetime utility as a function of <span class="math inline">\(s\)</span>. If the claim is right, the best <span class="math inline">\(s\)</span> is <span class="math inline">\(1 - \beta^{1/\gamma}\)</span>.</p>
+<div id="482d804a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:01.840494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:01.840272Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:01.847268Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:01.845999Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>gam, beta <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">0.95</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">1000</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lifetime(s, x0<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> x0 <span class="op">*</span> s <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> s) <span class="op">**</span> t</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(beta <span class="op">**</span> t <span class="op">*</span> c <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> gam) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> gam))</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> s: <span class="op">-</span>lifetime(s), bounds<span class="op">=</span>(<span class="fl">0.005</span>, <span class="fl">0.2</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-12</span>})</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best constant share: </span><span class="sc">{</span>res<span class="sc">.</span>x<span class="sc">:.5f}</span><span class="ss">, formula 1 - beta^(1/gamma): </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> beta <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> gam)<span class="sc">:.5f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>best constant share: 0.02532, formula 1 - beta^(1/gamma): 0.02532</code></pre>
+</div>
+</div>
+<p>The two agree. A larger <span class="math inline">\(\gamma\)</span> means the consumer dislikes uneven consumption more, and so eats more slowly (the share is smaller). Note that this took no more than a one-variable search; the dynamic-programming machinery earns its keep when there is no closed form to guess.</p>
 </section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">9. Working with an AI assistant</h2>
-<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example, to get a firm’s costs and supply:</p>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">7. Working with an AI assistant</h2>
+<p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example:</p>
 <blockquote class="blockquote">
-<p>My firm has cost C(q) = 100 + 10q - 0.5q^2 + 0.02q^3. Write Python to plot AC, AVC and MC, find the bottom of AC and AVC with scipy, and compute the firm’s supply at a given price, including shutting down below minimum AVC.</p>
+<p>A buyer takes a $30,000 car loan at 6% for 5 years, with equal payments at the end of each year. Write Python that finds the payment and prints the balance each year. Then find the internal rate of return of a project that costs 50,000 now and pays 8,000 a year for 10 years.</p>
 </blockquote>
 <p>Before you trust what comes back, check:</p>
 <ul>
-<li>Does MC equal AC at the bottom of AC, and AVC at the bottom of AVC?</li>
-<li>At the supply answer, does price equal MC, and is profit at least minus the fixed cost?</li>
-<li>Is supply zero below the shutdown price and rising above it?</li>
-<li>In a market solve, do quantity demanded and quantity supplied match at the price returned?</li>
+<li>Does the present value of the payments, at the loan rate, equal the amount borrowed? Is the balance zero after the last payment?</li>
+<li>Does the IRR make the project’s NPV equal zero? Do the cash flows start at the right date (today versus the end of year 1)?</li>
+<li>In a saving problem, is the budget constraint satisfied, and does the Euler equation hold (<span class="math inline">\(c_2/c_1 = \beta(1+r)\)</span> for log utility)?</li>
+<li>In a cake problem, does the path add up to the cake, and does consumption fall by the factor <span class="math inline">\(\beta\)</span> each period?</li>
+<li>If the code uses a grid, does it agree with a closed form on a case that has one, and does the error shrink with a finer grid?</li>
 </ul>
-<p>Common slips: letting fixed cost change the short-run output choice, an unbounded optimizer that runs off to a boundary, and mixing up break-even (minimum AC) with shutdown (minimum AVC).</p>
+<p>Common slips: timing (discounting the first payment, or not discounting the last), using an annual rate for monthly payments, a grid that is too coarse near zero, and forgetting that a feasible policy must leave something for the periods that remain.</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">10. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 10</strong>. It appears in the <code>lab10</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
+</section>
+<section id="capstone-corner" class="level2">
+<h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
+<p>Any project with a choice over time (when to invest, how fast to draw down a stock, whether a policy pays back) is a present-value problem. State the discount rate you use, and show how your answer changes at half and at double that rate. For your check, find a case with a closed form, such as the log-utility cake or a perpetuity, and make sure your code reproduces it.</p>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 11:</strong> Monopoly and price discrimination.</p>
+<p><strong>Week 11:</strong> Renewable resources and optimal rotation. A fish stock or a forest regrows, so unlike the cake it can be used forever, and the question becomes how much to take, and when.</p>
 <p>Before class:</p>
 <ul>
-<li>No QuantEcon chapter this week: the notebook is the reading. Review Week 6 Sections 4–6 (<code>minimize_scalar</code>, <code>minimize</code>, and <code>quad</code>), which this week uses throughout.</li>
+<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/msy_fishery.html">FC 30. Fishery Management: Quotas and MSY</a>.</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 10 is pushed by 11:50:59 am Thursday. Problem Set 10 is due Monday of Week 11 at 11:59:59 pm. Exact dates are in Canvas.</p>
 

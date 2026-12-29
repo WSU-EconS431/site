@@ -156,6 +156,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#each-time" id="toc-each-time" class="nav-link active" data-scroll-target="#each-time">Each time you work</a></li>
+  <li><a href="#conserve" id="toc-conserve" class="nav-link" data-scroll-target="#conserve">Make your hours last</a></li>
   <li><a href="#every-problem-set-and-lab" id="toc-every-problem-set-and-lab" class="nav-link" data-scroll-target="#every-problem-set-and-lab">Every problem set and lab</a></li>
   <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road for managing your repository</a></li>
   </ul>
@@ -194,10 +195,24 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Open your codespace:</strong> your repo’s page &gt; <strong>Code</strong> &gt; <strong>Codespaces</strong> tab &gt; click the codespace that’s already there. Reuse it; don’t create a new one each time.</li>
 <li><strong>Start by pulling:</strong> in Source Control, click <strong>Sync Changes</strong> (or <strong>⋯ &gt; Pull</strong>) so you have any new problem sets.</li>
 <li><strong>Before you leave: commit and push.</strong> Your work is only safe once it’s on GitHub. A codespace you stop using for a few weeks is deleted, and anything not pushed goes with it.</li>
-<li><strong>Then close the tab.</strong> The codespace stops by itself after 30 idle minutes. To stop it right away, go to <a href="https://github.com/codespaces">github.com/codespaces</a>, click <strong>⋯</strong> next to it, and choose <strong>Stop codespace</strong>.</li>
+<li><strong>Then stop your codespace.</strong> Closing the tab does <em>not</em> stop it: it keeps running, and using your hours, until the idle timeout ends it. Go to <a href="https://github.com/codespaces">github.com/codespaces</a>, click <strong>⋯</strong> next to it, and choose <strong>Stop codespace</strong>. Stopping is safe: your files are kept, and reopening it later takes under a minute.</li>
 <li><strong>On a lab or shared computer,</strong> sign out of GitHub when you’re done.</li>
 </ul>
-<p><strong>Your monthly allowance:</strong> your GitHub account includes about 60 hours of codespace time a month, or 90 once your student benefits are approved. That’s plenty for this course if you stop your codespace when you’re done. You can see your usage under <strong>Settings &gt; Billing</strong> on GitHub.</p>
+</section>
+<section id="conserve" class="level2">
+<h2 class="anchored" data-anchor-id="conserve">Make your hours last</h2>
+<p><strong>Your monthly allowance.</strong> A free GitHub account includes 120 “core-hours” of Codespaces a month. The course codespace uses 2 cores, so that is about <strong>60 hours of real time</strong>. With GitHub Education student benefits (GitHub Pro) it is 180 core-hours, about <strong>90 hours</strong>. The allowance resets at the start of each month, and unused hours don’t carry over. Time counts only while the codespace is <em>running</em>: a stopped codespace uses none. That is plenty for this course, <strong>but only if you stop your codespace when you’re done.</strong> A codespace left running overnight uses up 8 to 10 hours of that allowance.</p>
+<p>Do these, in this order of importance:</p>
+<ol type="1">
+<li><strong>Stop your codespace when you finish.</strong> Closing the tab does not stop it. Go to <a href="https://github.com/codespaces">github.com/codespaces</a>, click <strong>⋯</strong>, and choose <strong>Stop codespace</strong>. Commit and push first.</li>
+<li><strong>Set a short idle timeout, once.</strong> The default is 30 idle minutes, which is wasted time every session. Click your profile picture (top right) &gt; <strong>Settings</strong>. In the left sidebar, under “Code, planning, and automation,” click <strong>Codespaces</strong>. Under <strong>Default idle timeout</strong>, enter <strong>15</strong> (anything from 5 to 240 works) and click <strong>Save</strong>. It applies to codespaces you create from then on. For one you already have, stop it and reopen it. If a long calculation seems to stop when you step away, raise the number a little.</li>
+<li><strong>Keep just one codespace.</strong> Open the one that’s already listed under <strong>Code &gt; Codespaces</strong> instead of creating a new one. Each extra codespace uses storage and tempts you to leave something running.</li>
+<li><strong>Delete codespaces you no longer use</strong> at <a href="https://github.com/codespaces">github.com/codespaces</a> (<strong>⋯ &gt; Delete</strong>), only after everything is pushed. Never delete one with unpushed work.</li>
+<li><strong>Leave the machine size alone.</strong> Course codespaces use the smallest 2-core machine, which makes your hours last longest. If you’re ever offered a bigger one (4-core or more), decline: it uses hours twice as fast or faster.</li>
+<li><strong>Check your usage</strong> now and then: click your profile picture &gt; <strong>Settings &gt; Billing and licensing &gt; Usage</strong> (the wording changes a little over time). If you’re past about 40 of your 60 hours before the end of the month, stop after every session without exception.</li>
+<li><strong>Don’t leave a codespace running while you do something else</strong>, such as a break, class, or sleep. Stop it, then reopen it afterward.</li>
+</ol>
+<p><strong>If you run out of hours,</strong> GitHub won’t let you start or reopen a codespace until the month resets. Your work is safe. Don’t add a credit card to keep going (you could be charged). Instead, <a href="./setup-local.html">work on your own computer</a> with Positron, which is free and has no time limit, and post on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a> if you get stuck. Also check that your GitHub Education benefits are approved: they raise the limit by half. See <a href="./setup-faq.html#out-of-hours">the FAQ</a> for what to do on a lab computer.</p>
 </section>
 <section id="every-problem-set-and-lab" class="level2">
 <h2 class="anchored" data-anchor-id="every-problem-set-and-lab">Every problem set and lab</h2>

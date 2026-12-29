@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 15: Agent-based models – ECONS 431 Computational Economics</title>
+<title>Week 15: Agents and interaction: technology adoption with tipping – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -224,12 +224,15 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#schellings-segregation-model" id="toc-schellings-segregation-model" class="nav-link" data-scroll-target="#schellings-segregation-model">1. Schelling’s segregation model</a></li>
-  <li><a href="#many-runs-and-a-parameter-sweep" id="toc-many-runs-and-a-parameter-sweep" class="nav-link" data-scroll-target="#many-runs-and-a-parameter-sweep">2. Many runs and a parameter sweep</a></li>
-  <li><a href="#an-economic-abm-random-exchange-and-the-wealth-distribution" id="toc-an-economic-abm-random-exchange-and-the-wealth-distribution" class="nav-link" data-scroll-target="#an-economic-abm-random-exchange-and-the-wealth-distribution">3. An economic ABM: random exchange and the wealth distribution</a></li>
-  <li><a href="#the-same-model-in-mesa" id="toc-the-same-model-in-mesa" class="nav-link" data-scroll-target="#the-same-model-in-mesa">4. The same model in Mesa</a></li>
-  <li><a href="#a-checklist-for-any-abm" id="toc-a-checklist-for-any-abm" class="nav-link" data-scroll-target="#a-checklist-for-any-abm">5. A checklist for any ABM</a></li>
-  <li><a href="#the-agent-based-model-lab" id="toc-the-agent-based-model-lab" class="nav-link" data-scroll-target="#the-agent-based-model-lab">6. The agent-based model lab</a></li>
+  <li><a href="#the-model-in-words" id="toc-the-model-in-words" class="nav-link" data-scroll-target="#the-model-in-words">1. The model in words</a></li>
+  <li><a href="#an-analytical-benchmark-the-mean-field-map" id="toc-an-analytical-benchmark-the-mean-field-map" class="nav-link" data-scroll-target="#an-analytical-benchmark-the-mean-field-map">2. An analytical benchmark: the mean-field map</a></li>
+  <li><a href="#the-agent-based-model" id="toc-the-agent-based-model" class="nav-link" data-scroll-target="#the-agent-based-model">3. The agent-based model</a></li>
+  <li><a href="#many-runs-where-is-the-tipping-point" id="toc-many-runs-where-is-the-tipping-point" class="nav-link" data-scroll-target="#many-runs-where-is-the-tipping-point">4. Many runs: where is the tipping point?</a></li>
+  <li><a href="#does-who-knows-whom-matter" id="toc-does-who-knows-whom-matter" class="nav-link" data-scroll-target="#does-who-knows-whom-matter">5. Does who knows whom matter?</a></li>
+  <li><a href="#a-policy-question-seed-the-campus-or-lower-the-switching-cost" id="toc-a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="nav-link" data-scroll-target="#a-policy-question-seed-the-campus-or-lower-the-switching-cost">6. A policy question: seed the campus or lower the switching cost?</a></li>
+  <li><a href="#a-checklist-for-any-abm" id="toc-a-checklist-for-any-abm" class="nav-link" data-scroll-target="#a-checklist-for-any-abm">7. A checklist for any ABM</a></li>
+  <li><a href="#the-same-model-in-mesa" id="toc-the-same-model-in-mesa" class="nav-link" data-scroll-target="#the-same-model-in-mesa">8. ◇ The same model in Mesa</a></li>
+  <li><a href="#in-class-lab-and-problem-set" id="toc-in-class-lab-and-problem-set" class="nav-link" data-scroll-target="#in-class-lab-and-problem-set">9. In-class lab and problem set</a></li>
   <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
@@ -240,7 +243,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 15: Agent-based models</h1>
+<h1 class="title">Week 15: Agents and interaction: technology adoption with tipping</h1>
 </div>
 
 
@@ -261,234 +264,259 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/schelling.html">31. Racial Segregation</a> (the Schelling model, written with classes rather than arrays). Optional: <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>.</li>
+<li>Optional: <em>A First Course in Quantitative Economics with Python</em>, <a href="https://intro.quantecon.org/schelling.html">31. Racial Segregation</a> (Schelling’s model: local rules produce a tipping point), and <a href="https://mesa.readthedocs.io/latest/tutorials/0_first_model.html">Mesa’s introductory tutorial</a>. Neither is needed for the core of this week.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
-<li><strong>Agent-based model lab</strong> (<code>abmlab15</code>): start in class on Tuesday, continue Thursday.</li>
+<li><strong>Lab 15</strong> (<code>lab15</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
+<li><strong>Problem Set 15</strong> (<code>probset15</code>): a market of traders with no intelligence at all, tested against the supply-and-demand equilibrium. Released Monday; the due date is in Canvas (finals week is next).</li>
 <li><strong>Capstone:</strong> finish your analysis; presentations are next week.</li>
 </ul>
-<p>Every model so far has jumped straight to the outcome: solve for the price where demand equals supply, or the quantity where marginal profit is zero. An <strong>agent-based model (ABM)</strong> instead simulates the individuals (households, traders, firms) one decision at a time, following simple rules, and lets the aggregate outcome <strong>emerge</strong> from their interactions. ABMs are useful when agents differ from each other, interact locally, or follow rules of thumb rather than optimizing, which are exactly the cases where an equilibrium is hard to write down.</p>
-<p>The price of that flexibility is that an ABM gives you <strong>simulated data, not a formula</strong>. So the habits from Week 8 matter: fix seeds, repeat runs, report distributions, and check the model against an analytical case whenever there is one.</p>
+<p>Every model so far jumped straight to the outcome: solve for the price where demand equals supply, or the plan that maximizes a payoff. An <strong>agent-based model (ABM)</strong> simulates the individuals instead, one decision at a time, following simple rules, and lets the outcome <strong>emerge</strong> from how they interact. It is the tool for questions where people <strong>depend on each other’s choices</strong> and where who knows whom may matter.</p>
+<p>This week’s example is a <strong>campus app migration</strong>. The university is moving everyone from an old messaging app to a new one. Each student wants to be on the app their friends use. Will the migration succeed, stall halfway, or fail? And what should the university do: pay for early adopters, make switching easier, or both?</p>
+<p>An ABM gives you <strong>simulated data, not a formula</strong>, so the habits from Week 8 matter: fix seeds, repeat runs, report distributions, and <strong>check the model against an analytical case</strong> whenever there is one. We will do exactly that.</p>
 <p><strong>After this week you can:</strong></p>
 <ul>
-<li>write an ABM from scratch: agents with state, a rule for each step, and a loop</li>
-<li>measure an aggregate outcome, and average it over many seeded runs</li>
-<li>run a parameter sweep and find a “tipping point”</li>
-<li>check an ABM against an analytical model (this is the heart of the agent-based model lab)</li>
-<li>read and write a model in <strong>Mesa</strong>, Python’s main ABM framework</li>
+<li>describe an ABM in words (agents, rule, order of events, what you measure) and code it</li>
+<li>explain <strong>tipping</strong> and <strong>critical mass</strong>, and link them to the multiple equilibria of a coordination game (Week 12)</li>
+<li>check an ABM against an analytical benchmark, and say which assumption explains a gap</li>
+<li>run a parameter sweep over many seeded runs and read the result</li>
+<li>compare policies (seeding and lowering the switching cost) with the model</li>
 </ul>
 <p>As in Week 14, the code is here to read and reuse, not to memorize. The skill is describing a model precisely enough that you (or an AI assistant) can code it, and then checking that the code does what the description says.</p>
-<div id="5ff53407" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:53.100494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:53.100250Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:54.013389Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:54.012102Z&quot;}}" data-execution_count="1">
+<div id="04a65097" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:14.293496Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:14.293290Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.229192Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.228137Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"IProgress not found"</span>)   <span class="co"># harmless notice from a Mesa dependency</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mesa</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="schellings-segregation-model" class="level2">
-<h2 class="anchored" data-anchor-id="schellings-segregation-model">1. Schelling’s segregation model</h2>
-<p>In 1971 Thomas Schelling asked how much a preference for similar neighbors it takes to produce a segregated city. His model, which you read about in <a href="https://intro.quantecon.org/schelling.html">FC 31</a>, works like this:</p>
+<section id="the-model-in-words" class="level2">
+<h2 class="anchored" data-anchor-id="the-model-in-words">1. The model in words</h2>
+<p>There are <span class="math inline">\(N\)</span> students. Each decides between the <strong>old</strong> app and the <strong>new</strong> app.</p>
 <ul>
-<li>Agents of two types live on a grid; some cells are empty.</li>
-<li>An agent is <strong>happy</strong> if at least a fraction <code>threshold</code> of its occupied neighboring cells (up to 8) hold agents of its own type.</li>
-<li>Each round, every unhappy agent moves to a random empty cell.</li>
-<li>Repeat until everyone is happy (or we give up).</li>
+<li>Student <span class="math inline">\(i\)</span> has a <strong>standalone taste</strong> <span class="math inline">\(a_i\)</span> for the new app (better features, or a nicer design, compared with the old one), drawn from a standard normal: some students like the new app on its own, some don’t.</li>
+<li>Student <span class="math inline">\(i\)</span> has <strong>contacts</strong> (friends and classmates; <span class="math inline">\(k\)</span> of them). The <strong>network benefit</strong> of the new app is <span class="math inline">\(\gamma s_i\)</span>, where <span class="math inline">\(s_i\)</span> is the <strong>share of <span class="math inline">\(i\)</span>’s contacts who use the new app</strong> and <span class="math inline">\(\gamma\)</span> is how much that matters.</li>
+<li>Switching has a <strong>cost</strong> <span class="math inline">\(c\)</span>: learning the app, losing the old chat history.</li>
 </ul>
-<p><strong>State</strong> lives in one NumPy array: <code>0</code> = empty, <code>1</code> and <code>2</code> = the two types. The grid wraps around at the edges (a <strong>torus</strong>), so every cell has 8 neighbors and there are no edge effects.</p>
-<div id="936e3a07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:54.015905Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:54.015560Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:54.021197Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:54.020015Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_grid(size, empty_share, rng):</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A size-by-size grid with types 1 and 2 in equal numbers and a share of empty cells (0)."""</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    n_cells <span class="op">=</span> size <span class="op">*</span> size</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    n_empty <span class="op">=</span> <span class="bu">int</span>(empty_share <span class="op">*</span> n_cells)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    n_each <span class="op">=</span> (n_cells <span class="op">-</span> n_empty) <span class="op">//</span> <span class="dv">2</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    cells <span class="op">=</span> np.array([<span class="dv">0</span>] <span class="op">*</span> (n_cells <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> n_each) <span class="op">+</span> [<span class="dv">1</span>] <span class="op">*</span> n_each <span class="op">+</span> [<span class="dv">2</span>] <span class="op">*</span> n_each)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    rng.shuffle(cells)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cells.reshape(size, size)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> neighbor_counts(grid, kind):</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""For every cell, how many of its 8 neighbors are of `kind` (the grid wraps around)."""</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    is_kind <span class="op">=</span> (grid <span class="op">==</span> kind).astype(<span class="bu">int</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> np.zeros_like(is_kind)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> dr <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>):</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> dc <span class="kw">in</span> (<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>):</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (dr, dc) <span class="op">!=</span> (<span class="dv">0</span>, <span class="dv">0</span>):</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                total <span class="op">+=</span> np.roll(np.roll(is_kind, dr, axis<span class="op">=</span><span class="dv">0</span>), dc, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> like_share(grid):</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""For each occupied cell, the share of its occupied neighbors that are its own type."""</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    same <span class="op">=</span> np.where(grid <span class="op">==</span> <span class="dv">1</span>, neighbor_counts(grid, <span class="dv">1</span>), neighbor_counts(grid, <span class="dv">2</span>))</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    occupied <span class="op">=</span> neighbor_counts(grid, <span class="dv">1</span>) <span class="op">+</span> neighbor_counts(grid, <span class="dv">2</span>)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    share <span class="op">=</span> np.where(occupied <span class="op">&gt;</span> <span class="dv">0</span>, same <span class="op">/</span> np.maximum(occupied, <span class="dv">1</span>), <span class="fl">1.0</span>)   <span class="co"># no neighbors: count as happy</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.where(grid <span class="op">&gt;</span> <span class="dv">0</span>, share, np.nan)                               <span class="co"># NaN for empty cells</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>neighbor_counts</code> is the only clever part: shifting the grid one step in each of the 8 directions with <code>np.roll</code> and adding up counts every cell’s neighbors at once, with no loop over cells. Now one round of moves, and a function that runs the model:</p>
-<div id="0e1160d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:54.023208Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:54.022979Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:54.046375Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:54.045198Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> step(grid, threshold, rng):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every unhappy agent, in random order, moves to a random empty cell. Returns the number who moved."""</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    unhappy <span class="op">=</span> np.argwhere(like_share(grid) <span class="op">&lt;</span> threshold)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    rng.shuffle(unhappy)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    empties <span class="op">=</span> [<span class="bu">tuple</span>(e) <span class="cf">for</span> e <span class="kw">in</span> np.argwhere(grid <span class="op">==</span> <span class="dv">0</span>)]</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r, c <span class="kw">in</span> unhappy:</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> rng.integers(<span class="bu">len</span>(empties))</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        er, ec <span class="op">=</span> empties[k]</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        grid[er, ec], grid[r, c] <span class="op">=</span> grid[r, c], <span class="dv">0</span>      <span class="co"># move the agent</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        empties[k] <span class="op">=</span> (r, c)                           <span class="co"># the old home is now empty</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(unhappy)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_schelling(threshold, size<span class="op">=</span><span class="dv">40</span>, empty_share<span class="op">=</span><span class="fl">0.1</span>, max_rounds<span class="op">=</span><span class="dv">100</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    grid <span class="op">=</span> make_grid(size, empty_share, rng)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> grid.copy()</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> rounds <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_rounds <span class="op">+</span> <span class="dv">1</span>):</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> step(grid, threshold, rng) <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> start, grid, rounds</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>start, end, rounds <span class="op">=</span> run_schelling(threshold<span class="op">=</span><span class="fl">0.4</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"stopped after </span><span class="sc">{</span>rounds<span class="sc">}</span><span class="ss"> rounds"</span>)</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"average share of like neighbors: start </span><span class="sc">{</span>np<span class="sc">.</span>nanmean(like_share(start))<span class="sc">:.2f}</span><span class="ss">, end </span><span class="sc">{</span>np<span class="sc">.</span>nanmean(like_share(end))<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Student <span class="math inline">\(i\)</span> <strong>adopts the new app</strong> if the benefit exceeds the cost:</p>
+<p><span class="math display">\[
+a_i + \gamma\, s_i \;\ge\; c .
+\]</span></p>
+<p><strong>Order of events.</strong> At the start a share <span class="math inline">\(x_0\)</span> of students, chosen at random, is already on the new app (the <strong>seed</strong>: early adopters, a department mandate, a free upgrade). Each period, every student computes whether they <em>want</em> the new app given what their contacts do now, and a random half of the students act on it (the other half keep what they have). We stop when nobody would want to change: an equilibrium. We measure the <strong>final share</strong> on the new app.</p>
+<p><strong>Parameters</strong> for this week’s example: <span class="math inline">\(\gamma = 3.5\)</span>, <span class="math inline">\(c = 1.6\)</span>, so a student with an average taste (<span class="math inline">\(a_i = 0\)</span>) needs more than <span class="math inline">\(1.6/3.5 \approx 46\%\)</span> of their contacts on the new app before switching pays.</p>
+<p>This is a <strong>coordination game</strong> like those of Week 12: the new app is worth more when others use it, so there are two kinds of equilibrium, nearly everyone on the old app and nearly everyone on the new, and the question is which one the campus lands in.</p>
+</section>
+<section id="an-analytical-benchmark-the-mean-field-map" class="level2">
+<h2 class="anchored" data-anchor-id="an-analytical-benchmark-the-mean-field-map">2. An analytical benchmark: the mean-field map</h2>
+<p>Before simulating, find what theory says. Suppose each student sees the <strong>campus-wide</strong> share <span class="math inline">\(x\)</span> on the new app (a large population with many contacts). A student adopts when <span class="math inline">\(a_i \ge c - \gamma x\)</span>, so the share who <em>want</em> the new app is</p>
+<p><span class="math display">\[
+F(x) = \Pr(a_i \ge c - \gamma x) = 1 - \Phi(c - \gamma x),
+\]</span></p>
+<p>where <span class="math inline">\(\Phi\)</span> is the standard normal cumulative distribution function. If today’s share is <span class="math inline">\(x\)</span>, tomorrow’s is <span class="math inline">\(F(x)\)</span>. An <strong>equilibrium</strong> is a share with <span class="math inline">\(F(x) = x\)</span>: a <strong>fixed point</strong> of the map. Plot <span class="math inline">\(F\)</span> against the 45-degree line.</p>
+<div id="ae9a79e0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.232338Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.231983Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.413701Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.412691Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>gamma, cost <span class="op">=</span> <span class="fl">3.5</span>, <span class="fl">1.6</span>                       <span class="co"># network value and switching cost</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> F(x, gamma<span class="op">=</span>gamma, cost<span class="op">=</span>cost):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Share of students who want the new app when the campus-wide share is x."""</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">-</span> norm.cdf(cost <span class="op">-</span> gamma <span class="op">*</span> x)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fixed_points(gamma<span class="op">=</span>gamma, cost<span class="op">=</span>cost):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""All x in [0, 1] with F(x) = x, found by scanning for sign changes and root-finding (Week 6)."""</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2000</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    gap <span class="op">=</span> F(grid, gamma, cost) <span class="op">-</span> grid</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> np.where(gap[:<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> gap[<span class="dv">1</span>:] <span class="op">&lt;</span> <span class="dv">0</span>)[<span class="dv">0</span>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [brentq(<span class="kw">lambda</span> x: F(x, gamma, cost) <span class="op">-</span> x, grid[i], grid[i <span class="op">+</span> <span class="dv">1</span>]) <span class="cf">for</span> i <span class="kw">in</span> idx]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>low, tip, high <span class="op">=</span> fixed_points()</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"fixed points: low </span><span class="sc">{</span>low<span class="sc">:.3f}</span><span class="ss">, tipping point </span><span class="sc">{</span>tip<span class="sc">:.3f}</span><span class="ss">, high </span><span class="sc">{</span>high<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">200</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.2</span>))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>ax.plot(x, F(x), label<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="vs">F</span><span class="kw">(</span><span class="vs">x</span><span class="kw">)</span><span class="dv">$</span><span class="vs">: share who want the new app"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>ax.plot(x, x, color<span class="op">=</span><span class="st">"gray"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"45-degree line"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ax.scatter([low, tip, high], [low, tip, high], color<span class="op">=</span>[<span class="st">"tab:green"</span>, <span class="st">"tab:red"</span>, <span class="st">"tab:green"</span>], zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Share on the new app today, $x$"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share who want it tomorrow, $F(x)$"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>stopped after 16 rounds
-average share of like neighbors: start 0.49, end 0.84</code></pre>
+<pre><code>fixed points: low 0.117, tipping point 0.337, high 0.961</code></pre>
 </div>
-</div>
-<div id="fd7da067" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:54.048668Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:54.048479Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:54.194306Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:54.193241Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> ListedColormap</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cmap <span class="op">=</span> ListedColormap([<span class="st">"white"</span>, <span class="st">"tab:blue"</span>, <span class="st">"tab:orange"</span>])</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, g, title <span class="kw">in</span> <span class="bu">zip</span>(axes, [start, end], [<span class="st">"Start (random)"</span>, <span class="ss">f"After </span><span class="sc">{</span>rounds<span class="sc">}</span><span class="ss"> rounds"</span>]):</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ax.imshow(g, cmap<span class="op">=</span>cmap, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"</span><span class="sc">{</span>title<span class="sc">}</span><span class="ss">: like-neighbor share </span><span class="sc">{</span>np<span class="sc">.</span>nanmean(like_share(g))<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks([])<span class="op">;</span> ax.set_yticks([])</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week15_files/figure-html/cell-5-output-1.png" width="651" height="313" class="figure-img"></p>
+<p><img src="week15_files/figure-html/cell-3-output-2.png" width="443" height="377" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Every agent is content to be in a <strong>minority of up to 60%</strong> in its neighborhood (a threshold of 0.4), yet the city ends up with more than 80% like neighbors on average: far more segregated than anyone asked for. That gap between individual preferences and the aggregate outcome is the kind of result ABMs are good at revealing.</p>
+<p>Three equilibria. Where <span class="math inline">\(F\)</span> is <strong>above</strong> the line the share grows, where it is <strong>below</strong> the line it shrinks, so:</p>
+<ul>
+<li><strong>Low</strong> (about 12%): a small group who like the new app on their own. Below the tipping point the share falls back to it. <strong>Stable.</strong></li>
+<li><strong>High</strong> (about 96%): nearly everyone is on the new app. Above the tipping point the share climbs to it. <strong>Stable.</strong></li>
+<li><strong>Tipping point</strong> (about 34%): a knife edge between them. The share moves <em>away</em> from it either way. <strong>Unstable.</strong></li>
+</ul>
+<p>The tipping point is the <strong>critical mass</strong>: the share of early adopters a migration needs to take off on its own. The same app, the same students, and two very different futures depending on where we start. Iterate the map <span class="math inline">\(x_{t+1} = F(x_t)\)</span> from a few starting shares to see it:</p>
+<div id="86253d3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.416009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.415807Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.529767Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.528651Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0 <span class="kw">in</span> [<span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.33</span>, <span class="fl">0.35</span>, <span class="fl">0.40</span>, <span class="fl">0.50</span>]:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [x0]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">25</span>):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        path.append(F(path[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    ax.plot(path, label<span class="op">=</span><span class="ss">f"start </span><span class="sc">{</span>x0<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>ax.axhline(tip, color<span class="op">=</span><span class="st">"gray"</span>, ls<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Period"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share on the new app"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>ax.legend(ncol<span class="op">=</span><span class="dv">2</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week15_files/figure-html/cell-4-output-1.png" width="517" height="352" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="many-runs-and-a-parameter-sweep" class="level2">
-<h2 class="anchored" data-anchor-id="many-runs-and-a-parameter-sweep">2. Many runs and a parameter sweep</h2>
-<p>One run is one draw. To say how segregation depends on the threshold, run the model for a grid of thresholds and several seeds each, and summarize. This is the Week 8 Monte Carlo habit applied to a model.</p>
-<div id="e8cff11d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:54.197022Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:54.196821Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:56.543560Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:56.542367Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> threshold <span class="kw">in</span> np.arange(<span class="fl">0.1</span>, <span class="fl">0.75</span>, <span class="fl">0.05</span>).<span class="bu">round</span>(<span class="dv">2</span>):</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        _, end, rounds <span class="op">=</span> run_schelling(threshold, seed<span class="op">=</span>seed)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"threshold"</span>: threshold, <span class="st">"seed"</span>: seed, <span class="st">"rounds"</span>: rounds,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"like_share"</span>: np.nanmean(like_share(end)),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"unhappy"</span>: np.nansum(like_share(end) <span class="op">&lt;</span> threshold)})</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>sweep <span class="op">=</span> pd.DataFrame(rows)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> sweep.groupby(<span class="st">"threshold"</span>)[[<span class="st">"like_share"</span>, <span class="st">"rounds"</span>, <span class="st">"unhappy"</span>]].mean()</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<section id="the-agent-based-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-agent-based-model">3. The agent-based model</h2>
+<p>Now build the ABM from the description in Section 1. The state is two arrays: each student’s taste <code>a</code>, and whether they are on the new app (<code>adopt</code>, True or False). Contacts are a table with one row per student listing their <span class="math inline">\(k\)</span> contacts. The function returns the share on the new app in every period.</p>
+<div id="7d382cb7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.531651Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.531442Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.543353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.542013Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_contacts(n, k, kind, rng):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Row i lists the k contacts of student i.</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    'random': k students drawn from the whole campus (a 'global' network).</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">    'ring':   the k nearest students on a circle (a purely 'local' network)."""</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> kind <span class="op">==</span> <span class="st">"random"</span>:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> rng.integers(<span class="dv">0</span>, n, (n, k))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    offsets <span class="op">=</span> np.r_[np.arange(<span class="op">-</span>(k <span class="op">//</span> <span class="dv">2</span>), <span class="dv">0</span>), np.arange(<span class="dv">1</span>, k <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (np.arange(n)[:, <span class="va">None</span>] <span class="op">+</span> offsets[<span class="va">None</span>, :]) <span class="op">%</span> n</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate(x0, gamma<span class="op">=</span><span class="fl">3.5</span>, cost<span class="op">=</span><span class="fl">1.6</span>, n<span class="op">=</span><span class="dv">1000</span>, k<span class="op">=</span><span class="dv">20</span>, kind<span class="op">=</span><span class="st">"random"</span>, seed<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>             max_periods<span class="op">=</span><span class="dv">200</span>, block<span class="op">=</span><span class="va">False</span>, revise<span class="op">=</span><span class="fl">0.5</span>):</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Run one campus. Returns the share on the new app in each period, and the final adoption array."""</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    taste <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="dv">1</span>, n)                              <span class="co"># standalone taste a_i</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    contacts <span class="op">=</span> make_contacts(n, k, kind, rng)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    adopt <span class="op">=</span> np.zeros(n, dtype<span class="op">=</span><span class="bu">bool</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    n_seed <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(x0 <span class="op">*</span> n))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> block:</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        adopt[:n_seed] <span class="op">=</span> <span class="va">True</span>                                <span class="co"># seeds are one connected group</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        adopt[rng.choice(n, n_seed, replace<span class="op">=</span><span class="va">False</span>)] <span class="op">=</span> <span class="va">True</span>   <span class="co"># seeds are scattered at random</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [adopt.mean()]</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(max_periods):</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        share <span class="op">=</span> adopt[contacts].mean(axis<span class="op">=</span><span class="dv">1</span>)                 <span class="co"># s_i: share of i's contacts on the new app</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        want <span class="op">=</span> (taste <span class="op">+</span> gamma <span class="op">*</span> share) <span class="op">&gt;=</span> cost               <span class="co"># who would like the new app right now</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (want <span class="op">==</span> adopt).<span class="bu">all</span>():                            <span class="co"># nobody wants to change: equilibrium</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        act <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> revise                         <span class="co"># a random half act this period</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        adopt <span class="op">=</span> np.where(act, want, adopt)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        path.append(adopt.mean())</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(path), adopt</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>path, _ <span class="op">=</span> simulate(x0<span class="op">=</span><span class="fl">0.45</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"seed 45%: </span><span class="sc">{</span><span class="bu">len</span>(path) <span class="op">-</span> <span class="dv">1</span><span class="sc">}</span><span class="ss"> periods, final share on the new app </span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>path, _ <span class="op">=</span> simulate(x0<span class="op">=</span><span class="fl">0.20</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"seed 20%: </span><span class="sc">{</span><span class="bu">len</span>(path) <span class="op">-</span> <span class="dv">1</span><span class="sc">}</span><span class="ss"> periods, final share on the new app </span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>seed 45%: 26 periods, final share on the new app 0.948
+seed 20%: 15 periods, final share on the new app 0.086</code></pre>
+</div>
+</div>
+<p>Each period, <code>adopt[contacts]</code> looks up every student’s contacts at once and <code>.mean(axis=1)</code> gives each student’s share: there is no loop over students. Two seeds, two outcomes. To see whether the ABM agrees with the mean-field map, run several seeds from several starting shares and plot the paths against the map’s path:</p>
+<div id="c87484e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.545394Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.545215Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.826079Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.825189Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0, color <span class="kw">in</span> [(<span class="fl">0.20</span>, <span class="st">"tab:blue"</span>), (<span class="fl">0.30</span>, <span class="st">"tab:orange"</span>), (<span class="fl">0.40</span>, <span class="st">"tab:green"</span>)]:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        path, _ <span class="op">=</span> simulate(x0, seed<span class="op">=</span>seed, k<span class="op">=</span><span class="dv">50</span>, n<span class="op">=</span><span class="dv">2000</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        ax.plot(path, color<span class="op">=</span>color, alpha<span class="op">=</span><span class="fl">0.5</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    mf <span class="op">=</span> [x0]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">40</span>):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        mf.append(F(mf[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    ax.plot(mf, color<span class="op">=</span>color, lw<span class="op">=</span><span class="fl">2.5</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(tip, color<span class="op">=</span><span class="st">"gray"</span>, ls<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">40</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Period"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share on the new app"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Thin lines: ABM runs (6 seeds each). Dashed: the mean-field map."</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week15_files/figure-html/cell-6-output-1.png" width="563" height="385" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The ABM follows the map. Runs seeded at 20% sink to the low equilibrium, and most runs seeded at 40% climb to the high one. Runs near the tipping point (30%, and the one 40% run that fell back) hang around for a while and then go to one side or the other, which side depends on the particular campus. The ABM is also slower than the map, because in the ABM only half the students act each period; the destinations match, and the destinations are what we compare. That is <strong>evidence the code is right</strong>: our verification step is a match with a known answer. Now use the ABM for what the map cannot do.</p>
+</section>
+<section id="many-runs-where-is-the-tipping-point" class="level2">
+<h2 class="anchored" data-anchor-id="many-runs-where-is-the-tipping-point">4. Many runs: where is the tipping point?</h2>
+<p>Near the tipping point the outcome is a matter of chance (the particular tastes and contacts in this campus), so one run tells us little. Run <strong>many seeded campuses</strong> from each seed share <span class="math inline">\(x_0\)</span> and record how often the migration <strong>succeeds</strong> (we call it a success when more than half the campus ends up on the new app). The mean-field map predicts a jump from “never” to “always” at the critical mass, 0.337.</p>
+<div id="ce6a2a40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.828740Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.828547Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.166086Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.164781Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> success_rate(x0, n_runs<span class="op">=</span><span class="dv">40</span>, <span class="op">**</span>kw):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.mean([simulate(x0, seed<span class="op">=</span>s, <span class="op">**</span>kw)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="op">&gt;</span> <span class="fl">0.5</span> <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(n_runs)])</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>seeds <span class="op">=</span> np.arange(<span class="fl">0.10</span>, <span class="fl">0.601</span>, <span class="fl">0.05</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>sweep <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"k = 20 contacts"</span>: [success_rate(x0, k<span class="op">=</span><span class="dv">20</span>) <span class="cf">for</span> x0 <span class="kw">in</span> seeds],</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"k = 100 contacts"</span>: [success_rate(x0, k<span class="op">=</span><span class="dv">100</span>) <span class="cf">for</span> x0 <span class="kw">in</span> seeds],</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>seeds)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>sweep.index.name <span class="op">=</span> <span class="st">"seed share x0"</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>sweep.<span class="bu">round</span>(<span class="dv">2</span>).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
 
 <table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">like_share</th>
-<th data-quarto-table-cell-role="th">rounds</th>
-<th data-quarto-table-cell-role="th">unhappy</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">threshold</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">seed share x0</th>
+<th data-quarto-table-cell-role="th">0.10</th>
+<th data-quarto-table-cell-role="th">0.15</th>
+<th data-quarto-table-cell-role="th">0.20</th>
+<th data-quarto-table-cell-role="th">0.25</th>
+<th data-quarto-table-cell-role="th">0.30</th>
+<th data-quarto-table-cell-role="th">0.35</th>
+<th data-quarto-table-cell-role="th">0.40</th>
+<th data-quarto-table-cell-role="th">0.45</th>
+<th data-quarto-table-cell-role="th">0.50</th>
+<th data-quarto-table-cell-role="th">0.55</th>
+<th data-quarto-table-cell-role="th">0.60</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0.10</th>
-<td>0.51</td>
-<td>2.4</td>
-<td>0.0</td>
+<th data-quarto-table-cell-role="th">k = 20 contacts</th>
+<td>0.08</td>
+<td>0.10</td>
+<td>0.18</td>
+<td>0.32</td>
+<td>0.52</td>
+<td>0.72</td>
+<td>0.9</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">0.15</th>
-<td>0.55</td>
-<td>6.4</td>
-<td>0.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.20</th>
-<td>0.57</td>
-<td>6.4</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">0.25</th>
-<td>0.57</td>
-<td>6.8</td>
-<td>0.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.30</th>
-<td>0.75</td>
-<td>13.6</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">0.35</th>
-<td>0.77</td>
-<td>14.2</td>
-<td>0.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.40</th>
-<td>0.83</td>
-<td>15.8</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">0.45</th>
-<td>0.87</td>
-<td>19.4</td>
-<td>0.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.50</th>
-<td>0.87</td>
-<td>19.4</td>
-<td>0.0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">0.55</th>
-<td>0.94</td>
-<td>40.6</td>
-<td>0.0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.60</th>
-<td>0.97</td>
-<td>97.2</td>
-<td>3.2</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">0.65</th>
-<td>0.98</td>
-<td>90.4</td>
-<td>3.4</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0.70</th>
-<td>0.98</td>
-<td>100.0</td>
-<td>19.4</td>
+<th data-quarto-table-cell-role="th">k = 100 contacts</th>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.12</td>
+<td>0.18</td>
+<td>0.70</td>
+<td>0.9</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
 </tr>
 </tbody>
 </table>
@@ -496,149 +524,238 @@ average share of like neighbors: start 0.49, end 0.84</code></pre>
 </div>
 </div>
 </div>
-<div id="898f6181" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:56.545856Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:56.545636Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:56.680077Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:56.679041Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ax.scatter(sweep[<span class="st">"threshold"</span>], sweep[<span class="st">"like_share"</span>], s<span class="op">=</span><span class="dv">12</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"one run"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ax.plot(summary.index, summary[<span class="st">"like_share"</span>], color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"mean of 5 runs"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="fl">0.5</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Threshold: share of like neighbors each agent wants"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Like-neighbor share at the end"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="65629030" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.168100Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.167857Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.277913Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.276564Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sweep.plot(ax<span class="op">=</span>ax, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ax.axvline(tip, color<span class="op">=</span><span class="st">"gray"</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="st">"mean-field critical mass"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Seed share $x_0$ (early adopters at the start)"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Share of 40 campuses where the new app wins"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week15_files/figure-html/cell-7-output-1.png" width="517" height="325" class="figure-img"></p>
+<p><img src="week15_files/figure-html/cell-8-output-1.png" width="517" height="356" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Three things to notice:</p>
+<p>What to take from the sweep:</p>
 <ol type="1">
-<li><strong>A tipping point.</strong> Up to a threshold of 0.25 few agents move and the city stays fairly mixed (near 0.5, the dashed line). Between 0.25 and 0.3 segregation jumps, and it keeps rising after that.</li>
-<li><strong>Too picky to settle.</strong> At thresholds of 0.6 and above the model hits <code>max_rounds</code> with many agents still unhappy: there aren’t enough suitable neighborhoods, so agents keep moving. Check the <code>rounds</code> and <code>unhappy</code> columns: an ABM that didn’t converge isn’t wrong, but you must report it.</li>
-<li><strong>Variation across seeds</strong> is small here, so 5 runs are enough. For a noisier model, use more and show the spread.</li>
+<li><strong>A tipping point.</strong> Success jumps from almost never to almost always over a narrow range of seed shares. Going from a 25% to a 40% seed changes the <em>kind</em> of outcome, not just its size.</li>
+<li><strong>The ABM and theory agree when students have many contacts.</strong> With <span class="math inline">\(k = 100\)</span> the jump is centered near the mean-field 0.337. The map is the <strong>many-contacts limit</strong> of the ABM.</li>
+<li><strong>With few contacts, the answer moves.</strong> With <span class="math inline">\(k = 20\)</span> the transition happens at a <em>lower</em> seed share and is more spread out. A student with few contacts sees a noisy share, and the noise lets some students adopt who would not have by the average. This is a gap between the ABM and the analytical model that you can <strong>explain by an assumption</strong>: the map assumes every student sees the true campus share.</li>
+<li><strong>Check your stopping rule.</strong> Every run ended in an equilibrium (nobody wanted to change) rather than at the period cap; if some had not, we would need to say so.</li>
 </ol>
 </section>
-<section id="an-economic-abm-random-exchange-and-the-wealth-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="an-economic-abm-random-exchange-and-the-wealth-distribution">3. An economic ABM: random exchange and the wealth distribution</h2>
-<p>Start 1,000 agents with <strong>equal wealth</strong> of 10. Each period, random pairs of agents meet; in each pair, one of them (chosen by a coin flip) gives the other $1, if it has $1 to give. Nobody is more skilled or more patient than anyone else. What does the wealth distribution look like after a long time?</p>
-<p>This has an <strong>analytical answer</strong>: the exchange is like energy moving between gas molecules, and statistical physics predicts that wealth settles into an <strong>exponential distribution</strong> with the same mean <span class="math inline">\(\bar w\)</span>, <span class="math inline">\(f(w) = \tfrac{1}{\bar w} e^{-w/\bar w}\)</span> (Drăgulescu and Yakovenko, 2000). Because our agents trade whole dollars, the exact prediction is the whole-number version of the exponential (a <em>geometric</em> distribution), whose Gini coefficient is <span class="math inline">\((1 + \bar w)/(1 + 2\bar w)\)</span>: <span class="math inline">\(11/21 \approx 0.524\)</span> when <span class="math inline">\(\bar w = 10\)</span>, and close to the exponential’s <span class="math inline">\(0.5\)</span> for large <span class="math inline">\(\bar w\)</span>. That gives us a way to <strong>verify</strong> the ABM.</p>
-<div id="cc8fcaff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:56.682649Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:56.682445Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:56.794950Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:56.793867Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gini(w):</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Gini coefficient: 0 = perfect equality, 1 = one agent has everything."""</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> np.sort(np.asarray(w, dtype<span class="op">=</span><span class="bu">float</span>))</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(w)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">2</span> <span class="op">*</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>) <span class="op">-</span> n <span class="op">-</span> <span class="dv">1</span>) <span class="op">@</span> w <span class="op">/</span> (n <span class="op">*</span> w.<span class="bu">sum</span>())</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_exchange(n<span class="op">=</span><span class="dv">1000</span>, w0<span class="op">=</span><span class="dv">10</span>, periods<span class="op">=</span><span class="dv">2000</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    wealth <span class="op">=</span> np.full(n, w0)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    ginis <span class="op">=</span> []</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(periods):</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        order <span class="op">=</span> rng.permutation(n)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        giver, taker <span class="op">=</span> order[: n <span class="op">//</span> <span class="dv">2</span>], order[n <span class="op">//</span> <span class="dv">2</span>:]   <span class="co"># n/2 random pairs</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        flip <span class="op">=</span> rng.uniform(size<span class="op">=</span>n <span class="op">//</span> <span class="dv">2</span>) <span class="op">&lt;</span> <span class="fl">0.5</span>             <span class="co"># who gives in each pair</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        giver, taker <span class="op">=</span> np.where(flip, giver, taker), np.where(flip, taker, giver)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        can <span class="op">=</span> wealth[giver] <span class="op">&gt;</span> <span class="dv">0</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        wealth[giver[can]] <span class="op">-=</span> <span class="dv">1</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        wealth[taker[can]] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        ginis.append(gini(wealth))</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wealth, np.array(ginis)</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>wealth, ginis <span class="op">=</span> run_exchange(seed<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>gini_theory <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">10</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">10</span>)</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total wealth conserved: </span><span class="sc">{</span>wealth<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> (started with </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> <span class="dv">10</span><span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Gini, average over the last 1,000 periods: </span><span class="sc">{</span>ginis[<span class="op">-</span><span class="dv">1000</span>:]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">  (theory: </span><span class="sc">{</span>gini_theory<span class="sc">:.3f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>total wealth conserved: 10000 (started with 10000)
-Gini, average over the last 1,000 periods: 0.528  (theory: 0.524)</code></pre>
-</div>
-</div>
-<p>The pairs are drawn with one random permutation per period, so the whole period is vectorized: no loop over agents. Now compare the simulated distribution with the analytical one:</p>
-<div id="619a14ca" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:56.797206Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:56.796987Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:57.100330Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:57.099125Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.5</span>))</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax1.plot(ginis)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax1.axhline(gini_theory, color<span class="op">=</span><span class="st">"tab:red"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"theory: </span><span class="sc">{</span>gini_theory<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"Period"</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Gini"</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Inequality emerges from equal starts"</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ax1.legend()</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.arange(<span class="dv">0</span>, wealth.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">2</span>) <span class="op">-</span> <span class="fl">0.5</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>ax2.hist(wealth, bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"simulated"</span>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.linspace(<span class="dv">0</span>, wealth.<span class="bu">max</span>(), <span class="dv">200</span>)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>ax2.plot(w, np.exp(<span class="op">-</span>w <span class="op">/</span> <span class="dv">10</span>) <span class="op">/</span> <span class="dv">10</span>, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="vs">r"exponential, mean 10"</span>)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Wealth"</span>)</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">"Density"</span>)</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>ax2.legend()</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="does-who-knows-whom-matter" class="level2">
+<h2 class="anchored" data-anchor-id="does-who-knows-whom-matter">5. Does who knows whom matter?</h2>
+<p>The <code>random</code> network connects each student to <span class="math inline">\(k\)</span> people from the whole campus. Real friendship networks are <strong>local</strong>: people near each other (same dorm, same major) know each other. Run the same model on a <code>ring</code>, where each student’s contacts are their nearest neighbors, and look at who ends up on the new app, starting from a 50% seed: each row below is one campus laid out in order along the ring (dark = on the new app). With random contacts, where the seeds sit does not matter. On the ring, try seeds scattered at random and seeds all in one block.</p>
+<div id="e0bf2107" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.280053Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.279849Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.424713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.423612Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cases <span class="op">=</span> [(<span class="st">"random contacts (where the seeds sit does not matter)"</span>, <span class="st">"random"</span>, <span class="va">False</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds scattered"</span>, <span class="st">"ring"</span>, <span class="va">False</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds in one block"</span>, <span class="st">"ring"</span>, <span class="va">True</span>)]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (title, kind, block) <span class="kw">in</span> <span class="bu">zip</span>(axes, cases):</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    path, final <span class="op">=</span> simulate(<span class="fl">0.5</span>, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    ax.imshow(np.tile(final, (<span class="dv">8</span>, <span class="dv">1</span>)), cmap<span class="op">=</span><span class="st">"Greys"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="fl">1.3</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks([])</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="ss">f"</span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>, rotation<span class="op">=</span><span class="dv">0</span>, labelpad<span class="op">=</span><span class="dv">18</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">9</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"Position on the ring (the number at left is the final share on the new app)"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week15_files/figure-html/cell-9-output-1.png" width="854" height="326" class="figure-img"></p>
+<p><img src="week15_files/figure-html/cell-9-output-1.png" width="854" height="259" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The ABM matches the theory: the Gini settles near 0.52 and wobbles around it from period to period, and the histogram follows the exponential curve. That is evidence the code is right. Now we can trust it on a version theory can’t solve as easily. Suppose agents <strong>save</strong>: an agent only risks a fraction of its wealth, so a poor agent rarely hits zero. Variations like this are a one-line change to the ABM and a research paper for the analytical model. That is the case for ABMs in one sentence.</p>
-<p><strong>Verify, then extend</strong> is the workflow for every ABM you build, including the agent-based model lab: first reproduce a case with a known answer, then change one assumption and ask what changes.</p>
+<div id="8bf8e18b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.427051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.426850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.897104Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.896026Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind <span class="kw">in</span> [<span class="st">"random"</span>, <span class="st">"ring"</span>]:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> block <span class="kw">in</span> [<span class="va">False</span>, <span class="va">True</span>]:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> x0 <span class="kw">in</span> [<span class="fl">0.3</span>, <span class="fl">0.45</span>, <span class="fl">0.6</span>]:</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            finals <span class="op">=</span> [simulate(x0, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"contacts"</span>: kind, <span class="st">"seeds"</span>: <span class="st">"one block"</span> <span class="cf">if</span> block <span class="cf">else</span> <span class="st">"scattered"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"seed share"</span>: x0, <span class="st">"mean final share"</span>: np.mean(finals)})</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).pivot(index<span class="op">=</span>[<span class="st">"contacts"</span>, <span class="st">"seeds"</span>], columns<span class="op">=</span><span class="st">"seed share"</span>, values<span class="op">=</span><span class="st">"mean final share"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">seed share</th>
+<th data-quarto-table-cell-role="th">0.30</th>
+<th data-quarto-table-cell-role="th">0.45</th>
+<th data-quarto-table-cell-role="th">0.60</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">contacts</th>
+<th data-quarto-table-cell-role="th">seeds</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">random</th>
+<th data-quarto-table-cell-role="th">one block</th>
+<td>0.47</td>
+<td>0.96</td>
+<td>0.96</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scattered</th>
+<td>0.47</td>
+<td>0.96</td>
+<td>0.96</td>
+</tr>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">ring</th>
+<th data-quarto-table-cell-role="th">one block</th>
+<td>0.43</td>
+<td>0.54</td>
+<td>0.66</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scattered</th>
+<td>0.42</td>
+<td>0.64</td>
+<td>0.84</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>On a <strong>local</strong> network there is no sharp tipping point and <strong>no clean victory</strong>. A 60% seed that tips a random-contact campus all the way to 96% leaves the ring with only 66% to 84% on the new app: the campus ends <strong>split</strong> into stretches of new-app and old-app users, and students in the middle of an old-app stretch have no reason to move. A bigger seed buys a bigger but still partial migration, and <strong>where the seeds sit matters</strong>: scattered seeds beat one block (84% against 66% at a 60% seed), because scattered seeds are next to many more students. The mean-field map cannot show any of this because it has no geography. That is the case for an ABM: <strong>local interaction</strong> and <strong>who is next to whom</strong> change the answer, and you can test how.</p>
 </section>
-<section id="the-same-model-in-mesa" class="level2">
-<h2 class="anchored" data-anchor-id="the-same-model-in-mesa">4. The same model in Mesa</h2>
-<p><strong>Mesa</strong> is a Python framework for ABMs. It provides the bookkeeping: an <code>Agent</code> class with a unique id, a <code>Model</code> that holds the agents and the random number generator, spaces (grids and networks), and a <code>DataCollector</code> that records outcomes each step. You write each agent’s <code>step</code> and the model’s <code>step</code>. Here is the random-exchange model again (this is also the example in Mesa’s own tutorial):</p>
-<div id="63835ef3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T18:10:57.102339Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T18:10:57.102129Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T18:10:58.691063Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T18:10:58.675658Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trader(mesa.Agent):</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, model, wealth):</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(model)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.wealth <span class="op">=</span> wealth</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> give(<span class="va">self</span>):</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.wealth <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>            other <span class="op">=</span> <span class="va">self</span>.random.choice(<span class="va">self</span>.model.agents)   <span class="co"># Mesa's seeded random generator</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>            other.wealth <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.wealth <span class="op">-=</span> <span class="dv">1</span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ExchangeModel(mesa.Model):</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, n<span class="op">=</span><span class="dv">1000</span>, w0<span class="op">=</span><span class="dv">10</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(rng<span class="op">=</span>seed)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        Trader.create_agents(<span class="va">self</span>, n, wealth<span class="op">=</span>w0)</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.datacollector <span class="op">=</span> mesa.DataCollector(</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>            model_reporters<span class="op">=</span>{<span class="st">"Gini"</span>: <span class="kw">lambda</span> m: gini([a.wealth <span class="cf">for</span> a <span class="kw">in</span> m.agents])})</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.agents.shuffle_do(<span class="st">"give"</span>)      <span class="co"># every agent gives once, in random order</span></span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.datacollector.collect(<span class="va">self</span>)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> ExchangeModel(seed<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">300</span>):</span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    model.step()</span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> model.datacollector.get_model_vars_dataframe()</span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mesa version, Gini after 300 steps: </span><span class="sc">{</span>history[<span class="st">'Gini'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="level2">
+<h2 class="anchored" data-anchor-id="a-policy-question-seed-the-campus-or-lower-the-switching-cost">6. A policy question: seed the campus or lower the switching cost?</h2>
+<p>The IT department has two levers. It can pay for <strong>early adopters</strong> (raise <span class="math inline">\(x_0\)</span>), or invest in a <strong>migration tool</strong> that moves chat history and lowers the switching cost <span class="math inline">\(c\)</span>. The map shows how they trade off. For each <span class="math inline">\(c\)</span>, find the equilibria of <span class="math inline">\(F\)</span>, and the <strong>critical mass</strong> is the middle one (when there are three):</p>
+<div id="84edb3dc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.899391Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.899195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.033116Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.032013Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> np.arange(<span class="fl">0.8</span>, <span class="fl">2.41</span>, <span class="fl">0.05</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>critical <span class="op">=</span> [fixed_points(cost<span class="op">=</span>c) <span class="cf">for</span> c <span class="kw">in</span> costs]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>crit_mass <span class="op">=</span> [fp[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(fp) <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> np.nan <span class="cf">for</span> fp <span class="kw">in</span> critical]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>ax.plot(costs, crit_mass, marker<span class="op">=</span><span class="st">"."</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Switching cost $c$"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Critical mass: seed share needed"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Where the curve ends, there is no critical mass to reach"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"seed share needed (mean-field critical mass), by switching cost:"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.Series(crit_mass, index<span class="op">=</span>costs).loc[[<span class="fl">1.4</span>, <span class="fl">1.5</span>, <span class="fl">1.55</span>, <span class="fl">1.6</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">1.9</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week15_files/figure-html/cell-11-output-1.png" width="517" height="371" class="figure-img"></p>
+</figure>
+</div>
+</div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mesa version, Gini after 300 steps: 0.487</code></pre>
+<pre><code>seed share needed (mean-field critical mass), by switching cost:
+1.40      NaN
+1.50      NaN
+1.55    0.251
+1.60    0.337
+1.70    0.449
+1.80    0.551
+1.90    0.663</code></pre>
 </div>
 </div>
-<p>The rule is slightly different (each agent gives once per step to anyone, rather than in pairs), so the path differs a little, but it heads for the same neighborhood (a Gini of about 0.5). Mesa pays off for bigger models: agents of several kinds, agents on a grid or network, many reported variables, and batch runs over parameters (<code>mesa.batch_run</code>). For a small model, plain NumPy as in Sections 1 to 3 is shorter and faster, and it’s what the lab uses. Mesa’s API changes between versions; the course environment pins one version, so code from the web written for another version may need small changes (the <a href="https://mesa.readthedocs.io/">Mesa documentation</a> shows the current one).</p>
+<p>The critical mass <strong>rises with the switching cost</strong>: about 25% of the campus at <span class="math inline">\(c = 1.55\)</span>, 34% at 1.6, 55% at 1.8. At the left end of the curve it <strong>disappears</strong> (a missing value in the table): once <span class="math inline">\(c\)</span> falls to about 1.5 the low equilibrium is gone, so even a campus with <em>no</em> seed (only the students who like the new app on their own) climbs all the way to the high equilibrium. Test it with the ABM: lower the cost from 1.6 to 1.3 and start with <strong>no</strong> seed at all.</p>
+<div id="15e95569" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:19.035231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:19.035056Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.268525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.266719Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cost_new <span class="kw">in</span> [<span class="fl">1.6</span>, <span class="fl">1.3</span>]:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    finals <span class="op">=</span> [simulate(<span class="fl">0.0</span>, cost<span class="op">=</span>cost_new, k<span class="op">=</span><span class="dv">50</span>, n<span class="op">=</span><span class="dv">2000</span>, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"switching cost </span><span class="sc">{</span>cost_new<span class="sc">}</span><span class="ss">, no seeds: mean final share </span><span class="sc">{</span>np<span class="sc">.</span>mean(finals)<span class="sc">:.2f}</span><span class="ss"> (20 campuses)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>switching cost 1.6, no seeds: mean final share 0.13 (20 campuses)
+switching cost 1.3, no seeds: mean final share 0.98 (20 campuses)</code></pre>
+</div>
+</div>
+<p>So <strong>a modest cut in the switching cost (from 1.6 to 1.3, less than a fifth) can replace a seed program of a third of the campus</strong>, and the cut matters most near the threshold, where a small change in <span class="math inline">\(c\)</span> makes the critical mass jump. That is the kind of comparison a policy maker needs. Remember the limits: this is a toy model with made-up parameters. The method is the point: describe, code, verify against theory, sweep, and compare policies.</p>
 </section>
 <section id="a-checklist-for-any-abm" class="level2">
-<h2 class="anchored" data-anchor-id="a-checklist-for-any-abm">5. A checklist for any ABM</h2>
+<h2 class="anchored" data-anchor-id="a-checklist-for-any-abm">7. A checklist for any ABM</h2>
 <ol type="1">
-<li><strong>Describe it in words first:</strong> the agents and what they know, the rule each follows, the order of events in a step, and what you measure. If you can’t write that paragraph, the code will be wrong.</li>
+<li><strong>Describe it in words first:</strong> the agents and what they know, the rule each follows, the order of events in a period, and what you measure. If you can’t write that paragraph, the code will be wrong.</li>
 <li><strong>Seed everything</strong> with one <code>rng</code> you pass around, so a run can be reproduced.</li>
-<li><strong>Verify:</strong> reproduce a case with a known answer (an analytical model, a limiting case, a conservation law like total wealth).</li>
-<li><strong>Repeat:</strong> report the mean and spread over many seeds, not one run.</li>
-<li><strong>Check convergence:</strong> did it settle, or did you stop it? Plot the outcome over time.</li>
+<li><strong>Verify:</strong> reproduce a case with a known answer (an analytical model, a limiting case, a conservation law). Here, the mean-field map.</li>
+<li><strong>Repeat:</strong> report the share of successes or the mean and spread over many seeds, not one run.</li>
+<li><strong>Check convergence:</strong> did the run reach an equilibrium, or did you stop it?</li>
 <li><strong>Sweep the parameters</strong> that matter and look for tipping points.</li>
-<li><strong>Compare with the analytical model</strong> and explain any difference: which assumption of the ABM (heterogeneity, local interaction, rules of thumb, randomness) causes it?</li>
+<li><strong>Compare with the analytical model</strong> and explain any difference: which assumption of the ABM (few contacts, local interaction, noise, heterogeneity) causes it?</li>
 </ol>
+<p><strong>Verify, then extend</strong> is the workflow for every ABM you build, including the capstone’s if you choose one, and for the zero-intelligence market of Problem Set 15.</p>
 </section>
-<section id="the-agent-based-model-lab" class="level2">
-<h2 class="anchored" data-anchor-id="the-agent-based-model-lab">6. The agent-based model lab</h2>
-<p>This week’s two class sessions are work time for the <strong>agent-based model lab</strong>, worth 10% of your grade. It appears in the <code>abmlab15</code> folder of your repository; work individually or in a pair. You build a market of buyers and sellers who trade with <strong>no intelligence at all</strong>, bidding at random subject only to never trading at a loss, and test whether the market still finds the competitive equilibrium you’d compute from supply and demand. The due date is in Canvas.</p>
+<section id="the-same-model-in-mesa" class="level2">
+<h2 class="anchored" data-anchor-id="the-same-model-in-mesa">8. ◇ The same model in Mesa</h2>
+<p><em>This section is optional (◇). Skipping it costs nothing.</em></p>
+<p><strong>Mesa</strong> is a Python framework for ABMs. It provides the bookkeeping: an <code>Agent</code> class, a <code>Model</code> that holds the agents and the random number generator, spaces and networks, and a <code>DataCollector</code> that records outcomes each step. You write what each agent does and what the model does each step. Here is the adoption model with <code>random</code> contacts. Mesa makes you decide the order of events explicitly: first every agent decides, then a random half act on it.</p>
+<div id="507b827c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:19.270697Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:19.270497Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.556894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.555821Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"IProgress not found"</span>)   <span class="co"># harmless notice from a Mesa dependency</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mesa</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Student(mesa.Agent):</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, model, adopted):</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(model)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.taste <span class="op">=</span> <span class="va">self</span>.random.gauss(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.adopted <span class="op">=</span> adopted</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.contacts <span class="op">=</span> []</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> decide(<span class="va">self</span>):</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        share <span class="op">=</span> <span class="bu">sum</span>(c.adopted <span class="cf">for</span> c <span class="kw">in</span> <span class="va">self</span>.contacts) <span class="op">/</span> <span class="bu">len</span>(<span class="va">self</span>.contacts)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.wants <span class="op">=</span> (<span class="va">self</span>.taste <span class="op">+</span> <span class="va">self</span>.model.gamma <span class="op">*</span> share) <span class="op">&gt;=</span> <span class="va">self</span>.model.cost</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> act(<span class="va">self</span>):</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.random.random() <span class="op">&lt;</span> <span class="fl">0.5</span>:</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.adopted <span class="op">=</span> <span class="va">self</span>.wants</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AdoptionModel(mesa.Model):</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, x0, n<span class="op">=</span><span class="dv">500</span>, k<span class="op">=</span><span class="dv">20</span>, gamma<span class="op">=</span><span class="fl">3.5</span>, cost<span class="op">=</span><span class="fl">1.6</span>, seed<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(rng<span class="op">=</span>seed)</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.gamma, <span class="va">self</span>.cost <span class="op">=</span> gamma, cost</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>        seeded <span class="op">=</span> <span class="bu">set</span>(<span class="va">self</span>.random.sample(<span class="bu">range</span>(n), <span class="bu">int</span>(<span class="bu">round</span>(x0 <span class="op">*</span> n))))</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>            Student(<span class="va">self</span>, adopted<span class="op">=</span>i <span class="kw">in</span> seeded)</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> s <span class="kw">in</span> <span class="va">self</span>.agents:</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>            s.contacts <span class="op">=</span> <span class="va">self</span>.random.sample(<span class="bu">list</span>(<span class="va">self</span>.agents), k)</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.datacollector <span class="op">=</span> mesa.DataCollector(</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>            model_reporters<span class="op">=</span>{<span class="st">"share"</span>: <span class="kw">lambda</span> m: np.mean([a.adopted <span class="cf">for</span> a <span class="kw">in</span> m.agents])})</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.agents.do(<span class="st">"decide"</span>)</span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.agents.do(<span class="st">"act"</span>)</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.datacollector.collect(<span class="va">self</span>)</span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0 <span class="kw">in</span> [<span class="fl">0.2</span>, <span class="fl">0.45</span>]:</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> AdoptionModel(x0, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">40</span>):</span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>        model.step()</span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Mesa, seed share </span><span class="sc">{</span>x0<span class="sc">}</span><span class="ss">: share on the new app after 40 periods = </span><span class="sc">{</span>model<span class="sc">.</span>datacollector<span class="sc">.</span>get_model_vars_dataframe()[<span class="st">'share'</span>]<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mesa, seed share 0.2: share on the new app after 40 periods = 0.18
+Mesa, seed share 0.45: share on the new app after 40 periods = 0.95</code></pre>
+</div>
+</div>
+<p>Mesa gives the same two outcomes as the NumPy version. For a model this small, NumPy is shorter and faster, which is why the lab uses it; Mesa pays off for bigger models with several kinds of agents, agents on a grid or network, many reported variables, and batch runs over parameters (<code>mesa.batch_run</code>). Mesa’s API changes between versions, and the course environment pins one version, so code from the web written for another version may need small changes (the <a href="https://mesa.readthedocs.io/">Mesa documentation</a> shows the current one).</p>
+</section>
+<section id="in-class-lab-and-problem-set" class="level2">
+<h2 class="anchored" data-anchor-id="in-class-lab-and-problem-set">9. In-class lab and problem set</h2>
+<p><strong>Lab 15</strong> (<code>lab15</code>) appears in your repository at the start of the second class session (pull to see it). You work in pairs with the model of this notebook: check the benchmark with different parameters, compare the ABM with it, and compare two policies. <strong>Problem Set 15</strong> (<code>probset15</code>) applies the same workflow to a market: traders with <em>no intelligence at all</em>, who never trade at a loss, and a test of whether the market still finds the competitive equilibrium you can compute from supply and demand.</p>
 </section>
 <section id="capstone-corner" class="level2">
 <h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
@@ -647,7 +764,7 @@ Gini, average over the last 1,000 periods: 0.528  (theory: 0.524)</code></pre>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
 <p><strong>Week 16:</strong> Capstone presentations, in our final exam period (finals week). There is no new reading, lab, or problem set.</p>
-<p><strong>Reminder, due from this week:</strong> Finish the agent-based model lab (<code>abmlab15</code>). Exact dates are in Canvas.</p>
+<p><strong>Reminder, due from this week:</strong> Lab 15 is pushed by 11:50:59 am Thursday. Problem Set 15’s due date is in Canvas.</p>
 
 
 </section>

@@ -162,6 +162,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#missing-package" id="toc-missing-package" class="nav-link" data-scroll-target="#missing-package">A notebook says “No module named numpy” (or asks me to select a kernel)</a></li>
   <li><a href="#i-pressed-ctrlw-or-another-shortcut-and-my-browser-tab-closed" id="toc-i-pressed-ctrlw-or-another-shortcut-and-my-browser-tab-closed" class="nav-link" data-scroll-target="#i-pressed-ctrlw-or-another-shortcut-and-my-browser-tab-closed">I pressed Ctrl+W (or another shortcut) and my browser tab closed</a></li>
   <li><a href="#will-i-run-out-of-codespace-time" id="toc-will-i-run-out-of-codespace-time" class="nav-link" data-scroll-target="#will-i-run-out-of-codespace-time">Will I run out of codespace time?</a></li>
+  <li><a href="#out-of-hours" id="toc-out-of-hours" class="nav-link" data-scroll-target="#out-of-hours">I ran out of codespace time</a></li>
   <li><a href="#my-codespace-disappeared" id="toc-my-codespace-disappeared" class="nav-link" data-scroll-target="#my-codespace-disappeared">My codespace disappeared</a></li>
   <li><a href="#pull-fails-after-i-worked-in-a-codespace-and-on-my-laptop" id="toc-pull-fails-after-i-worked-in-a-codespace-and-on-my-laptop" class="nav-link" data-scroll-target="#pull-fails-after-i-worked-in-a-codespace-and-on-my-laptop">“Pull” fails after I worked in a codespace and on my laptop</a></li>
   </ul></li>
@@ -258,7 +259,25 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="will-i-run-out-of-codespace-time" class="level3">
 <h3 class="anchored" data-anchor-id="will-i-run-out-of-codespace-time">Will I run out of codespace time?</h3>
-<p>Unlikely if you stop your codespace when you’re done. Your account includes about 60 hours a month, or 90 with GitHub student benefits. Check your usage under <strong>Settings &gt; Billing</strong> on GitHub. To use less: close the tab when you’re done (it stops after 30 idle minutes), or stop it right away at <a href="https://github.com/codespaces">github.com/codespaces</a> (<strong>⋯ &gt; Stop codespace</strong>). If you’re about to run out, <a href="./setup-local.html">set up your own computer</a> as a backup.</p>
+<p>Not if you stop your codespace when you’re done. A free account includes about 60 hours a month (about 90 with GitHub student benefits), and only <em>running</em> time counts. The most common cause of running out is leaving a codespace running: <strong>closing the browser tab does not stop it.</strong> To use less:</p>
+<ol type="1">
+<li>Stop it at <a href="https://github.com/codespaces">github.com/codespaces</a> (<strong>⋯ &gt; Stop codespace</strong>).</li>
+<li>Set your default idle timeout to 15 minutes (it starts at 30): profile picture &gt; <strong>Settings &gt; Codespaces &gt; Default idle timeout</strong>.</li>
+<li>Keep one codespace, and delete old ones.</li>
+<li>Check your usage under <strong>Settings &gt; Billing and licensing</strong>.</li>
+</ol>
+<p>Full steps are in <a href="./workflow.html#conserve">Make your hours last</a>.</p>
+</section>
+<section id="out-of-hours" class="level3">
+<h3 class="anchored" data-anchor-id="out-of-hours">I ran out of codespace time</h3>
+<p>GitHub then blocks starting or reopening codespaces until your allowance resets at the start of the next month. Your pushed work is safe, and it is all still in your repo.</p>
+<ol type="1">
+<li><strong>Don’t add a credit card or raise a spending limit</strong> to get more hours.</li>
+<li><strong>Check student benefits.</strong> If your GitHub Education application is approved, your allowance rises from about 60 to about 90 hours. See <a href="./setup.html#student-benefits">Get GitHub student benefits</a>.</li>
+<li><strong>Work on your own computer</strong> with <a href="./setup-local.html">Positron</a>. It’s free, has no time limit, and uses the same repo: pull before you start, and push when you finish.</li>
+<li><strong>No computer of your own?</strong> Post on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a> right away, before a deadline, and we’ll work something out.</li>
+<li><strong>Unpushed work in a blocked codespace?</strong> Open <a href="https://github.com/codespaces">github.com/codespaces</a>; GitHub may still let you export your changes to a new branch there (<strong>⋯ &gt; Export changes to a branch</strong>).</li>
+</ol>
 </section>
 <section id="my-codespace-disappeared" class="level3">
 <h3 class="anchored" data-anchor-id="my-codespace-disappeared">My codespace disappeared</h3>
