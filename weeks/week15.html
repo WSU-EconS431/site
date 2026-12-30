@@ -228,8 +228,8 @@ window.Quarto = {
   <li><a href="#an-analytical-benchmark-the-mean-field-map" id="toc-an-analytical-benchmark-the-mean-field-map" class="nav-link" data-scroll-target="#an-analytical-benchmark-the-mean-field-map">2. An analytical benchmark: the mean-field map</a></li>
   <li><a href="#the-agent-based-model" id="toc-the-agent-based-model" class="nav-link" data-scroll-target="#the-agent-based-model">3. The agent-based model</a></li>
   <li><a href="#many-runs-where-is-the-tipping-point" id="toc-many-runs-where-is-the-tipping-point" class="nav-link" data-scroll-target="#many-runs-where-is-the-tipping-point">4. Many runs: where is the tipping point?</a></li>
-  <li><a href="#does-who-knows-whom-matter" id="toc-does-who-knows-whom-matter" class="nav-link" data-scroll-target="#does-who-knows-whom-matter">5. Does who knows whom matter?</a></li>
-  <li><a href="#a-policy-question-seed-the-campus-or-lower-the-switching-cost" id="toc-a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="nav-link" data-scroll-target="#a-policy-question-seed-the-campus-or-lower-the-switching-cost">6. A policy question: seed the campus or lower the switching cost?</a></li>
+  <li><a href="#a-policy-question-seed-the-campus-or-lower-the-switching-cost" id="toc-a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="nav-link" data-scroll-target="#a-policy-question-seed-the-campus-or-lower-the-switching-cost">5. A policy question: seed the campus or lower the switching cost?</a></li>
+  <li><a href="#does-who-knows-whom-matter" id="toc-does-who-knows-whom-matter" class="nav-link" data-scroll-target="#does-who-knows-whom-matter">6. ◇ Does who knows whom matter?</a></li>
   <li><a href="#a-checklist-for-any-abm" id="toc-a-checklist-for-any-abm" class="nav-link" data-scroll-target="#a-checklist-for-any-abm">7. A checklist for any ABM</a></li>
   <li><a href="#the-same-model-in-mesa" id="toc-the-same-model-in-mesa" class="nav-link" data-scroll-target="#the-same-model-in-mesa">8. ◇ The same model in Mesa</a></li>
   <li><a href="#in-class-lab-and-problem-set" id="toc-in-class-lab-and-problem-set" class="nav-link" data-scroll-target="#in-class-lab-and-problem-set">9. In-class lab and problem set</a></li>
@@ -271,7 +271,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 15</strong> (<code>lab15</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 15</strong> (<code>probset15</code>): a market of traders with no intelligence at all, tested against the supply-and-demand equilibrium. Released Monday; the due date is in Canvas (finals week is next).</li>
+<li><strong>Problem Set 15</strong> (<code>probset15</code>): the same workflow on a new setting, farms deciding whether to adopt precision irrigation. Released Monday; the due date is in Canvas (finals week is next).</li>
 <li><strong>Capstone:</strong> finish your analysis; presentations are next week.</li>
 </ul>
 <p>Every model so far jumped straight to the outcome: solve for the price where demand equals supply, or the plan that maximizes a payoff. An <strong>agent-based model (ABM)</strong> simulates the individuals instead, one decision at a time, following simple rules, and lets the outcome <strong>emerge</strong> from how they interact. It is the tool for questions where people <strong>depend on each other’s choices</strong> and where who knows whom may matter.</p>
@@ -285,6 +285,7 @@ window.Quarto = {
 <li>run a parameter sweep over many seeded runs and read the result</li>
 <li>compare policies (seeding and lowering the switching cost) with the model</li>
 </ul>
+<p>The whole week is <strong>one model in three settings</strong>: this lecture (a campus app), Lab 15 (a different campus), and Problem Set 15 (farms adopting a new irrigation system). The skill you practice is the same each time.</p>
 <p>As in Week 14, the code is here to read and reuse, not to memorize. The skill is describing a model precisely enough that you (or an AI assistant) can code it, and then checking that the code does what the description says.</p>
 <div id="04a65097" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:14.293496Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:14.293290Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.229192Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.228137Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -309,6 +310,7 @@ a_i + \gamma\, s_i \;\ge\; c .
 <p><strong>Order of events.</strong> At the start a share <span class="math inline">\(x_0\)</span> of students, chosen at random, is already on the new app (the <strong>seed</strong>: early adopters, a department mandate, a free upgrade). Each period, every student computes whether they <em>want</em> the new app given what their contacts do now, and a random half of the students act on it (the other half keep what they have). We stop when nobody would want to change: an equilibrium. We measure the <strong>final share</strong> on the new app.</p>
 <p><strong>Parameters</strong> for this week’s example: <span class="math inline">\(\gamma = 3.5\)</span>, <span class="math inline">\(c = 1.6\)</span>, so a student with an average taste (<span class="math inline">\(a_i = 0\)</span>) needs more than <span class="math inline">\(1.6/3.5 \approx 46\%\)</span> of their contacts on the new app before switching pays.</p>
 <p>This is a <strong>coordination game</strong> like those of Week 12: the new app is worth more when others use it, so there are two kinds of equilibrium, nearly everyone on the old app and nearly everyone on the new, and the question is which one the campus lands in.</p>
+<p><strong>Link to Week 12.</strong> In Week 12’s coordination game every player was identical, and the mixed-strategy equilibrium (where each player is indifferent between the two choices, 1/3 of others on one side in our example) was the <strong>tipping point</strong>: above it the group moves to one equilibrium, below it to the other. Here students differ in their taste <span class="math inline">\(a_i\)</span>, which smooths that knife edge into a curve, but the idea is the same: the middle equilibrium of the map below is the tipping point, and the two outer equilibria are the two pure-strategy ones.</p>
 </section>
 <section id="an-analytical-benchmark-the-mean-field-map" class="level2">
 <h2 class="anchored" data-anchor-id="an-analytical-benchmark-the-mean-field-map">2. An analytical benchmark: the mean-field map</h2>
@@ -427,7 +429,7 @@ F(x) = \Pr(a_i \ge c - \gamma x) = 1 - \Phi(c - \gamma x),
 seed 20%: 15 periods, final share on the new app 0.086</code></pre>
 </div>
 </div>
-<p>Each period, <code>adopt[contacts]</code> looks up every student’s contacts at once and <code>.mean(axis=1)</code> gives each student’s share: there is no loop over students. Two seeds, two outcomes. To see whether the ABM agrees with the mean-field map, run several seeds from several starting shares and plot the paths against the map’s path:</p>
+<p>Reading the loop in plain words: (1) <code>adopt[contacts]</code> looks up, for every student, whether each of their contacts is on the new app, and <code>.mean(axis=1)</code> turns that into each student’s share <span class="math inline">\(s_i\)</span> (there is no loop over students); (2) <code>want</code> applies the rule <span class="math inline">\(a_i + \gamma s_i \ge c\)</span> to everyone at once; (3) if nobody’s choice would change, we have an equilibrium and stop; (4) otherwise a random half of the students act on what they want, and we record the new share. Those four lines are the whole model, and they are what you check when an AI assistant writes this for you. Two seeds, two outcomes. To see whether the ABM agrees with the mean-field map, run several seeds from several starting shares and plot the paths against the map’s path:</p>
 <div id="c87484e1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:15.545394Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:15.545215Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:15.826079Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:15.825189Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0, color <span class="kw">in</span> [(<span class="fl">0.20</span>, <span class="st">"tab:blue"</span>), (<span class="fl">0.30</span>, <span class="st">"tab:orange"</span>), (<span class="fl">0.40</span>, <span class="st">"tab:green"</span>)]:</span>
@@ -548,41 +550,89 @@ seed 20%: 15 periods, final share on the new app 0.086</code></pre>
 <li><strong>Check your stopping rule.</strong> Every run ended in an equilibrium (nobody wanted to change) rather than at the period cap; if some had not, we would need to say so.</li>
 </ol>
 </section>
-<section id="does-who-knows-whom-matter" class="level2">
-<h2 class="anchored" data-anchor-id="does-who-knows-whom-matter">5. Does who knows whom matter?</h2>
-<p>The <code>random</code> network connects each student to <span class="math inline">\(k\)</span> people from the whole campus. Real friendship networks are <strong>local</strong>: people near each other (same dorm, same major) know each other. Run the same model on a <code>ring</code>, where each student’s contacts are their nearest neighbors, and look at who ends up on the new app, starting from a 50% seed: each row below is one campus laid out in order along the ring (dark = on the new app). With random contacts, where the seeds sit does not matter. On the ring, try seeds scattered at random and seeds all in one block.</p>
-<div id="e0bf2107" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.280053Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.279849Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.424713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.423612Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cases <span class="op">=</span> [(<span class="st">"random contacts (where the seeds sit does not matter)"</span>, <span class="st">"random"</span>, <span class="va">False</span>),</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds scattered"</span>, <span class="st">"ring"</span>, <span class="va">False</span>),</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds in one block"</span>, <span class="st">"ring"</span>, <span class="va">True</span>)]</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (title, kind, block) <span class="kw">in</span> <span class="bu">zip</span>(axes, cases):</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    path, final <span class="op">=</span> simulate(<span class="fl">0.5</span>, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    ax.imshow(np.tile(final, (<span class="dv">8</span>, <span class="dv">1</span>)), cmap<span class="op">=</span><span class="st">"Greys"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="fl">1.3</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks([])</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="ss">f"</span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>, rotation<span class="op">=</span><span class="dv">0</span>, labelpad<span class="op">=</span><span class="dv">18</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">9</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"Position on the ring (the number at left is the final share on the new app)"</span>)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="level2">
+<h2 class="anchored" data-anchor-id="a-policy-question-seed-the-campus-or-lower-the-switching-cost">5. A policy question: seed the campus or lower the switching cost?</h2>
+<p>The IT department has two levers. It can pay for <strong>early adopters</strong> (raise <span class="math inline">\(x_0\)</span>), or invest in a <strong>migration tool</strong> that moves chat history and lowers the switching cost <span class="math inline">\(c\)</span>. The map shows how they trade off. For each <span class="math inline">\(c\)</span>, find the equilibria of <span class="math inline">\(F\)</span>, and the <strong>critical mass</strong> is the middle one (when there are three):</p>
+<div id="84edb3dc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.899391Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.899195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.033116Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.032013Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> np.arange(<span class="fl">0.8</span>, <span class="fl">2.41</span>, <span class="fl">0.05</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>critical <span class="op">=</span> [fixed_points(cost<span class="op">=</span>c) <span class="cf">for</span> c <span class="kw">in</span> costs]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>crit_mass <span class="op">=</span> [fp[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(fp) <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> np.nan <span class="cf">for</span> fp <span class="kw">in</span> critical]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax.plot(costs, crit_mass, marker<span class="op">=</span><span class="st">"."</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Switching cost $c$"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Critical mass: seed share needed"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Where the curve ends, there is no critical mass to reach"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"seed share needed (mean-field critical mass), by switching cost:"</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.Series(crit_mass, index<span class="op">=</span>costs).loc[[<span class="fl">1.4</span>, <span class="fl">1.5</span>, <span class="fl">1.55</span>, <span class="fl">1.6</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">1.9</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week15_files/figure-html/cell-9-output-1.png" width="854" height="259" class="figure-img"></p>
+<p><img src="week15_files/figure-html/cell-9-output-1.png" width="517" height="371" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>seed share needed (mean-field critical mass), by switching cost:
+1.40      NaN
+1.50      NaN
+1.55    0.251
+1.60    0.337
+1.70    0.449
+1.80    0.551
+1.90    0.663</code></pre>
+</div>
+</div>
+<p>The critical mass <strong>rises with the switching cost</strong>: about 25% of the campus at <span class="math inline">\(c = 1.55\)</span>, 34% at 1.6, 55% at 1.8. At the left end of the curve it <strong>disappears</strong> (a missing value in the table): once <span class="math inline">\(c\)</span> falls to about 1.5 the low equilibrium is gone, so even a campus with <em>no</em> seed (only the students who like the new app on their own) climbs all the way to the high equilibrium. Test it with the ABM: lower the cost from 1.6 to 1.3 and start with <strong>no</strong> seed at all.</p>
+<div id="15e95569" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:19.035231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:19.035056Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.268525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.266719Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cost_new <span class="kw">in</span> [<span class="fl">1.6</span>, <span class="fl">1.3</span>]:</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    finals <span class="op">=</span> [simulate(<span class="fl">0.0</span>, cost<span class="op">=</span>cost_new, k<span class="op">=</span><span class="dv">50</span>, n<span class="op">=</span><span class="dv">2000</span>, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"switching cost </span><span class="sc">{</span>cost_new<span class="sc">}</span><span class="ss">, no seeds: mean final share </span><span class="sc">{</span>np<span class="sc">.</span>mean(finals)<span class="sc">:.2f}</span><span class="ss"> (20 campuses)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>switching cost 1.6, no seeds: mean final share 0.13 (20 campuses)
+switching cost 1.3, no seeds: mean final share 0.98 (20 campuses)</code></pre>
+</div>
+</div>
+<p>So <strong>a modest cut in the switching cost (from 1.6 to 1.3, less than a fifth) can replace a seed program of a third of the campus</strong>, and the cut matters most near the threshold, where a small change in <span class="math inline">\(c\)</span> makes the critical mass jump. That is the kind of comparison a policy maker needs. Remember the limits: this is a toy model with made-up parameters. The method is the point: describe, code, verify against theory, sweep, and compare policies.</p>
+</section>
+<section id="does-who-knows-whom-matter" class="level2">
+<h2 class="anchored" data-anchor-id="does-who-knows-whom-matter">6. ◇ Does who knows whom matter?</h2>
+<p><em>This section is optional (◇). Skipping it costs nothing, and Lab 15’s ◇ question E4 covers it.</em></p>
+<p>The <code>random</code> network connects each student to <span class="math inline">\(k\)</span> people from the whole campus. Real friendship networks are <strong>local</strong>: people near each other (same dorm, same major) know each other. Run the same model on a <code>ring</code>, where each student’s contacts are their nearest neighbors, and look at who ends up on the new app, starting from a 50% seed: each row below is one campus laid out in order along the ring (dark = on the new app). With random contacts, where the seeds sit does not matter. On the ring, try seeds scattered at random and seeds all in one block.</p>
+<div id="e0bf2107" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.280053Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.279849Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.424713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.423612Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cases <span class="op">=</span> [(<span class="st">"random contacts (where the seeds sit does not matter)"</span>, <span class="st">"random"</span>, <span class="va">False</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds scattered"</span>, <span class="st">"ring"</span>, <span class="va">False</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>         (<span class="st">"local ring, seeds in one block"</span>, <span class="st">"ring"</span>, <span class="va">True</span>)]</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (title, kind, block) <span class="kw">in</span> <span class="bu">zip</span>(axes, cases):</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    path, final <span class="op">=</span> simulate(<span class="fl">0.5</span>, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    ax.imshow(np.tile(final, (<span class="dv">8</span>, <span class="dv">1</span>)), cmap<span class="op">=</span><span class="st">"Greys"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="fl">1.3</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks([])</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="ss">f"</span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>, rotation<span class="op">=</span><span class="dv">0</span>, labelpad<span class="op">=</span><span class="dv">18</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">9</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"Position on the ring (the number at left is the final share on the new app)"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week15_files/figure-html/cell-11-output-1.png" width="854" height="259" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="8bf8e18b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.427051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.426850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.897104Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.896026Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind <span class="kw">in</span> [<span class="st">"random"</span>, <span class="st">"ring"</span>]:</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> block <span class="kw">in</span> [<span class="va">False</span>, <span class="va">True</span>]:</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> x0 <span class="kw">in</span> [<span class="fl">0.3</span>, <span class="fl">0.45</span>, <span class="fl">0.6</span>]:</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            finals <span class="op">=</span> [simulate(x0, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"contacts"</span>: kind, <span class="st">"seeds"</span>: <span class="st">"one block"</span> <span class="cf">if</span> block <span class="cf">else</span> <span class="st">"scattered"</span>,</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"seed share"</span>: x0, <span class="st">"mean final share"</span>: np.mean(finals)})</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).pivot(index<span class="op">=</span>[<span class="st">"contacts"</span>, <span class="st">"seeds"</span>], columns<span class="op">=</span><span class="st">"seed share"</span>, values<span class="op">=</span><span class="st">"mean final share"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div id="8bf8e18b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.427051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.426850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:18.897104Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:18.896026Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind <span class="kw">in</span> [<span class="st">"random"</span>, <span class="st">"ring"</span>]:</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> block <span class="kw">in</span> [<span class="va">False</span>, <span class="va">True</span>]:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> x0 <span class="kw">in</span> [<span class="fl">0.3</span>, <span class="fl">0.45</span>, <span class="fl">0.6</span>]:</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>            finals <span class="op">=</span> [simulate(x0, kind<span class="op">=</span>kind, block<span class="op">=</span>block, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"contacts"</span>: kind, <span class="st">"seeds"</span>: <span class="st">"one block"</span> <span class="cf">if</span> block <span class="cf">else</span> <span class="st">"scattered"</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"seed share"</span>: x0, <span class="st">"mean final share"</span>: np.mean(finals)})</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).pivot(index<span class="op">=</span>[<span class="st">"contacts"</span>, <span class="st">"seeds"</span>], columns<span class="op">=</span><span class="st">"seed share"</span>, values<span class="op">=</span><span class="st">"mean final share"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div>
 
 
@@ -638,53 +688,6 @@ seed 20%: 15 periods, final share on the new app 0.086</code></pre>
 </div>
 <p>On a <strong>local</strong> network there is no sharp tipping point and <strong>no clean victory</strong>. A 60% seed that tips a random-contact campus all the way to 96% leaves the ring with only 66% to 84% on the new app: the campus ends <strong>split</strong> into stretches of new-app and old-app users, and students in the middle of an old-app stretch have no reason to move. A bigger seed buys a bigger but still partial migration, and <strong>where the seeds sit matters</strong>: scattered seeds beat one block (84% against 66% at a 60% seed), because scattered seeds are next to many more students. The mean-field map cannot show any of this because it has no geography. That is the case for an ABM: <strong>local interaction</strong> and <strong>who is next to whom</strong> change the answer, and you can test how.</p>
 </section>
-<section id="a-policy-question-seed-the-campus-or-lower-the-switching-cost" class="level2">
-<h2 class="anchored" data-anchor-id="a-policy-question-seed-the-campus-or-lower-the-switching-cost">6. A policy question: seed the campus or lower the switching cost?</h2>
-<p>The IT department has two levers. It can pay for <strong>early adopters</strong> (raise <span class="math inline">\(x_0\)</span>), or invest in a <strong>migration tool</strong> that moves chat history and lowers the switching cost <span class="math inline">\(c\)</span>. The map shows how they trade off. For each <span class="math inline">\(c\)</span>, find the equilibria of <span class="math inline">\(F\)</span>, and the <strong>critical mass</strong> is the middle one (when there are three):</p>
-<div id="84edb3dc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:18.899391Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:18.899195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.033116Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.032013Z&quot;}}" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> np.arange(<span class="fl">0.8</span>, <span class="fl">2.41</span>, <span class="fl">0.05</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>critical <span class="op">=</span> [fixed_points(cost<span class="op">=</span>c) <span class="cf">for</span> c <span class="kw">in</span> costs]</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>crit_mass <span class="op">=</span> [fp[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(fp) <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> np.nan <span class="cf">for</span> fp <span class="kw">in</span> critical]</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>))</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>ax.plot(costs, crit_mass, marker<span class="op">=</span><span class="st">"."</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Switching cost $c$"</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Critical mass: seed share needed"</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Where the curve ends, there is no critical mass to reach"</span>)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"seed share needed (mean-field critical mass), by switching cost:"</span>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.Series(crit_mass, index<span class="op">=</span>costs).loc[[<span class="fl">1.4</span>, <span class="fl">1.5</span>, <span class="fl">1.55</span>, <span class="fl">1.6</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">1.9</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week15_files/figure-html/cell-11-output-1.png" width="517" height="371" class="figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>seed share needed (mean-field critical mass), by switching cost:
-1.40      NaN
-1.50      NaN
-1.55    0.251
-1.60    0.337
-1.70    0.449
-1.80    0.551
-1.90    0.663</code></pre>
-</div>
-</div>
-<p>The critical mass <strong>rises with the switching cost</strong>: about 25% of the campus at <span class="math inline">\(c = 1.55\)</span>, 34% at 1.6, 55% at 1.8. At the left end of the curve it <strong>disappears</strong> (a missing value in the table): once <span class="math inline">\(c\)</span> falls to about 1.5 the low equilibrium is gone, so even a campus with <em>no</em> seed (only the students who like the new app on their own) climbs all the way to the high equilibrium. Test it with the ABM: lower the cost from 1.6 to 1.3 and start with <strong>no</strong> seed at all.</p>
-<div id="15e95569" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:36:19.035231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:36:19.035056Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:36:19.268525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:36:19.266719Z&quot;}}" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cost_new <span class="kw">in</span> [<span class="fl">1.6</span>, <span class="fl">1.3</span>]:</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    finals <span class="op">=</span> [simulate(<span class="fl">0.0</span>, cost<span class="op">=</span>cost_new, k<span class="op">=</span><span class="dv">50</span>, n<span class="op">=</span><span class="dv">2000</span>, seed<span class="op">=</span>s)[<span class="dv">0</span>][<span class="op">-</span><span class="dv">1</span>] <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>)]</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"switching cost </span><span class="sc">{</span>cost_new<span class="sc">}</span><span class="ss">, no seeds: mean final share </span><span class="sc">{</span>np<span class="sc">.</span>mean(finals)<span class="sc">:.2f}</span><span class="ss"> (20 campuses)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>switching cost 1.6, no seeds: mean final share 0.13 (20 campuses)
-switching cost 1.3, no seeds: mean final share 0.98 (20 campuses)</code></pre>
-</div>
-</div>
-<p>So <strong>a modest cut in the switching cost (from 1.6 to 1.3, less than a fifth) can replace a seed program of a third of the campus</strong>, and the cut matters most near the threshold, where a small change in <span class="math inline">\(c\)</span> makes the critical mass jump. That is the kind of comparison a policy maker needs. Remember the limits: this is a toy model with made-up parameters. The method is the point: describe, code, verify against theory, sweep, and compare policies.</p>
-</section>
 <section id="a-checklist-for-any-abm" class="level2">
 <h2 class="anchored" data-anchor-id="a-checklist-for-any-abm">7. A checklist for any ABM</h2>
 <ol type="1">
@@ -696,7 +699,7 @@ switching cost 1.3, no seeds: mean final share 0.98 (20 campuses)</code></pre>
 <li><strong>Sweep the parameters</strong> that matter and look for tipping points.</li>
 <li><strong>Compare with the analytical model</strong> and explain any difference: which assumption of the ABM (few contacts, local interaction, noise, heterogeneity) causes it?</li>
 </ol>
-<p><strong>Verify, then extend</strong> is the workflow for every ABM you build, including the capstone’s if you choose one, and for the zero-intelligence market of Problem Set 15.</p>
+<p><strong>Verify, then extend</strong> is the workflow for every ABM you build, including the capstone’s if you choose one, and for the farm adoption model of Problem Set 15.</p>
 </section>
 <section id="the-same-model-in-mesa" class="level2">
 <h2 class="anchored" data-anchor-id="the-same-model-in-mesa">8. ◇ The same model in Mesa</h2>
@@ -755,7 +758,7 @@ Mesa, seed share 0.45: share on the new app after 40 periods = 0.95</code></pre>
 </section>
 <section id="in-class-lab-and-problem-set" class="level2">
 <h2 class="anchored" data-anchor-id="in-class-lab-and-problem-set">9. In-class lab and problem set</h2>
-<p><strong>Lab 15</strong> (<code>lab15</code>) appears in your repository at the start of the second class session (pull to see it). You work in pairs with the model of this notebook: check the benchmark with different parameters, compare the ABM with it, and compare two policies. <strong>Problem Set 15</strong> (<code>probset15</code>) applies the same workflow to a market: traders with <em>no intelligence at all</em>, who never trade at a loss, and a test of whether the market still finds the competitive equilibrium you can compute from supply and demand.</p>
+<p><strong>Lab 15</strong> (<code>lab15</code>) appears in your repository at the start of the second class session (pull to see it). You work in pairs with the model of this notebook: check the benchmark with different parameters, compare the ABM with it, and compare two policies. <strong>Problem Set 15</strong> (<code>probset15</code>) applies the same workflow to a new setting: 1,000 farms deciding whether to adopt precision irrigation, where each farm learns from its neighbors. You find the critical mass, build and check the agent-based model, run many seeded regions, and compare two programs (paying demonstration farms, or subsidizing the equipment) in dollars.</p>
 </section>
 <section id="capstone-corner" class="level2">
 <h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
