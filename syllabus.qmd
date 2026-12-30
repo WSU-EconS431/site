@@ -3,6 +3,8 @@ title: "Syllabus"
 subtitle: "ECONS 431 Computational Economics · Spring 2027"
 ---
 
+[Course Homepage](https://wsu-econs431.github.io/site/)
+
 This syllabus is the official statement of course policies. Readings and lecture notebooks are on the [course website's Schedule](https://wsu-econs431.github.io/site/schedule.html); due dates, submissions, and grades are in Canvas.
 
 **Students are responsible for reading and understanding all university-wide policies and resources pertaining to all courses.** They are in the [University Syllabus](https://syllabus.wsu.edu/university-syllabus/).
