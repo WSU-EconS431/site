@@ -914,7 +914,7 @@
     "href": "syllabus.html",
     "title": "Syllabus",
     "section": "",
-    "text": "This syllabus is the official statement of course policies. Readings and lecture notebooks are on the course website’s Schedule; due dates, submissions, and grades are in Canvas.\nStudents are responsible for reading and understanding all university-wide policies and resources pertaining to all courses. They are in the University Syllabus."
+    "text": "Course Homepage\nThis syllabus is the official statement of course policies. Readings and lecture notebooks are on the course website’s Schedule; due dates, submissions, and grades are in Canvas.\nStudents are responsible for reading and understanding all university-wide policies and resources pertaining to all courses. They are in the University Syllabus."
   },
   {
     "objectID": "syllabus.html#course-information",
@@ -1152,7 +1152,7 @@
     "href": "weeks/week03.html#how-much-faster",
     "title": "Week 3: NumPy arrays, vectorization, and plotting",
     "section": "5. How much faster?",
-    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.171 s\nvectorized: 0.0075 s  (23x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
+    "text": "5. How much faster?\nVectorized code runs as compiled loops inside NumPy instead of one Python step at a time. Compare total revenue over a million prices:\n\nimport time\n\np_big = np.linspace(0, 60, 1_000_000)\n\nt0 = time.perf_counter()\ntotal = 0.0\nfor p_i in p_big:\n    total += p_i * (a - b * p_i)\nt_loop = time.perf_counter() - t0\n\nt0 = time.perf_counter()\ntotal_vec = np.sum(p_big * (a - b * p_big))\nt_vec = time.perf_counter() - t0\n\nprint(f\"loop:       {t_loop:.3f} s\")\nprint(f\"vectorized: {t_vec:.4f} s  ({t_loop / t_vec:.0f}x faster)\")\nprint(\"same answer:\", np.isclose(total, total_vec))\n\nloop:       0.258 s\nvectorized: 0.0104 s  (25x faster)\nsame answer: True\n\n\nSpeed matters once you simulate many agents or solve a model thousands of times (Weeks 8 and 15). Until then, the bigger gain is that the vectorized line is shorter and matches the math."
   },
   {
     "objectID": "weeks/week03.html#searching-a-grid",
