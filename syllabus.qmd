@@ -58,7 +58,7 @@ By the end of the course, you will be able to:
 1. **Program.** Write, test, and debug Python code that solves economic problems, and manage your work with Git and GitHub.
 2. **Work with data.** Load, clean, combine, summarize, and visualize economic data.
 3. **Solve models numerically.** Use root-finding, optimization, linear algebra, and simulation to solve economic models, including ones with no pencil-and-paper solution.
-4. **Apply microeconomics computationally.** Build computational versions of consumer and producer choice, decisions over time (present value, cake eating, renewable resources, job search), and strategic choice (Cournot and other games), and use them for comparative statics and welfare analysis.
+4. **Apply microeconomics computationally.** Build computational versions of consumer and producer choice, decisions over time (present value, cake eating, optimal rotation and replacement, job search), and strategic choice (Cournot and other games), and use them for comparative statics and welfare analysis.
 5. **Estimate.** Estimate supply and demand with log-log regression and two-stage least squares, understand why instruments are needed, and distinguish prediction from causal inference.
 6. **Model with agents.** Build an agent-based model and compare its aggregate outcomes with an analytical model.
 7. **Communicate and work responsibly.** Present computational results in reproducible notebooks with clear writing, equations, and figures, and use AI assistants critically and with transparent disclosure.
@@ -200,7 +200,7 @@ Topics may shift slightly; any change will be announced in Canvas. PP is Python 
 | 9 | Mar 8–12 | 4. Optimization and strategic decisions | Markets with shifters: consumer and producer theory in brief, and why OLS fails | [FC 16. Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) | Lab 9 (lab09) | Problem Set 9 (probset09) |
 | — | Mar 15–19 | | **Spring break, no class** | | | |
 | 10 | Mar 22–26 | 4 | Present value and cake eating | [FC 19. Present Values](https://intro.quantecon.org/pv.html); [Optimal Savings I: Cake Eating](https://python.quantecon.org/os.html) | Lab 10 (lab10) | Problem Set 10 (probset10) |
-| 11 | Mar 29–Apr 2 | 4 | Renewable resources and optimal rotation | [FC 30. Fishery Management: Quotas and MSY](https://intro.quantecon.org/msy_fishery.html) | Lab 11 (lab11) | Problem Set 11 (probset11) |
+| 11 | Mar 29–Apr 2 | 4 | Optimal rotation: when to harvest, replace, or stop | The Week 11 lecture notebook | Lab 11 (lab11) | Problem Set 11 (probset11) |
 | 12 | Apr 5–9 | 4 | Cournot and game theory | The Week 12 lecture notebook | Lab 12 (lab12) | Problem Set 12 (probset12); capstone progress check-in |
 | 13 | Apr 12–16 | 4 | Uncertainty and dynamic programming: job search and value function iteration | [Job Search I: The McCall Search Model](https://python.quantecon.org/mccall_model.html); [The Income Fluctuation Problem I: Discretization and VFI](https://python.quantecon.org/ifp_discrete.html) | Lab 13 (lab13) | Problem Set 13 (probset13) |
 | 14 | Apr 19–23 | 5. Identification, agents, and the capstone | Identification and two-stage least squares; prediction is not causation (◇); AI-assisted analysis | [FC 12. Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html) | Lab 14 (lab14) | Problem Set 14 (probset14) |
