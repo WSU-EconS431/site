@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 11: Renewable resources and optimal rotation – ECONS 431 Computational Economics</title>
+<title>Week 11: Optimal rotation: when to harvest, replace, or stop – ECONS 431 Computational Economics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -221,14 +221,13 @@ window.Quarto = {
   <ul>
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#this-week" id="toc-this-week" class="nav-link" data-scroll-target="#this-week">This week</a></li>
-  <li><a href="#growth-of-a-renewable-stock" id="toc-growth-of-a-renewable-stock" class="nav-link" data-scroll-target="#growth-of-a-renewable-stock">1. Growth of a renewable stock</a></li>
-  <li><a href="#steady-states-and-what-happens-above-the-msy" id="toc-steady-states-and-what-happens-above-the-msy" class="nav-link" data-scroll-target="#steady-states-and-what-happens-above-the-msy">2. Steady states, and what happens above the MSY</a></li>
-  <li><a href="#open-access-versus-a-sole-owner" id="toc-open-access-versus-a-sole-owner" class="nav-link" data-scroll-target="#open-access-versus-a-sole-owner">3. Open access versus a sole owner</a></li>
-  <li><a href="#a-quota-when-growth-is-random" id="toc-a-quota-when-growth-is-random" class="nav-link" data-scroll-target="#a-quota-when-growth-is-random">4. ◇ A quota when growth is random</a></li>
-  <li><a href="#a-forest-the-best-age-to-cut" id="toc-a-forest-the-best-age-to-cut" class="nav-link" data-scroll-target="#a-forest-the-best-age-to-cut">5. A forest: the best age to cut</a></li>
-  <li><a href="#repeating-the-rotation-faustmann" id="toc-repeating-the-rotation-faustmann" class="nav-link" data-scroll-target="#repeating-the-rotation-faustmann">6. ◇ Repeating the rotation (Faustmann)</a></li>
-  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">7. Working with an AI assistant</a></li>
-  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">8. In-class lab</a></li>
+  <li><a href="#a-forest-cut-once" id="toc-a-forest-cut-once" class="nav-link" data-scroll-target="#a-forest-cut-once">1. A forest, cut once</a></li>
+  <li><a href="#a-forest-cut-and-replanted-forever-faustmann" id="toc-a-forest-cut-and-replanted-forever-faustmann" class="nav-link" data-scroll-target="#a-forest-cut-and-replanted-forever-faustmann">2. A forest, cut and replanted forever (Faustmann)</a></li>
+  <li><a href="#a-machine-replaced-forever" id="toc-a-machine-replaced-forever" class="nav-link" data-scroll-target="#a-machine-replaced-forever">3. A machine, replaced forever</a></li>
+  <li><a href="#a-forest-with-a-random-timber-price" id="toc-a-forest-with-a-random-timber-price" class="nav-link" data-scroll-target="#a-forest-with-a-random-timber-price">4. A forest with a random timber price</a></li>
+  <li><a href="#a-machine-that-can-fail" id="toc-a-machine-that-can-fail" class="nav-link" data-scroll-target="#a-machine-that-can-fail">5. ◇ A machine that can fail</a></li>
+  <li><a href="#working-with-an-ai-assistant" id="toc-working-with-an-ai-assistant" class="nav-link" data-scroll-target="#working-with-an-ai-assistant">6. Working with an AI assistant</a></li>
+  <li><a href="#in-class-lab" id="toc-in-class-lab" class="nav-link" data-scroll-target="#in-class-lab">7. In-class lab</a></li>
   <li><a href="#capstone-corner" id="toc-capstone-corner" class="nav-link" data-scroll-target="#capstone-corner">Capstone corner</a></li>
   <li><a href="#next-week" id="toc-next-week" class="nav-link" data-scroll-target="#next-week">Next week</a></li>
   </ul>
@@ -239,7 +238,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 11: Renewable resources and optimal rotation</h1>
+<h1 class="title">Week 11: Optimal rotation: when to harvest, replace, or stop</h1>
 </div>
 
 
@@ -260,252 +259,93 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>Read <em>A First Course in Quantitative Economics with Python</em>: <a href="https://intro.quantecon.org/msy_fishery.html">FC 30. Fishery Management: Quotas and MSY</a> (logistic growth, maximum sustainable yield, and what a quota does).</li>
+<li>There is no outside reading this week: this notebook is the reading. It uses Week 10’s discounting (a payment <span class="math inline">\(x\)</span> in <span class="math inline">\(T\)</span> years is worth <span class="math inline">\(e^{-rT}x\)</span> today) and Week 6’s <code>minimize_scalar</code>, and it previews Week 13’s dynamic programming.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
 <h2 class="anchored" data-anchor-id="this-week">This week</h2>
 <ul>
 <li><strong>Lab 11</strong> (<code>lab11</code>): Thursday in class, in pairs. Push your work by 11:50:59 am.</li>
-<li><strong>Problem Set 11</strong> (a fish stock, open access versus a sole owner, and the best age to cut a forest) is in the <code>probset11</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
+<li><strong>Problem Set 11</strong> (the best age to cut a forest, when to replace a van, and what a random timber price does to the decision) is in the <code>probset11</code> folder of your repo. Released Monday; due the following Monday at 11:59:59 pm.</li>
 <li><strong>Droppable parts.</strong> Anything marked ◇ is optional practice. The unmarked core earns full credit, and nothing in Week 12 or later depends on a ◇ part.</li>
 </ul>
-<p>Last week’s cake never grew back, so using it up was the only question. Fish, forests, and groundwater (with recharge) are <strong>renewable</strong>: the stock regrows, so a careful user can take something every year forever. That changes the questions. How much can be taken each year without destroying the stock? What happens when nobody owns the resource and anyone can fish? And for a forest, which is cut and replanted, how old should the trees be when they are cut? This week answers each with a model small enough to solve with <code>minimize_scalar</code> and <code>brentq</code>, and the open-access result sets up next week’s game theory (the commons dilemma).</p>
+<p>Last week’s cake was used up once and never grew back. Many assets are different: a stand of trees keeps growing, a machine keeps wearing out, and the owner decides <strong>when to end the asset’s life</strong> and start again. When should a forest be cut, a truck replaced, a rental property sold? These are <strong>rotation</strong> (or <strong>replacement</strong>, or <strong>stopping</strong>) problems. Every one of them balances the same two forces: waiting makes the asset more valuable (the trees grow, the sale price may rise) but waiting also costs interest, and the asset may be about to get worse (the machine’s repair bills rise). The best moment is where the two forces balance, and that moment moves in predictable ways when the interest rate, the costs, or the uncertainty change.</p>
+<p>This week has four models, each solved with the tools you already have (<code>minimize_scalar</code>, <code>brentq</code>, and a loop):</p>
+<ol type="1">
+<li>a forest cut <strong>once</strong> (Section 1),</li>
+<li>a forest cut and replanted <strong>forever</strong>, the Faustmann problem (Section 2),</li>
+<li>a machine replaced <strong>forever</strong> (Section 3),</li>
+<li>a forest whose timber price is <strong>random</strong>, where the answer is a rule (“cut if the price is above a threshold”) instead of an age (Section 4), and ◇ a machine that can fail at random (Section 5).</li>
+</ol>
 <p><strong>After this week you can:</strong></p>
 <ul>
-<li>compute the maximum sustainable yield of a stock with logistic growth, and the steady-state stock for a given harvest</li>
-<li>simulate a harvested stock and see why a harvest above the maximum sustainable yield can collapse it</li>
-<li>compare the open-access outcome with the profit-maximizing outcome of a sole owner, and explain why open access dissipates the profit</li>
-<li>find the profit-maximizing age to cut a stand of trees, and show how it changes with the interest rate</li>
-<li>◇ simulate a fishery with random growth, and add the repeated-rotation (Faustmann) version of the forest problem</li>
+<li>find the profit-maximizing age to cut a stand of trees, once and with replanting forever, and explain why replanting shortens the rotation</li>
+<li>find the cost-minimizing replacement age of a machine and check it with the “marginal cost against average cost” rule</li>
+<li>explain why an interest rate, a planting cost, or a purchase price moves the best age in the direction it does</li>
+<li>solve a stopping problem with a random price by backward induction, read off a price threshold that depends on age, and say what flexibility is worth</li>
+<li>◇ solve a replacement problem with random failure by repeating the Bellman update until it stops changing</li>
 </ul>
-<div id="21b16024" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.094952Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.094678Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.677512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.675950Z&quot;}}" data-execution_count="1">
+<div id="1ddcb495" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:54.217920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:54.217740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:54.884138Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:54.883137Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="growth-of-a-renewable-stock" class="level2">
-<h2 class="anchored" data-anchor-id="growth-of-a-renewable-stock">1. Growth of a renewable stock</h2>
-<p>Let <span class="math inline">\(x_t\)</span> be the stock (tonnes of fish) at the start of year <span class="math inline">\(t\)</span>. Without harvesting, the stock grows by <span class="math inline">\(G(x)\)</span>, and a standard form is <strong>logistic growth</strong></p>
-<p><span class="math display">\[G(x) = r\,x\left(1 - \frac{x}{K}\right),\]</span></p>
-<p>where <span class="math inline">\(r\)</span> is the intrinsic growth rate and <span class="math inline">\(K\)</span> is the <strong>carrying capacity</strong>, the stock the environment supports with no harvest. Growth is small when the stock is small (few fish to breed) and small when the stock is near <span class="math inline">\(K\)</span> (crowding), so it is largest in between. The largest growth the stock can ever produce is the <strong>maximum sustainable yield (MSY)</strong>: harvest that much every year and the stock stays where it is.</p>
-<div id="536ab695" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.680814Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.680455Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.867891Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.866674Z&quot;}}" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>r, K <span class="op">=</span> <span class="fl">0.5</span>, <span class="fl">1000.0</span>          <span class="co"># growth rate and carrying capacity (tonnes)</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="kw">lambda</span> x: r <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x <span class="op">/</span> K)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> x: <span class="op">-</span>G(x), bounds<span class="op">=</span>(<span class="dv">0</span>, K), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>x_msy, msy <span class="op">=</span> res.x, G(res.x)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"numerical: MSY = </span><span class="sc">{</span>msy<span class="sc">:.2f}</span><span class="ss"> at stock </span><span class="sc">{</span>x_msy<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"closed form: MSY = rK/4 = </span><span class="sc">{</span>r <span class="op">*</span> K <span class="op">/</span> <span class="dv">4</span><span class="sc">:.2f}</span><span class="ss"> at stock K/2 = </span><span class="sc">{</span>K <span class="op">/</span> <span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> np.linspace(<span class="dv">0</span>, K, <span class="dv">200</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>))</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ax.plot(xs, G(xs))<span class="op">;</span> ax.plot(x_msy, msy, <span class="st">"o"</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"stock $x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"growth $G(x)$"</span>)<span class="op">;</span> ax.set_title(<span class="st">"Logistic growth"</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>numerical: MSY = 125.00 at stock 500.00
-closed form: MSY = rK/4 = 125.00 at stock K/2 = 500.00</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week11_files/figure-html/cell-3-output-2.png" width="519" height="356" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="steady-states-and-what-happens-above-the-msy" class="level2">
-<h2 class="anchored" data-anchor-id="steady-states-and-what-happens-above-the-msy">2. Steady states, and what happens above the MSY</h2>
-<p>Suppose each year the stock grows and then a fixed harvest <span class="math inline">\(h\)</span> is taken: <span class="math inline">\(x_{t+1} = x_t + G(x_t) - h\)</span>. A <strong>steady state</strong> is a stock where the stock does not change, <span class="math inline">\(G(x) = h\)</span>. For any harvest below the MSY there are two of them, one on each side of the peak. Find both with <code>brentq</code>, bracketing each side of <span class="math inline">\(x_{MSY}\)</span>.</p>
-<div id="29252d13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.869886Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.869601Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:04.874307Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:04.873178Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">100.0</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>x_low <span class="op">=</span> brentq(<span class="kw">lambda</span> x: G(x) <span class="op">-</span> h, <span class="fl">1e-6</span>, x_msy)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>x_high <span class="op">=</span> brentq(<span class="kw">lambda</span> x: G(x) <span class="op">-</span> h, x_msy, K)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"harvest </span><span class="sc">{</span>h<span class="sc">:.0f}</span><span class="ss">: steady states at </span><span class="sc">{</span>x_low<span class="sc">:.1f}</span><span class="ss"> and </span><span class="sc">{</span>x_high<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>harvest 100: steady states at 276.4 and 723.6</code></pre>
-</div>
-</div>
-<p>Which one lasts? Simulate the stock year by year from different starting points, with the harvest capped at what is there.</p>
-<div id="dd909978" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:04.876648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:04.876453Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.095473Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.094000Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stock_path(x0, h, years<span class="op">=</span><span class="dv">60</span>):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> [x0]</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(years):</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        x.append(<span class="bu">max</span>(x[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> G(x[<span class="op">-</span><span class="dv">1</span>]) <span class="op">-</span> h, <span class="fl">0.0</span>))</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(x)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x0, h_, lab <span class="kw">in</span> [(<span class="dv">800</span>, <span class="dv">100</span>, <span class="st">"h = 100, start 800"</span>), (<span class="dv">200</span>, <span class="dv">100</span>, <span class="st">"h = 100, start 200"</span>),</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                    (<span class="dv">800</span>, <span class="dv">125</span>, <span class="st">"h = 125 (MSY), start 800"</span>), (<span class="dv">800</span>, <span class="dv">130</span>, <span class="st">"h = 130, start 800"</span>)]:</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> stock_path(x0, h_)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    ax.plot(path, label<span class="op">=</span>lab)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">: stock after 60 years = </span><span class="sc">{</span>path[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"year"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"stock"</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>h = 100, start 800: stock after 60 years = 723.6
-h = 100, start 200: stock after 60 years = 0.0
-h = 125 (MSY), start 800: stock after 60 years = 529.0
-h = 130, start 800: stock after 60 years = 0.0</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week11_files/figure-html/cell-5-output-2.png" width="559" height="362" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The upper steady state (723.6) is <strong>stable</strong>: start nearby and the stock returns to it. The lower one (276.4) is a <strong>tipping point</strong>: start below it and the stock keeps falling until it is gone, because the harvest exceeds growth at every stock level below the threshold. A harvest at the MSY is on a knife edge (the stock drifts slowly toward 500 and any bad year sends it lower), and a harvest of 130, only 4% above the MSY, eventually drives the stock to zero, even though it looks fine for many years. That delay is the danger of managing by this year’s catch.</p>
-</section>
-<section id="open-access-versus-a-sole-owner" class="level2">
-<h2 class="anchored" data-anchor-id="open-access-versus-a-sole-owner">3. Open access versus a sole owner</h2>
-<p>So far the harvest was given. Now let the harvest come from fishing effort. Let <span class="math inline">\(E\)</span> be the number of boat-days and <span class="math inline">\(q\)</span> the <strong>catchability</strong>: each boat-day takes the fraction <span class="math inline">\(q\)</span> of the stock, so the harvest is <span class="math inline">\(h = qEx\)</span>. Fish sell at price <span class="math inline">\(p\)</span>, and a boat-day costs <span class="math inline">\(c\)</span>. In a steady state harvest equals growth, <span class="math inline">\(qEx = G(x)\)</span>, which for logistic growth gives the steady-state stock and yield for each level of effort:</p>
-<p><span class="math display">\[x(E) = K\left(1 - \frac{qE}{r}\right), \qquad h(E) = qE\,x(E), \qquad \pi(E) = p\,h(E) - cE.\]</span></p>
-<p>More effort means a smaller stock, and yield first rises and then falls. Now compare two ways the fishery can be run.</p>
-<ul>
-<li>A <strong>sole owner</strong> (or a perfectly managed fishery) picks the effort that maximizes steady-state profit.</li>
-<li>With <strong>open access</strong> anyone can fish, so boats enter while profit is positive and leave while it is negative. Effort settles where profit is zero.</li>
-</ul>
-<div id="969c4c4a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.097734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.097473Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.103993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.102747Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>q, p, c <span class="op">=</span> <span class="fl">0.0005</span>, <span class="fl">40.0</span>, <span class="fl">8.0</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>x_ss <span class="op">=</span> <span class="kw">lambda</span> E: K <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> q <span class="op">*</span> E <span class="op">/</span> r)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>yield_ <span class="op">=</span> <span class="kw">lambda</span> E: q <span class="op">*</span> E <span class="op">*</span> x_ss(E)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>profit <span class="op">=</span> <span class="kw">lambda</span> E: p <span class="op">*</span> yield_(E) <span class="op">-</span> c <span class="op">*</span> E</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>E_max <span class="op">=</span> r <span class="op">/</span> q                                   <span class="co"># effort at which the stock is driven to zero</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> E: <span class="op">-</span>profit(E), bounds<span class="op">=</span>(<span class="dv">0</span>, E_max), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>E_so <span class="op">=</span> res.x                                    <span class="co"># sole owner</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>E_oa <span class="op">=</span> brentq(profit, E_so, E_max)              <span class="co"># open access: zero profit, on the high-effort side</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">''</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'effort'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'stock'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'harvest'</span><span class="sc">:&gt;8}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'profit'</span><span class="sc">:&gt;8}</span><span class="ss">"</span>)</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'sole owner'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>E_so<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>x_ss(E_so)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>yield_(E_so)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(E_so)<span class="sc">:8.1f}</span><span class="ss">"</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'open access'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>E_oa<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>x_ss(E_oa)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>yield_(E_oa)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(E_oa)<span class="sc">:8.1f}</span><span class="ss">"</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'MSY'</span><span class="sc">:&gt;14}</span><span class="ss"> </span><span class="sc">{</span>r <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> q)<span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>K <span class="op">/</span> <span class="dv">2</span><span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>r <span class="op">*</span> K <span class="op">/</span> <span class="dv">4</span><span class="sc">:8.1f}</span><span class="ss"> </span><span class="sc">{</span>profit(r <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> q))<span class="sc">:8.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                 effort    stock  harvest   profit
-    sole owner    300.0    700.0    105.0   1800.0
-   open access    600.0    400.0    120.0      0.0
-           MSY    500.0    500.0    125.0   1000.0</code></pre>
-</div>
-</div>
-<p>Open access uses <strong>twice</strong> the effort of the sole owner (this is a property of the logistic model with constant costs) and earns nothing: the profit has been competed away, which is called <strong>rent dissipation</strong>. The sole owner leaves a bigger stock (700 against 400), catches fewer fish (105 against 120), and earns the profit of 1,800 a year with half the effort. Notice also that the profit-maximizing stock (700) is <em>above</em> the stock that gives the MSY (500): fishing at the MSY wastes effort for the last bit of catch. Plot the revenue and cost curves to see where each outcome sits.</p>
-<div id="281dd215" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.106670Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.106421Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.256787Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.255416Z&quot;}}" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Es <span class="op">=</span> np.linspace(<span class="dv">0</span>, E_max, <span class="dv">300</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.plot(Es, p <span class="op">*</span> yield_(Es), label<span class="op">=</span><span class="st">"revenue $p</span><span class="ch">\\</span><span class="st">,h(E)$"</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax.plot(Es, c <span class="op">*</span> Es, label<span class="op">=</span><span class="st">"cost $cE$"</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(E_so, color<span class="op">=</span><span class="st">"C2"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"sole owner"</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax.axvline(E_oa, color<span class="op">=</span><span class="st">"C3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"open access"</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"effort $E$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"dollars per year"</span>)<span class="op">;</span> ax.legend()</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="week11_files/figure-html/cell-7-output-1.png" width="567" height="362" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Open access sits where revenue meets cost. The sole owner sits where the gap between them is largest. What happens if the fish price doubles (a new export market) and nobody controls entry?</p>
-<div id="4b9e5623" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.259010Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.258803Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.263976Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.262923Z&quot;}}" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p_ <span class="kw">in</span> [<span class="dv">40</span>, <span class="dv">80</span>]:</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    prof <span class="op">=</span> <span class="kw">lambda</span> E: p_ <span class="op">*</span> yield_(E) <span class="op">-</span> c <span class="op">*</span> E</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    E_s <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> E: <span class="op">-</span>prof(E), bounds<span class="op">=</span>(<span class="dv">0</span>, E_max), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    E_o <span class="op">=</span> brentq(prof, E_s, E_max <span class="op">-</span> <span class="fl">1e-9</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"price </span><span class="sc">{</span>p_<span class="sc">}</span><span class="ss">: open-access stock </span><span class="sc">{</span>x_ss(E_o)<span class="sc">:6.1f}</span><span class="ss"> (= c/(p q) = </span><span class="sc">{</span>c <span class="op">/</span> (p_ <span class="op">*</span> q)<span class="sc">:.1f}</span><span class="ss">), sole-owner stock </span><span class="sc">{</span>x_ss(E_s)<span class="sc">:6.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>price 40: open-access stock  400.0 (= c/(p q) = 400.0), sole-owner stock  700.0
-price 80: open-access stock  200.0 (= c/(p q) = 200.0), sole-owner stock  600.0</code></pre>
-</div>
-</div>
-<p>With open access the steady-state stock is <span class="math inline">\(c/(pq)\)</span>, which depends on the <em>cost</em> of a boat-day and the price, and not on how fast the fish grow: a higher price pulls in more boats and cuts the stock in half. The sole owner keeps the stock higher when the price rises. This is why the same species can be healthy under a managed fishery and depleted without one, and why policies such as a limited number of licenses, a tax on effort, or a catch quota that equals the sole owner’s harvest are compared in the policy literature. (Next week’s commons dilemma shows the same logic with two players.)</p>
-</section>
-<section id="a-quota-when-growth-is-random" class="level2">
-<h2 class="anchored" data-anchor-id="a-quota-when-growth-is-random">4. ◇ A quota when growth is random</h2>
-<p><em>This section is optional (◇).</em> Real fish stocks do not grow by exactly <span class="math inline">\(G(x)\)</span> every year. Multiply the growth by a random factor <span class="math inline">\(e^{\varepsilon}\)</span> with <span class="math inline">\(\varepsilon \sim N(0, 0.2^2)\)</span> (Week 8), and compare three rules over 60 years starting from 700 tonnes, using 5,000 simulated fisheries each: a fixed quota of 100 (below the MSY), a fixed quota of 125 (the MSY), and a proportional rule that takes 25% of the stock each year. A fishery has collapsed if the stock falls below one tonne.</p>
-<div id="c0638b61" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.265928Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.265739Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.296159Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.294636Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_fishery(rule, n<span class="op">=</span><span class="dv">5000</span>, years<span class="op">=</span><span class="dv">60</span>, x0<span class="op">=</span><span class="fl">700.0</span>, sd<span class="op">=</span><span class="fl">0.2</span>, seed<span class="op">=</span><span class="dv">11</span>):</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    x, total <span class="op">=</span> np.full(n, x0), np.zeros(n)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(years):</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        grown <span class="op">=</span> x <span class="op">+</span> G(x) <span class="op">*</span> np.exp(rng.normal(<span class="dv">0</span>, sd, n))</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> np.minimum(rule(grown), grown)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> h</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> np.where(grown <span class="op">-</span> h <span class="op">&lt;</span> <span class="dv">1</span>, <span class="fl">0.0</span>, grown <span class="op">-</span> h)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x <span class="op">==</span> <span class="dv">0</span>).mean(), total.mean()</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>rules <span class="op">=</span> {<span class="st">"quota 100"</span>: <span class="kw">lambda</span> s: np.full_like(s, <span class="fl">100.0</span>),</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>         <span class="st">"quota 125 (MSY)"</span>: <span class="kw">lambda</span> s: np.full_like(s, <span class="fl">125.0</span>),</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>         <span class="st">"25</span><span class="sc">% o</span><span class="st">f stock"</span>: <span class="kw">lambda</span> s: <span class="fl">0.25</span> <span class="op">*</span> s}</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, rule <span class="kw">in</span> rules.items():</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    collapsed, total <span class="op">=</span> simulate_fishery(rule)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&gt;16}</span><span class="ss">: share of fisheries collapsed </span><span class="sc">{</span>collapsed<span class="sc">:6.1%}</span><span class="ss">, mean total catch </span><span class="sc">{</span>total<span class="sc">:8.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>       quota 100: share of fisheries collapsed   0.0%, mean total catch     6000
- quota 125 (MSY): share of fisheries collapsed  10.7%, mean total catch     7332
-    25% of stock: share of fisheries collapsed   0.0%, mean total catch     7343</code></pre>
-</div>
-</div>
-<p>A quota at the MSY, which is optimal in a world without randomness, collapses about one fishery in ten, because a bad year pushes the stock below the level where the fixed quota exceeds growth. The proportional rule never collapses here (it takes less when the stock is low) and catches more in total than the safe fixed quota. A fixed number is the dangerous kind of rule when the stock is uncertain, which is one reason managers use rules that move with the stock.</p>
-</section>
-<section id="a-forest-the-best-age-to-cut" class="level2">
-<h2 class="anchored" data-anchor-id="a-forest-the-best-age-to-cut">5. A forest: the best age to cut</h2>
-<p>A forest is also a renewable resource, but it is managed in stands that are planted, grown, and cut. The owner chooses the <strong>rotation age</strong> <span class="math inline">\(T\)</span>. The timber volume of a stand at age <span class="math inline">\(T\)</span> follows an S-shaped curve (slow at first, fast in the middle, slow when mature), and here we use</p>
+<section id="a-forest-cut-once" class="level2">
+<h2 class="anchored" data-anchor-id="a-forest-cut-once">1. A forest, cut once</h2>
+<p>A forest is managed in stands that are planted, grown, and cut. The owner chooses the <strong>rotation age</strong> <span class="math inline">\(T\)</span>. The timber volume of a stand at age <span class="math inline">\(T\)</span> follows an S-shaped curve (slow at first, fast in the middle, slow when mature), and here we use</p>
 <p><span class="math display">\[V(T) = V_{\max}\,(1 - e^{-bT})^3 \quad \text{(cubic meters per hectare)}.\]</span></p>
 <p>Timber sells for a net price <span class="math inline">\(p\)</span> per cubic meter (after harvest cost), planting costs <span class="math inline">\(c\)</span> per hectare, and the interest rate is <span class="math inline">\(r\)</span>. Start with a single rotation: plant now at cost <span class="math inline">\(c\)</span>, cut at age <span class="math inline">\(T\)</span>. The owner chooses <span class="math inline">\(T\)</span> to maximize the present value</p>
 <p><span class="math display">\[PV(T) = e^{-rT}\,p\,V(T) - c.\]</span></p>
-<p>Cutting earlier brings the revenue sooner (more discounting), cutting later means more wood; the optimum balances them.</p>
-<div id="ecb55f85" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.298461Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.298197Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.558426Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.556896Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Vmax, b <span class="op">=</span> <span class="fl">600.0</span>, <span class="fl">0.06</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> <span class="kw">lambda</span> T: Vmax <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>b <span class="op">*</span> T)) <span class="op">**</span> <span class="dv">3</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>p_t, c_t, rate <span class="op">=</span> <span class="fl">30.0</span>, <span class="fl">1500.0</span>, <span class="fl">0.05</span>            <span class="co"># net timber price, planting cost, interest rate</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>PV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate: np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>PV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>T_star <span class="op">=</span> res.x</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best age to cut: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss"> years, volume </span><span class="sc">{</span>V(T_star)<span class="sc">:.1f}</span><span class="ss"> m3/ha, present value </span><span class="sc">{</span>PV(T_star)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">300</span>)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.6</span>))</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(Ts, V(Ts))<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"volume (m$^3$/ha)"</span>)</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(Ts, PV(Ts))<span class="op">;</span> ax[<span class="dv">1</span>].axvline(T_star, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"present value ($/ha)"</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cutting early gives up growth. Cutting late means waiting for money that could be earning interest. Search for the best age with <code>minimize_scalar</code>.</p>
+<div id="bdbf18ff" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:54.885881Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:54.885619Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.152001Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.151046Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Vmax, b <span class="op">=</span> <span class="fl">600.0</span>, <span class="fl">0.06</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> <span class="kw">lambda</span> T: Vmax <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>b <span class="op">*</span> T)) <span class="op">**</span> <span class="dv">3</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>p_t, c_t, rate <span class="op">=</span> <span class="fl">30.0</span>, <span class="fl">1500.0</span>, <span class="fl">0.05</span>            <span class="co"># net timber price, planting cost, interest rate</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>PV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate: np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>PV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>T_star <span class="op">=</span> res.x</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best age to cut: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss"> years, volume </span><span class="sc">{</span>V(T_star)<span class="sc">:.1f}</span><span class="ss"> m3/ha, present value </span><span class="sc">{</span>PV(T_star)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> np.linspace(<span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">300</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">3.6</span>))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(Ts, V(Ts))<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"volume (m$^3$/ha)"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(Ts, PV(Ts))<span class="op">;</span> ax[<span class="dv">1</span>].axvline(T_star, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_xlabel(<span class="st">"age $T$"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"present value ($/ha)"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>best age to cut: 25.43 years, volume 287.6 m3/ha, present value 918.8</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="week11_files/figure-html/cell-10-output-2.png" width="819" height="335" class="figure-img"></p>
+<p><img src="week11_files/figure-html/cell-3-output-2.png" width="950" height="336" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The first-order condition has a clean economic meaning. Setting the derivative to zero gives <span class="math inline">\(\dfrac{V'(T)}{V(T)} = r\)</span>: <strong>cut when the stand’s value is growing at exactly the interest rate</strong>, because after that point the money would earn more in the bank than in the trees. Check it numerically with a central difference:</p>
-<div id="87d3b0f3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.561357Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.561071Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.567920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.566473Z&quot;}}" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>h_ <span class="op">=</span> <span class="fl">1e-5</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>growth_rate <span class="op">=</span> (V(T_star <span class="op">+</span> h_) <span class="op">-</span> V(T_star <span class="op">-</span> h_)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h_) <span class="op">/</span> V(T_star)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"growth rate of volume at the optimum: </span><span class="sc">{</span>growth_rate<span class="sc">:.5f}</span><span class="ss">, interest rate: </span><span class="sc">{</span>rate<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the age that maximizes the mean annual increment V(T)/T (the 'sustainable yield' age)</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>T_mai <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>V(T) <span class="op">/</span> T, bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"age that maximizes volume per year (V/T): </span><span class="sc">{</span>T_mai<span class="sc">:.2f}</span><span class="ss">; profit-maximizing age: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first-order condition has a clean economic meaning. Setting the derivative to zero gives <span class="math inline">\(\dfrac{V'(T)}{V(T)} = r\)</span>: <strong>cut when the stand’s value is growing at exactly the interest rate</strong>, because after that point the money would earn more in the bank than in the trees. This is the template for every rotation problem this week: <em>act when the asset’s own growth rate falls to the interest rate.</em> Check it numerically with a central difference:</p>
+<div id="2fd39470" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.154000Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.153796Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.158248Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.157420Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>h_ <span class="op">=</span> <span class="fl">1e-5</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>growth_rate <span class="op">=</span> (V(T_star <span class="op">+</span> h_) <span class="op">-</span> V(T_star <span class="op">-</span> h_)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h_) <span class="op">/</span> V(T_star)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"growth rate of volume at the optimum: </span><span class="sc">{</span>growth_rate<span class="sc">:.5f}</span><span class="ss">, interest rate: </span><span class="sc">{</span>rate<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the age that maximizes the mean annual increment V(T)/T (the 'wood per year' age)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>T_mai <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>V(T) <span class="op">/</span> T, bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"age that maximizes volume per year (V/T): </span><span class="sc">{</span>T_mai<span class="sc">:.2f}</span><span class="ss">; profit-maximizing age: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>growth rate of volume at the optimum: 0.05000, interest rate: 0.05
 age that maximizes volume per year (V/T): 31.73; profit-maximizing age: 25.43</code></pre>
 </div>
 </div>
-<p>A forester who maximized wood per year would cut at the age of maximum mean annual increment (31.7 years), the forest analog of the MSY. The owner who cares about money cuts earlier (25.4 years) because waiting is costly. How does the best age depend on the interest rate?</p>
-<div id="79b3b50e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.570245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.570068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.576453Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.574990Z&quot;}}" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'rate'</span><span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'best age'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'PV'</span><span class="sc">:&gt;9}</span><span class="ss">"</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rate_ <span class="kw">in</span> [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.07</span>]:</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    pv_ <span class="op">=</span> <span class="kw">lambda</span> T: np.exp(<span class="op">-</span>rate_ <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    T_ <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>pv_(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">300</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>rate_<span class="sc">:&gt;6.2f}</span><span class="ss"> </span><span class="sc">{</span>T_<span class="sc">:&gt;9.2f}</span><span class="ss"> </span><span class="sc">{</span>pv_(T_)<span class="sc">:&gt;9.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A forester who maximized wood per year would cut at the age of maximum mean annual increment (31.7 years). The owner who cares about money cuts earlier (25.4 years) because waiting is costly. How does the best age depend on the interest rate?</p>
+<div id="b6090c82" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.160205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.159997Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.164534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.163607Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'rate'</span><span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'best age'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'PV'</span><span class="sc">:&gt;9}</span><span class="ss">"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rate_ <span class="kw">in</span> [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.07</span>]:</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    pv_ <span class="op">=</span> <span class="kw">lambda</span> T: np.exp(<span class="op">-</span>rate_ <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    T_ <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>pv_(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">300</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>rate_<span class="sc">:&gt;6.2f}</span><span class="ss"> </span><span class="sc">{</span>T_<span class="sc">:&gt;9.2f}</span><span class="ss"> </span><span class="sc">{</span>pv_(T_)<span class="sc">:&gt;9.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  rate  best age        PV
   0.01     49.07    7869.2
@@ -515,52 +355,308 @@ age that maximizes volume per year (V/T): 31.73; profit-maximizing age: 25.43</c
   0.07     21.22      21.6</code></pre>
 </div>
 </div>
-<p>A higher interest rate shortens the rotation and lowers the value of the stand, and at a high enough rate the present value is negative: the stand is not worth planting at all. Low discount rates, which characterize public forests and long-lived owners, favor long rotations and older, larger trees. This is the same discounting logic as last week, applied to a stock that grows.</p>
+<p>A higher interest rate shortens the rotation and lowers the value of the stand, and at a high enough rate the present value is negative: the stand is not worth planting at all. Low discount rates, which characterize public forests and long-lived owners, favor long rotations and older, larger trees.</p>
 </section>
-<section id="repeating-the-rotation-faustmann" class="level2">
-<h2 class="anchored" data-anchor-id="repeating-the-rotation-faustmann">6. ◇ Repeating the rotation (Faustmann)</h2>
-<p><em>This section is optional (◇).</em> A forest owner does not plant just once: after cutting, the land can be replanted, and so on forever. The value of the bare land is the present value of an infinite sequence of identical rotations, the <strong>land expectation value</strong></p>
+<section id="a-forest-cut-and-replanted-forever-faustmann" class="level2">
+<h2 class="anchored" data-anchor-id="a-forest-cut-and-replanted-forever-faustmann">2. A forest, cut and replanted forever (Faustmann)</h2>
+<p>An owner does not plant once and walk away: after cutting, the land can be replanted, and so on forever. The value of the bare land is the present value of an infinite sequence of identical rotations, the <strong>land expectation value</strong></p>
 <p><span class="math display">\[LEV(T) = \frac{e^{-rT}\,p\,V(T) - c}{1 - e^{-rT}},\]</span></p>
-<p>and the owner (Faustmann, 1849) chooses <span class="math inline">\(T\)</span> to maximize it. The next rotation makes waiting more costly, because it delays the whole sequence, so the best age is <em>shorter</em> than for a single rotation.</p>
-<div id="c897915e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:40:05.579313Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:40:05.578987Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:40:05.587109Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:40:05.584862Z&quot;}}" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>LEV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate: (np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c_t) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>rate <span class="op">*</span> T))</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>LEV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Faustmann rotation: </span><span class="sc">{</span>res<span class="sc">.</span>x<span class="sc">:.2f}</span><span class="ss"> years (single rotation: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">), land value </span><span class="sc">{</span>LEV(res.x)<span class="sc">:,.0f}</span><span class="ss"> $/ha"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(one rotation’s net value, repeated every <span class="math inline">\(T\)</span> years: <span class="math inline">\(x + e^{-rT}x + e^{-2rT}x + \dots = x/(1 - e^{-rT})\)</span>). The owner chooses <span class="math inline">\(T\)</span> to maximize it. This problem was posed by Faustmann in 1849 and it is still the textbook model of forest economics. Because the next rotation can start as soon as this one ends, waiting now delays <em>every</em> future rotation, so the best age should be <strong>shorter</strong> than for a single rotation.</p>
+<div id="5acfb6cc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.166038Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.165871Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.289256Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.288374Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>LEV <span class="op">=</span> <span class="kw">lambda</span> T, rate<span class="op">=</span>rate, c<span class="op">=</span>c_t: (np.exp(<span class="op">-</span>rate <span class="op">*</span> T) <span class="op">*</span> p_t <span class="op">*</span> V(T) <span class="op">-</span> c) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>rate <span class="op">*</span> T))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>LEV(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">200</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>})</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>T_faust <span class="op">=</span> res.x</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Faustmann rotation: </span><span class="sc">{</span>T_faust<span class="sc">:.2f}</span><span class="ss"> years (single rotation: </span><span class="sc">{</span>T_star<span class="sc">:.2f}</span><span class="ss">), land value </span><span class="sc">{</span>LEV(T_faust)<span class="sc">:,.0f}</span><span class="ss"> $/ha"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"single-rotation value </span><span class="sc">{</span>PV(T_star)<span class="sc">:,.0f}</span><span class="ss"> $/ha"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> np.linspace(<span class="dv">8</span>, <span class="dv">80</span>, <span class="dv">300</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.8</span>))</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax.plot(Ts, PV(Ts), label<span class="op">=</span><span class="st">"single rotation $PV(T)$"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax.plot(Ts, LEV(Ts), label<span class="op">=</span><span class="st">"replanted forever $LEV(T)$"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>ax.axvline(T_star, color<span class="op">=</span><span class="st">"C0"</span>, ls<span class="op">=</span><span class="st">":"</span>)<span class="op">;</span> ax.axvline(T_faust, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">3000</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"rotation age $T$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$/ha"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Faustmann rotation: 23.44 years (single rotation: 25.43), land value 1,303 $/ha</code></pre>
+<pre><code>Faustmann rotation: 23.44 years (single rotation: 25.43), land value 1,303 $/ha
+single-rotation value 919 $/ha</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week11_files/figure-html/cell-6-output-2.png" width="567" height="353" class="figure-img"></p>
+</figure>
 </div>
 </div>
-<p>The land is worth more than a single rotation’s value (here about 1,300 against 919) because it can be used again and again; a land owner who ignores the future rotations cuts too late. The condition now includes an interest charge on the land itself: the stand should be cut when the value of its growth equals the interest on the timber <em>and on the land</em>.</p>
+</div>
+<p>The land is worth more than one rotation’s value (about 1,300 against 919) because it can be used again and again, and an owner who ignores the future rotations cuts too late. The first-order condition now contains an interest charge on the land itself:</p>
+<p><span class="math display">\[p\,V'(T) = r\,\big(p\,V(T) + LEV\big):\]</span></p>
+<p>cut when the value of the stand’s growth over the next instant equals the interest on the timber <strong>and</strong> on the land. (Cutting is not free: the land has to wait for the next stand.) Check it numerically:</p>
+<div id="fd16bfb8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.291213Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.291008Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.294828Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.293572Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Vp <span class="op">=</span> (V(T_faust <span class="op">+</span> h_) <span class="op">-</span> V(T_faust <span class="op">-</span> h_)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> h_)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p V'(T) = </span><span class="sc">{</span>p_t <span class="op">*</span> Vp<span class="sc">:.4f}</span><span class="ss">   r (p V(T) + LEV) = </span><span class="sc">{</span>rate <span class="op">*</span> (p_t <span class="op">*</span> V(T_faust) <span class="op">+</span> LEV(T_faust))<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>p V'(T) = 452.4819   r (p V(T) + LEV) = 452.4819</code></pre>
+</div>
+</div>
+<p>How do the interest rate and the planting cost change the Faustmann rotation? The interest rate works as before. A higher planting cost, perhaps surprisingly, <strong>lengthens</strong> the rotation: each replanting is expensive, so the owner wants to spread it over a longer cycle.</p>
+<div id="4d105b7f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.296726Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.296557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.302279Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.301236Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'rate'</span><span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Faustmann T'</span><span class="sc">:&gt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'land value'</span><span class="sc">:&gt;11}</span><span class="ss">   (planting cost </span><span class="sc">{</span>c_t<span class="sc">:.0f}</span><span class="ss">)"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rate_ <span class="kw">in</span> [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.03</span>, <span class="fl">0.05</span>, <span class="fl">0.07</span>]:</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    lev_ <span class="op">=</span> <span class="kw">lambda</span> T: LEV(T, rate<span class="op">=</span>rate_)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    T_ <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>lev_(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">300</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>rate_<span class="sc">:&gt;6.2f}</span><span class="ss"> </span><span class="sc">{</span>T_<span class="sc">:&gt;12.2f}</span><span class="ss"> </span><span class="sc">{</span>lev_(T_)<span class="sc">:&gt;11,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'plant cost'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Faustmann T'</span><span class="sc">:&gt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'land value'</span><span class="sc">:&gt;11}</span><span class="ss">   (rate </span><span class="sc">{</span>rate<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c_ <span class="kw">in</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>, <span class="dv">2000</span>]:</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    lev_ <span class="op">=</span> <span class="kw">lambda</span> T: LEV(T, c<span class="op">=</span>c_)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    T_ <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> T: <span class="op">-</span>lev_(T), bounds<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">300</span>), method<span class="op">=</span><span class="st">"bounded"</span>, options<span class="op">=</span>{<span class="st">"xatol"</span>: <span class="fl">1e-10</span>}).x</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>c_<span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span>T_<span class="sc">:&gt;12.2f}</span><span class="ss"> </span><span class="sc">{</span>lev_(T_)<span class="sc">:&gt;11,.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  rate  Faustmann T  land value   (planting cost 1500)
+  0.01        31.54      24,191
+  0.02        28.82       9,426
+  0.03        26.66       4,743
+  0.05        23.44       1,303
+  0.07        21.17          28
+
+plant cost  Faustmann T  land value   (rate 0.05)
+       500        21.04       2,793
+      1000        22.28       2,037
+      1500        23.44       1,303
+      2000        24.54         587</code></pre>
+</div>
+</div>
+<p>At 7% the land is worth almost nothing (28 dollars a hectare): at high interest rates, forestry barely pays, which is why heavily indebted or short-horizon owners convert forests to other uses.</p>
+</section>
+<section id="a-machine-replaced-forever" class="level2">
+<h2 class="anchored" data-anchor-id="a-machine-replaced-forever">3. A machine, replaced forever</h2>
+<p>The same logic applies to equipment. A delivery truck costs <span class="math inline">\(P = 50{,}000\)</span>. In year <span class="math inline">\(t\)</span> of its life it needs <span class="math inline">\(m(t) = 2{,}000 + 1{,}500\,t\)</span> of repairs and fuel (paid at the end of the year; older trucks cost more to run), and after <span class="math inline">\(T\)</span> years it can be sold for <span class="math inline">\(S(T) = P\cdot 0.8^T\)</span>. The interest rate is 6%. The firm replaces the truck every <span class="math inline">\(T\)</span> years, forever. Which <span class="math inline">\(T\)</span> minimizes the cost?</p>
+<p>Comparing “total cost over <span class="math inline">\(T\)</span> years” for different <span class="math inline">\(T\)</span> would be unfair: a 10-year cycle costs more than a 3-year cycle because it covers more years. Put every plan on a per-year footing with the <strong>equivalent annual cost</strong>, the constant end-of-year payment with the same present value as one cycle’s costs:</p>
+<p><span class="math display">\[EAC(T) = \frac{P + \sum_{t=1}^{T} \delta^{t}\,m(t) - \delta^{T} S(T)}{\sum_{t=1}^{T} \delta^{t}}, \qquad \delta = \frac{1}{1+r}.\]</span></p>
+<p>(The numerator is the cycle’s present cost: the purchase, the repairs, minus the resale. The denominator turns it into a yearly amount.) Compute it for <span class="math inline">\(T = 1, \dots, 15\)</span>.</p>
+<div id="ef0f1a09" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.303693Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.303553Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.387862Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.386847Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>P, r_m <span class="op">=</span> <span class="fl">50_000.0</span>, <span class="fl">0.06</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r_m)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="kw">lambda</span> t: <span class="dv">2000</span> <span class="op">+</span> <span class="dv">1500</span> <span class="op">*</span> t                  <span class="co"># repairs and fuel in year t</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> <span class="kw">lambda</span> T: P <span class="op">*</span> <span class="fl">0.8</span> <span class="op">**</span> T                     <span class="co"># resale value after T years</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cycle(T):</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.arange(<span class="dv">1</span>, T <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    cost <span class="op">=</span> P <span class="op">+</span> np.<span class="bu">sum</span>(delta <span class="op">**</span> t <span class="op">*</span> m(t)) <span class="op">-</span> delta <span class="op">**</span> T <span class="op">*</span> S(T)     <span class="co"># present cost of one cycle</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    annuity <span class="op">=</span> np.<span class="bu">sum</span>(delta <span class="op">**</span> t)                                 <span class="co"># present value of $1 a year for T years</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cost, annuity</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ages <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">16</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>EAC <span class="op">=</span> np.array([cycle(T)[<span class="dv">0</span>] <span class="op">/</span> cycle(T)[<span class="dv">1</span>] <span class="cf">for</span> T <span class="kw">in</span> ages])</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>T_best <span class="op">=</span> ages[np.argmin(EAC)]</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"best replacement age: </span><span class="sc">{</span>T_best<span class="sc">}</span><span class="ss"> years, equivalent annual cost </span><span class="sc">{</span>EAC<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> T, e <span class="kw">in</span> <span class="bu">zip</span>(ages[:<span class="dv">10</span>], EAC[:<span class="dv">10</span>]):</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  T = </span><span class="sc">{</span>T<span class="sc">:2d}</span><span class="ss">   EAC = </span><span class="sc">{</span>e<span class="sc">:9,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.6</span>))</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>ax.plot(ages, EAC, <span class="st">"o-"</span>)<span class="op">;</span> ax.axvline(T_best, color<span class="op">=</span><span class="st">"C1"</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"replacement age $T$ (years)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"equivalent annual cost ($)"</span>)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>best replacement age: 6 years, equivalent annual cost 15,285
+  T =  1   EAC =    16,500
+  T =  2   EAC =    15,966
+  T =  3   EAC =    15,606
+  T =  4   EAC =    15,389
+  T =  5   EAC =    15,289
+  T =  6   EAC =    15,285
+  T =  7   EAC =    15,359
+  T =  8   EAC =    15,497
+  T =  9   EAC =    15,687
+  T = 10   EAC =    15,919</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week11_files/figure-html/cell-9-output-2.png" width="573" height="332" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The best cycle replaces the truck every 6 years, at an equivalent annual cost of about 15,285. The curve is flat near the bottom (5 years costs only 4 dollars more), a typical feature of these problems: getting within a year or two is almost as good as the exact answer.</p>
+<p>There is a rule that mirrors the forest’s. Keeping the truck <strong>one more year</strong> costs three things: the year’s repairs <span class="math inline">\(m(T+1)\)</span>, the interest on the money tied up in the resale value <span class="math inline">\(rS(T)\)</span>, and the loss of resale value as it ages <span class="math inline">\(S(T) - S(T+1)\)</span>. Call the sum the <strong>marginal cost of keeping</strong> it,</p>
+<p><span class="math display">\[MC(T) = m(T+1) + r\,S(T) + \big(S(T) - S(T+1)\big).\]</span></p>
+<p>The rule: <strong>keep the truck while <span class="math inline">\(MC(T)\)</span> is below the equivalent annual cost of replacing it, and replace as soon as it is above.</strong> An old truck that costs more to keep than a fresh start costs on average should go.</p>
+<div id="9ed91f55" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.389855Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.389700Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.393476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.392715Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>MC <span class="op">=</span> <span class="kw">lambda</span> T: m(T <span class="op">+</span> <span class="dv">1</span>) <span class="op">+</span> r_m <span class="op">*</span> S(T) <span class="op">+</span> (S(T) <span class="op">-</span> S(T <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'age T'</span><span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'MC(T)'</span><span class="sc">:&gt;9}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'EAC(T)'</span><span class="sc">:&gt;9}</span><span class="ss">  decision at age T"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> T <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">9</span>):</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>T<span class="sc">:&gt;6}</span><span class="ss"> </span><span class="sc">{</span>MC(T)<span class="sc">:&gt;9,.0f}</span><span class="ss"> </span><span class="sc">{</span>EAC[T<span class="op">-</span><span class="dv">1</span>]<span class="sc">:&gt;9,.0f}</span><span class="ss">  </span><span class="sc">{</span><span class="st">'keep one more year'</span> <span class="cf">if</span> MC(T) <span class="op">&lt;</span> EAC[T<span class="op">-</span><span class="dv">1</span>] <span class="cf">else</span> <span class="st">'replace now'</span><span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> age T     MC(T)    EAC(T)  decision at age T
+     1    15,400    16,500  keep one more year
+     2    14,820    15,966  keep one more year
+     3    14,656    15,606  keep one more year
+     4    14,825    15,389  keep one more year
+     5    15,260    15,289  keep one more year
+     6    15,908    15,285  replace now
+     7    16,726    15,359  replace now
+     8    17,681    15,497  replace now</code></pre>
+</div>
+</div>
+<p>At age 5 keeping costs 15,260, which is below the 15,289 average, so keep; at age 6 it costs 15,908, which is above, so replace. The same switch happens in the forest: the stand is kept while its growth beats the interest on it, and the truck is kept while keeping it beats starting over. A common mistake is to ignore interest and pick the age that minimizes the plain average of (price minus resale plus repairs) per year. That answer is 4 years here, two years too early, because it treats the resale value and a delayed purchase as if time did not matter.</p>
+<p>What moves the answer? A cheaper resale value (faster depreciation) or faster-growing repair bills shortens the cycle; a higher purchase price lengthens it (the big cost is spread over more years), just as a higher planting cost lengthened the Faustmann rotation. Try it in the lab and the problem set.</p>
+</section>
+<section id="a-forest-with-a-random-timber-price" class="level2">
+<h2 class="anchored" data-anchor-id="a-forest-with-a-random-timber-price">4. A forest with a random timber price</h2>
+<p>So far the future was known. Real timber prices move around, and an owner who can wait has an option: if the price is low this year, wait and hope for a better one; if the price is high, cut and take it. The answer is no longer an age but a <strong>rule</strong>: <em>cut if today’s price is at least a threshold, and wait if it is not</em>, with a threshold that depends on how old the stand is. Economists call this an <strong>optimal stopping</strong> problem.</p>
+<p>Set-up (single rotation, as in Section 1, with the same stand and planting cost). Each year the price is a fresh random draw <span class="math inline">\(p = \bar p\,e^{\sigma z - \sigma^2/2}\)</span> with <span class="math inline">\(z\)</span> standard normal, so its average is <span class="math inline">\(\bar p = 30\)</span> and <span class="math inline">\(\sigma = 0.15\)</span> means typical swings of about 15%. (Real prices are persistent; assuming independent draws is a simplification that makes the flexibility look more valuable than it would be.) At age <span class="math inline">\(a\)</span> the owner sees the price and either cuts, or waits one more year.</p>
+<p>Let <span class="math inline">\(W(a, p)\)</span> be the value of a stand of age <span class="math inline">\(a\)</span> when the price is <span class="math inline">\(p\)</span> (in dollars at age <span class="math inline">\(a\)</span>). Then</p>
+<p><span class="math display">\[W(a, p) = \max\Big\{\underbrace{p\,V(a)}_{\text{cut now}},\ \underbrace{e^{-r}\,\mathrm{E}\big[W(a+1, p')\big]}_{\text{wait one year}}\Big\}.\]</span></p>
+<p>At the oldest age we allow (60), the stand is cut whatever the price. Work <strong>backward</strong> from age 60: at each age compute the value of waiting from the next age’s expected value, then the threshold price <span class="math inline">\(p^*(a)\)</span> at which cutting and waiting are equally good, <span class="math inline">\(p^*(a)\,V(a) = e^{-r}\,\mathrm{E}[W(a+1,p')]\)</span>. The expectation is an average over 2,000 equally likely prices.</p>
+<div id="520f291b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.394979Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.394838Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.400436Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.399505Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sigma, p_bar, Amax <span class="op">=</span> <span class="fl">0.15</span>, <span class="fl">30.0</span>, <span class="dv">60</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> norm.ppf((np.arange(<span class="dv">2000</span>) <span class="op">+</span> <span class="fl">0.5</span>) <span class="op">/</span> <span class="dv">2000</span>)             <span class="co"># 2,000 equally likely standard normal draws</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> p_bar <span class="op">*</span> np.exp(sigma <span class="op">*</span> z <span class="op">-</span> sigma <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>)       <span class="co"># prices with mean 30</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> np.exp(<span class="op">-</span>rate)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>cont <span class="op">=</span> np.zeros(Amax <span class="op">+</span> <span class="dv">1</span>)     <span class="co"># cont[a]: value, at age a, of waiting one more year</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>EW <span class="op">=</span> np.zeros(Amax <span class="op">+</span> <span class="dv">1</span>)       <span class="co"># EW[a]: expected value of a stand of age a before the price is seen</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>EW[Amax] <span class="op">=</span> np.mean(draws <span class="op">*</span> V(Amax))                        <span class="co"># forced to cut at the last age</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(Amax <span class="op">-</span> <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    cont[a] <span class="op">=</span> d <span class="op">*</span> EW[a <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    EW[a] <span class="op">=</span> np.mean(np.maximum(draws <span class="op">*</span> V(a), cont[a]))     <span class="co"># cut if cutting beats waiting, whatever the price</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>threshold <span class="op">=</span> cont[<span class="dv">1</span>:Amax] <span class="op">/</span> V(np.arange(<span class="dv">1</span>, Amax))           <span class="co"># price at which the owner is indifferent</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>W0 <span class="op">=</span> d <span class="op">*</span> EW[<span class="dv">1</span>] <span class="op">-</span> c_t                                       <span class="co"># value of planting today</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"threshold price p*(a) at selected ages:"</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> [<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>]:</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  age </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">: cut if price &gt;= </span><span class="sc">{</span>threshold[a <span class="op">-</span> <span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"value of planting today: </span><span class="sc">{</span>W0<span class="sc">:,.0f}</span><span class="ss"> $/ha"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>threshold price p*(a) at selected ages:
+  age 15: cut if price &gt;= 49.54
+  age 20: cut if price &gt;= 38.78
+  age 25: cut if price &gt;= 34.94
+  age 30: cut if price &gt;= 33.22
+  age 40: cut if price &gt;= 31.72
+  age 50: cut if price &gt;= 31.10
+value of planting today: 1,434 $/ha</code></pre>
+</div>
+</div>
+<div id="d3de16ad" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.401731Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.401600Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.473171Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.472038Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.8</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>ages_ <span class="op">=</span> np.arange(<span class="dv">15</span>, <span class="dv">60</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>ax.plot(ages_, threshold[ages_ <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>ax.axhline(p_bar, color<span class="op">=</span><span class="st">"grey"</span>, ls<span class="op">=</span><span class="st">":"</span>)<span class="op">;</span> ax.text(<span class="dv">16</span>, p_bar <span class="op">+</span> <span class="dv">1</span>, <span class="st">"average price"</span>, color<span class="op">=</span><span class="st">"grey"</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"age of stand"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"cutting threshold price"</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">25</span>, <span class="dv">80</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week11_files/figure-html/cell-12-output-1.png" width="551" height="353" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The threshold <strong>falls with age</strong>. A young stand is growing fast, so the owner waits unless the price is very high. As growth slows and interest keeps running, waiting is worth less, and the owner becomes willing to accept an ordinary price (at 40 years, anything above about 32, which is only slightly above the average of 30). This is the economic content of the rule: it is a <strong>reservation price</strong>, and it is different for every age.</p>
+<p>How much is the flexibility worth? Compare with an owner who ignores prices and cuts at age 25 (the integer age closest to the single-rotation optimum), receiving the average price. Then check the backward-induction answer by simulating 20,000 stands: plant, draw prices year by year, and cut the first time the price is at or above the threshold.</p>
+<div id="3b45d6cf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.474665Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.474496Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:55.991551Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:55.990090Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fixed <span class="op">=</span> np.exp(<span class="op">-</span>rate <span class="op">*</span> <span class="dv">25</span>) <span class="op">*</span> p_bar <span class="op">*</span> V(<span class="dv">25</span>) <span class="op">-</span> c_t</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cut at 25 whatever the price: </span><span class="sc">{</span>fixed<span class="sc">:,.0f}</span><span class="ss">;  flexible rule: </span><span class="sc">{</span>W0<span class="sc">:,.0f}</span><span class="ss">;  value of flexibility: </span><span class="sc">{</span>W0 <span class="op">-</span> fixed<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">11</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>n_sim <span class="op">=</span> <span class="dv">20_000</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>cut_age, pv_sim <span class="op">=</span> np.zeros(n_sim, <span class="bu">int</span>), np.zeros(n_sim)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_sim):</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, Amax <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>        p_now <span class="op">=</span> p_bar <span class="op">*</span> np.exp(sigma <span class="op">*</span> rng.standard_normal() <span class="op">-</span> sigma <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> a <span class="op">==</span> Amax <span class="kw">or</span> p_now <span class="op">*</span> V(a) <span class="op">&gt;=</span> cont[a]:</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>            cut_age[i], pv_sim[i] <span class="op">=</span> a, np.exp(<span class="op">-</span>rate <span class="op">*</span> a) <span class="op">*</span> p_now <span class="op">*</span> V(a) <span class="op">-</span> c_t</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"simulated average value: </span><span class="sc">{</span>pv_sim<span class="sc">.</span>mean()<span class="sc">:,.0f}</span><span class="ss"> (backward induction: </span><span class="sc">{</span>W0<span class="sc">:,.0f}</span><span class="ss">)"</span>)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"average cutting age </span><span class="sc">{</span>cut_age<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, middle 80% of stands cut between ages </span><span class="sc">{</span>np<span class="sc">.</span>percentile(cut_age, <span class="dv">10</span>)<span class="sc">:.0f}</span><span class="ss"> and </span><span class="sc">{</span>np<span class="sc">.</span>percentile(cut_age, <span class="dv">90</span>)<span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cut at 25 whatever the price: 918;  flexible rule: 1,434;  value of flexibility: 516
+simulated average value: 1,434 (backward induction: 1,434)
+average cutting age 26.6, middle 80% of stands cut between ages 21 and 33</code></pre>
+</div>
+</div>
+<p>The flexible owner earns about 1,434 per hectare against 918, and the simulation agrees with the backward-induction value (a good check on the code). The average cutting age (27) is close to the certainty answer (25), but individual stands are cut anywhere between about 21 and 33 years, depending on the price history: the <em>rule</em> is fixed, the <em>age</em> is random. Two lessons carry forward:</p>
+<ul>
+<li>Risk raises the value of waiting. An owner who replaces the random price by its average throws this value away.</li>
+<li>The solution method (compute the continuation value backward, then compare “act now” with “wait”) is dynamic programming. Week 13 uses the same idea in a job-search problem: the unemployed worker accepts a wage offer if it is above a <strong>reservation wage</strong>, exactly like cutting if the price is above a threshold. There the horizon never ends, so the value is found by repeating the Bellman update until it stops changing, which is what Section 5 does for a machine.</li>
+</ul>
+</section>
+<section id="a-machine-that-can-fail" class="level2">
+<h2 class="anchored" data-anchor-id="a-machine-that-can-fail">5. ◇ A machine that can fail</h2>
+<p><em>This section is optional (◇).</em> Section 3’s truck was reliable: the firm chose when to replace it. Now it can also <strong>break down</strong>. In a year that starts with the truck at age <span class="math inline">\(a\)</span> it fails with probability <span class="math inline">\(q(a) = 0.02 + 0.02\,a\)</span> (2% for a new truck, 22% at age 10). A failed truck is replaced on the spot at the full price <span class="math inline">\(P\)</span> with no resale value, and the breakdown costs a further <span class="math inline">\(D = 5{,}000\)</span> in lost deliveries. At the start of each year the firm may also replace a working truck voluntarily, selling it for <span class="math inline">\(S(a)\)</span>.</p>
+<p>Let <span class="math inline">\(V(a)\)</span> be the expected present cost, from the start of a year, of a truck of age <span class="math inline">\(a\)</span> (not counting the purchase of the truck itself). Each year the firm compares keeping, with expected cost</p>
+<p><span class="math display">\[K(a) = \delta\Big[m(a+1) + q(a)\,\big(P + D + V(0)\big) + \big(1 - q(a)\big)\,V(a+1)\Big],\]</span></p>
+<p>with replacing now, <span class="math inline">\(P - S(a) + K(0)\)</span>, and picks the smaller: <span class="math inline">\(V(a) = \min\{K(a),\ P - S(a) + K(0)\}\)</span>. The unknown <span class="math inline">\(V\)</span> appears on both sides. Solve it by <strong>value function iteration</strong>: start with <span class="math inline">\(V = 0\)</span>, apply the right-hand side to get a new <span class="math inline">\(V\)</span>, and repeat until nothing changes. The function below does that (read it, you do not need to write it); the oldest truck we consider (age 20) is always replaced.</p>
+<div id="155a7dce" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:55.993438Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:55.993217Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:56.049563Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:56.048400Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_replacement(q0, q1, D, P<span class="op">=</span><span class="fl">50_000.0</span>, rate<span class="op">=</span><span class="fl">0.06</span>, A<span class="op">=</span><span class="dv">20</span>):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> rate)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="kw">lambda</span> a: <span class="dv">2000</span> <span class="op">+</span> <span class="dv">1500</span> <span class="op">*</span> a</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> <span class="kw">lambda</span> a: P <span class="op">*</span> <span class="fl">0.8</span> <span class="op">**</span> a</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    q <span class="op">=</span> <span class="kw">lambda</span> a: <span class="bu">min</span>(q0 <span class="op">+</span> q1 <span class="op">*</span> a, <span class="fl">0.9</span>)                 <span class="co"># failure probability during a year</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> np.zeros(A <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> it <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10_000</span>):</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        K <span class="op">=</span> np.array([delta <span class="op">*</span> (m(a <span class="op">+</span> <span class="dv">1</span>) <span class="op">+</span> q(a) <span class="op">*</span> (P <span class="op">+</span> D <span class="op">+</span> V[<span class="dv">0</span>]) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> q(a)) <span class="op">*</span> V[<span class="bu">min</span>(a <span class="op">+</span> <span class="dv">1</span>, A)]) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(A <span class="op">+</span> <span class="dv">1</span>)])</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        replace <span class="op">=</span> P <span class="op">-</span> S(np.arange(A <span class="op">+</span> <span class="dv">1</span>)) <span class="op">+</span> K[<span class="dv">0</span>]</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>        V_new <span class="op">=</span> np.minimum(K, replace)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>        V_new[A] <span class="op">=</span> replace[A]                           <span class="co"># the oldest truck is always replaced</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(V_new <span class="op">-</span> V)) <span class="op">&lt;</span> <span class="fl">1e-10</span>:</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>            V <span class="op">=</span> V_new</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>        V <span class="op">=</span> V_new</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    age <span class="op">=</span> <span class="bu">int</span>(np.argmax(replace <span class="op">&lt;</span> K <span class="op">-</span> <span class="fl">1e-9</span>))            <span class="co"># first age at which replacing is cheaper</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> age, V[<span class="dv">0</span>], it</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>age_safe, V0_safe, _ <span class="op">=</span> solve_replacement(<span class="fl">0.0</span>, <span class="fl">0.0</span>, <span class="fl">5000.0</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>age_risk, V0_risk, iters <span class="op">=</span> solve_replacement(<span class="fl">0.02</span>, <span class="fl">0.02</span>, <span class="fl">5000.0</span>)</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"no failures:   replace at age </span><span class="sc">{</span>age_safe<span class="sc">}</span><span class="ss">, expected cost of a new truck </span><span class="sc">{</span>V0_safe<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"with failures: replace at age </span><span class="sc">{</span>age_risk<span class="sc">}</span><span class="ss">, expected cost of a new truck </span><span class="sc">{</span>V0_risk<span class="sc">:,.0f}</span><span class="ss">   (</span><span class="sc">{</span>iters<span class="sc">}</span><span class="ss"> iterations)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>no failures:   replace at age 6, expected cost of a new truck 204,744
+with failures: replace at age 4, expected cost of a new truck 232,259   (580 iterations)</code></pre>
+</div>
+</div>
+<p><strong>Check against Section 3.</strong> With no failures the problem is Section 3’s, so the best age must be 6, and <span class="math inline">\(V(0)\)</span> must equal the present cost of the infinite chain of 6-year cycles, net of the first purchase: <span class="math inline">\(\dfrac{\text{cycle cost}}{1 - \delta^{6}} - P\)</span>.</p>
+<p>With failures the firm replaces <strong>earlier</strong> (age 4 instead of 6) and the expected cost is higher (232,259 against 204,744). A truck that breaks down loses its resale value and causes the downtime cost, so selling a risky truck before it fails is worth something, and the older it gets the more likely the loss.</p>
+<div id="46dc917f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T18:12:56.051612Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T18:12:56.051412Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T18:12:56.054883Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T18:12:56.054036Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>cost6, _ <span class="op">=</span> cycle(<span class="dv">6</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"closed form for the no-failure case: </span><span class="sc">{</span>cost6 <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> delta <span class="op">**</span> <span class="dv">6</span>) <span class="op">-</span> P<span class="sc">:,.1f}</span><span class="ss">   value iteration: </span><span class="sc">{</span>V0_safe<span class="sc">:,.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>closed form for the no-failure case: 204,744.2   value iteration: 204,744.2</code></pre>
+</div>
+</div>
 </section>
 <section id="working-with-an-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">7. Working with an AI assistant</h2>
+<h2 class="anchored" data-anchor-id="working-with-an-ai-assistant">6. Working with an AI assistant</h2>
 <p>You don’t need to memorize the calls in this notebook. A good way to work is to ask an assistant (Microsoft 365 Copilot Chat is the course default) for a first draft, then use what this week taught you to judge it. For example:</p>
 <blockquote class="blockquote">
-<p>A lake’s fish stock has logistic growth with r = 0.3 and K = 5,000 tonnes. Write Python that finds the maximum sustainable yield, the two steady states for a harvest of 300, and simulates the stock for 50 years from 4,000 tonnes with a harvest of 400. Then find the profit-maximizing and open-access effort when the price is 20, a boat-day costs 15, and the catchability is 0.0001.</p>
+<p>A delivery van costs $36,000 new. Repairs in year t cost 1,200 + 1,000 t, paid at the end of the year, and the van’s resale value after T years is 36,000 × 0.78^T. The interest rate is 5%. Write Python that computes the equivalent annual cost of replacing it every T years for T from 1 to 15, finds the best T, and checks it with the rule “keep while the marginal cost of one more year is below the equivalent annual cost”.</p>
 </blockquote>
 <p>Before you trust what comes back, check:</p>
 <ul>
-<li>Is the MSY equal to <span class="math inline">\(rK/4\)</span>, at a stock of <span class="math inline">\(K/2\)</span>? At each steady state, does growth equal the harvest?</li>
-<li>In the simulation, is the stock ever allowed to go negative? Does it collapse when the harvest is above the MSY?</li>
-<li>At the open-access effort, is profit zero? At the sole owner’s effort, is the profit larger than at any nearby effort (and is the open-access effort about twice as large)?</li>
-<li>For a rotation problem, is the interest rate in the units of the age (per year, with age in years)? At the optimum, does the growth rate of volume equal the interest rate?</li>
+<li>Is the cost of one cycle the purchase price plus the discounted repairs <strong>minus</strong> the discounted resale value? Is it divided by the annuity factor (the sum of the discount factors) and not just by <span class="math inline">\(T\)</span>?</li>
+<li>Does the best replacement age match the switch point where the marginal cost of keeping crosses the equivalent annual cost?</li>
+<li>For a forest, is the interest rate in the same units as the age (per year, with age in years)? At the optimum, does the growth rate of volume equal <span class="math inline">\(r\)</span> (single rotation), and is the Faustmann age shorter than the single-rotation age?</li>
+<li>In a stopping problem, was the value of waiting computed from the <strong>next</strong> age (backward), and does the threshold price fall as the stand ages? Does a simulation of the rule give the same value as the backward induction?</li>
 </ul>
-<p>Common slips: letting the harvest exceed the stock, bracketing the open-access root so that the solver returns zero effort (profit is also zero there) or the sole owner’s effort instead of the high-effort root, and confusing the stock that gives the MSY with the stock that maximizes profit.</p>
+<p>Common slips: forgetting the resale value (or adding it instead of subtracting it), comparing total costs of cycles of different lengths, using <code>T</code> as both the age and the interest rate’s unit of time inconsistently, and mixing up “cut now” with “wait” in the maximum so the threshold rises with age instead of falling.</p>
 </section>
 <section id="in-class-lab" class="level2">
-<h2 class="anchored" data-anchor-id="in-class-lab">8. In-class lab</h2>
+<h2 class="anchored" data-anchor-id="in-class-lab">7. In-class lab</h2>
 <p>The exercises for this week are in <strong>Lab 11</strong>. It appears in the <code>lab11</code> folder of your repository at the start of the second class session (pull to see it), and you work on it in pairs.</p>
 </section>
 <section id="capstone-corner" class="level2">
 <h2 class="anchored" data-anchor-id="capstone-corner">Capstone corner</h2>
-<p>A project on a renewable resource (a fishery, a forest, a water source that recharges) needs a growth rule you can defend with data or a cited source, a price and a cost per unit of effort, and a comparison of open access with the managed outcome. For your check, confirm that harvest equals growth at every steady state your code reports, and that the closed form for the logistic case reproduces your numerical answer.</p>
+<p>Projects about <em>when</em> to do something (replant an orchard, replace a machine, sell a house, harvest a crop) are rotation problems. A project needs a defensible growth or depreciation curve with a source, a discount rate you state (and show at half and double), the costs at each end of the cycle, and an answer that is a number (an age, or a threshold). For your check, confirm that at your optimum the marginal rule holds (the asset’s own growth rate equals the interest rate, or the marginal cost of keeping equals the equivalent annual cost), and that your code reproduces a case with a known answer. If the price or failure risk is random, simulate your rule and compare it with the backward-induction value.</p>
 </section>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next week</h2>
-<p><strong>Week 12:</strong> Cournot and game theory. When two firms share a market (or two fishing fleets share a stock), each one’s best choice depends on what the other does. The open-access result you saw this week reappears as the commons dilemma.</p>
+<p><strong>Week 12:</strong> Cournot and game theory. When two firms share a market, each one’s best choice depends on what the other does. This week’s decisions were against nature (a price, a machine’s wear); next week the other side of the decision is another player, and the solution concept is a Nash equilibrium. The notebook is the reading.</p>
 <p>Before class:</p>
 <ul>
-<li>No QuantEcon chapter this week: the notebook is the reading. Review the best-response idea from your Week 6 consumer and firm problems (<code>minimize_scalar</code> over one variable, holding the other fixed).</li>
+<li>No outside reading this week: the notebook is the reading. Review the best-response idea from your Week 6 consumer and firm problems (<code>minimize_scalar</code> over one variable, holding the other fixed).</li>
 </ul>
 <p><strong>Reminder, due from this week:</strong> Lab 11 is pushed by 11:50:59 am Thursday. Problem Set 11 is due Monday of Week 12 at 11:59:59 pm. Exact dates are in Canvas.</p>
 

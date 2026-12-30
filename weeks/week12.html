@@ -263,7 +263,7 @@ window.Quarto = {
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
 <ul>
-<li>There is no outside reading this week: this notebook is the reading. It builds on Week 10’s discounting (a payment of <span class="math inline">\(\pi\)</span> every period forever is worth <span class="math inline">\(\pi/(1-\delta)\)</span>) and Week 11’s open access (what happens when nobody owns a resource).</li>
+<li>There is no outside reading this week: this notebook is the reading. It builds on Week 10’s discounting (a payment of <span class="math inline">\(\pi\)</span> every period forever is worth <span class="math inline">\(\pi/(1-\delta)\)</span>) and the habit from Weeks 10 and 11 of finding a best choice with <code>minimize_scalar</code>.</li>
 </ul>
 </section>
 <section id="this-week" class="level2">
@@ -460,7 +460,7 @@ quantecon support enumeration: [(array([0.25, 0.75]), array([0.9, 0.1]))]</code>
 </section>
 <section id="the-commons-dilemma" class="level2">
 <h2 class="anchored" data-anchor-id="the-commons-dilemma">6. The commons dilemma</h2>
-<p>In Week 11, a fishery nobody owns was fished until profits were zero. Here is the same problem as a game. <span class="math inline">\(N\)</span> boats share a lake. Boat <span class="math inline">\(i\)</span> chooses its effort <span class="math inline">\(e_i\)</span> (days on the water). The more total effort <span class="math inline">\(E = \sum_i e_i\)</span>, the lower the catch per day for everyone, so boat <span class="math inline">\(i\)</span> earns</p>
+<p>A lake or fishery that nobody owns is fished until profits are zero (a standard example of a shared resource). Here is that problem as a game. <span class="math inline">\(N\)</span> boats share a lake. Boat <span class="math inline">\(i\)</span> chooses its effort <span class="math inline">\(e_i\)</span> (days on the water). The more total effort <span class="math inline">\(E = \sum_i e_i\)</span>, the lower the catch per day for everyone, so boat <span class="math inline">\(i\)</span> earns</p>
 <p><span class="math display">\[\pi_i = e_i\,(a - bE - c),\]</span></p>
 <p>where <span class="math inline">\(a - bE\)</span> is the value of a day’s catch and <span class="math inline">\(c\)</span> is the daily cost. With <span class="math inline">\(a = 60\)</span>, <span class="math inline">\(b = 0.5\)</span>, and <span class="math inline">\(c = 10\)</span> there are three benchmarks:</p>
 <ul>
@@ -500,7 +500,7 @@ N =  5: effort per boat  16.67, total  83.33 (formula  83.33), total profit   69
 N = 20: effort per boat   4.76, total  95.24 (formula  95.24), total profit   226.8</code></pre>
 </div>
 </div>
-<p>A single owner (<span class="math inline">\(N = 1\)</span>) picks the efficient effort. With two boats, total effort is already above efficient, and as <span class="math inline">\(N\)</span> grows it climbs toward the open-access level while total profit melts away. That is Week 11’s open access, reached one boat at a time.</p>
+<p>A single owner (<span class="math inline">\(N = 1\)</span>) picks the efficient effort. With two boats, total effort is already above efficient, and as <span class="math inline">\(N\)</span> grows it climbs toward the open-access level while total profit melts away. That is the open-access outcome, reached one boat at a time.</p>
 <div id="025ebbdc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T22:33:19.107154Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T22:33:19.107020Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T22:33:19.309024Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T22:33:19.307607Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">31</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>E_N <span class="op">=</span> np.array([N <span class="op">*</span> nash_effort(N) <span class="cf">for</span> N <span class="kw">in</span> Ns])</span>
