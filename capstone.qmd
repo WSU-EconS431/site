@@ -52,7 +52,7 @@ and to the second series, [*Intermediate Quantitative Economics with Python*](ht
 replanting?" "How fast would a new campus app tip if 5% of students seeded it?" "How much of
 Washington's cigarette tax is paid by smokers?" "How much would prices rise if two of the
 four largest US airlines on a route merged, in a Cournot model calibrated to published market
-shares?" Too big: "What causes inflation?" Too small: re-running a lecture example with
+shares?" "If buyers and sellers bid at random but never trade at a loss (Gode and Sunder's zero-intelligence traders), how close does the market get to the competitive equilibrium, and what does a tax do to it?" Too big: "What causes inflation?" Too small: re-running a lecture example with
 different numbers.
 
 **Data.** Use public data: for example [FRED](https://fred.stlouisfed.org), the
