@@ -534,15 +534,15 @@ x is None</code></pre>
 </div>
 <div id="c034" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">20.0</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>tol <span class="op">=</span> <span class="fl">1e-8</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>tol <span class="op">=</span> <span class="fl">1e-8</span>          <span class="co"># tolerance for the bisection method - a really small number.</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> hi <span class="op">-</span> lo <span class="op">&gt;</span> tol:</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> profit(mid) <span class="op">&lt;</span> <span class="dv">0</span>:   <span class="co"># still losing money at mid: break-even is to the right</span></span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>        lo <span class="op">=</span> mid</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:                 <span class="co"># making money at mid: break-even is to the left</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>        hi <span class="op">=</span> mid</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span>     <span class="co"># the midpoint of the current interval (lo, hi)</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> profit(mid) <span class="op">&lt;</span> <span class="dv">0</span>:     <span class="co"># still losing money at mid: break-even is to the right,</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>        lo <span class="op">=</span> mid            <span class="co"># so set the new lower bound to mid</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:                   <span class="co"># making money at mid: break-even is to the left,</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>        hi <span class="op">=</span> mid            <span class="co"># so set the new upper bound to mid</span></span>
 <span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">+=</span> <span class="dv">1</span></span>
 <span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>q_be <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
@@ -551,23 +551,66 @@ x is None</code></pre>
 <pre><code>Break-even at q = 5.358984 after 31 halvings</code></pre>
 </div>
 </div>
+<p><strong>Optional: watch the bisection happen.</strong> The cell below redraws the search as a picture: each blue bar is the bracket <code>[lo, hi]</code> at one step, and the red dot is the midpoint <code>mid</code> that was tested. The bracket halves every step and always contains the break-even (dashed line). Run it to see the picture. The plotting code is folded because you don’t need to follow it yet; click to open it if you are curious.</p>
+<div id="bisect-plot" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-tags="[&quot;optional&quot;]" data-execution_count="17">
+<details class="code-fold">
+<summary>Optional: plotting code (you don’t need to follow this yet)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rerun the same bisection, but remember each step so we can draw it.</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">20.0</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>tol <span class="op">=</span> <span class="fl">1e-8</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> []                       <span class="co"># will hold (lo, hi, mid) for every step</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> hi <span class="op">-</span> lo <span class="op">&gt;</span> tol:</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    history.append((lo, hi, mid))  <span class="co"># record the bracket and the midpoint tested</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> profit(mid) <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>        lo <span class="op">=</span> mid</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>        hi <span class="op">=</span> mid</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>q_be <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, (l, h, m) <span class="kw">in</span> <span class="bu">enumerate</span>(history[:<span class="dv">8</span>]):                   <span class="co"># draw the first 8 steps</span></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>    plt.plot([l, h], [k, k], color<span class="op">=</span><span class="st">"steelblue"</span>, linewidth<span class="op">=</span><span class="dv">6</span>)  <span class="co"># the bracket</span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>    plt.plot(m, k, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"crimson"</span>)                      <span class="co"># the midpoint tested</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>plt.plot([q_be] <span class="op">*</span> <span class="dv">3</span>, [<span class="fl">7.9</span>, <span class="fl">8.4</span>, <span class="fl">8.9</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"black"</span>, markersize<span class="op">=</span><span class="dv">4</span>, zorder<span class="op">=</span><span class="dv">3</span>)  <span class="co"># "..." steps 9-30 skipped</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>l, h, m <span class="op">=</span> history[<span class="op">-</span><span class="dv">1</span>]                                         <span class="co"># the last step</span></span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>plt.plot(m, <span class="fl">9.6</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"crimson"</span>)                        <span class="co"># bracket is now just a dot</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a>plt.axvline(q_be, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"break-even"</span>)</span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a>plt.yticks(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">8</span>)) <span class="op">+</span> [<span class="fl">9.6</span>], [<span class="bu">str</span>(k <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)] <span class="op">+</span> [<span class="bu">str</span>(steps)])</span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis()                                      <span class="co"># step 1 at the top</span></span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"quantity q"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"step"</span>)</span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Bisection: the bracket (blue) halves each step; red dot = midpoint tested"</span>)</span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="week02_files/figure-html/cell-18-output-1.png" width="596" height="459" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 <p>Check against the quadratic formula: <span class="math inline">\(0.5q^2 - 40q + 200 = 0\)</span> gives <span class="math inline">\(q = 40 - \sqrt{1200} \approx 5.358984\)</span>. Each halving cuts the bracket in two, so 31 steps shrink a width of 20 below <span class="math inline">\(10^{-8}\)</span>.</p>
 <p>The <code>if</code> above works because profit rises on this bracket. A general version compares <strong>signs</strong> instead, so it works whichever way the function slopes. Functions can take other functions as inputs:</p>
-<div id="c036" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bisect(f, lo, hi, tol<span class="op">=</span><span class="fl">1e-8</span>):</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return x in [lo, hi] with f(x) close to 0. f(lo) and f(hi) must differ in sign."""</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> f(lo) <span class="op">*</span> f(hi) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"f(lo) and f(hi) must have opposite signs"</span>)</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> hi <span class="op">-</span> lo <span class="op">&gt;</span> tol:</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>        mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> f(lo) <span class="op">*</span> f(mid) <span class="op">&lt;=</span> <span class="dv">0</span>:   <span class="co"># sign change in the left half</span></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>            hi <span class="op">=</span> mid</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:                     <span class="co"># sign change in the right half</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>            lo <span class="op">=</span> mid</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bisect(profit, <span class="dv">0</span>, <span class="dv">20</span>))     <span class="co"># first break-even point</span></span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bisect(profit, <span class="dv">20</span>, <span class="dv">100</span>))   <span class="co"># profit turns negative again at high output</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c036" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bisect(f, lo, hi, tol<span class="op">=</span><span class="fl">1e-8</span>):</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return x in [lo, hi] with f(x) close to 0. f(lo) and f(hi) must differ in sign."""</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> f(lo) <span class="op">*</span> f(hi) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"f(lo) and f(hi) must have opposite signs"</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> hi <span class="op">-</span> lo <span class="op">&gt;</span> tol:</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>        mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> f(lo) <span class="op">*</span> f(mid) <span class="op">&lt;=</span> <span class="dv">0</span>:   <span class="co"># sign change in the left half</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>            hi <span class="op">=</span> mid</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:                     <span class="co"># sign change in the right half</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>            lo <span class="op">=</span> mid</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (lo <span class="op">+</span> hi) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bisect(profit, <span class="dv">0</span>, <span class="dv">20</span>))     <span class="co"># first break-even point</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bisect(profit, <span class="dv">20</span>, <span class="dv">100</span>))   <span class="co"># profit turns negative again at high output</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>5.3589838510379195
 74.64101614896208</code></pre>
@@ -584,13 +627,13 @@ x is None</code></pre>
 <li>Fix that line, or the line that gave it a bad value, and rerun.</li>
 </ol>
 <p>Each cell below fails on purpose. If you use Run All, it may stop at the first one; run the rest of the notebook a cell at a time.</p>
-<div id="c039" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>revnue(<span class="dv">25</span>, <span class="dv">100</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c039" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>revnue(<span class="dv">25</span>, <span class="dv">100</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[18]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[19]</span><span class="ansi-green-fg">, line 1</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> revnue(<span class="ansi-green-fg">25</span>, <span class="ansi-green-fg">100</span>, <span class="ansi-green-fg">2</span>)
 
 <span class="ansi-red-fg">NameError</span>: name 'revnue' is not defined</pre>
@@ -598,13 +641,13 @@ x is None</code></pre>
 </div>
 </div>
 <p><code>NameError</code>: Python doesn’t know the name <code>revnue</code>. Usually a typo, or a cell defining the name hasn’t been run yet (run cells from the top).</p>
-<div id="c041" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>revenue(<span class="dv">25</span>, <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c041" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>revenue(<span class="dv">25</span>, <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[19]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[20]</span><span class="ansi-green-fg">, line 1</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> revenue(<span class="ansi-green-fg">25</span>, <span class="ansi-green-fg">100</span>)
 
 <span class="ansi-red-fg">TypeError</span>: revenue() missing 1 required positional argument: 'b'</pre>
@@ -649,25 +692,25 @@ x is None</code></pre>
 <section id="bugs-that-dont-raise-errors" class="level3">
 <h3 class="anchored" data-anchor-id="bugs-that-dont-raise-errors">Bugs that don’t raise errors</h3>
 <p>The most dangerous bugs produce a number that looks fine. This demand function has the wrong sign and runs without complaint:</p>
-<div id="c043" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> demand_buggy(p, a, b):</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Quantity demanded at price p."""</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b <span class="op">*</span> p    <span class="co"># should be a - b*p</span></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>demand_buggy(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="20">
+<div id="c043" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> demand_buggy(p, a, b):</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Quantity demanded at price p."""</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b <span class="op">*</span> p    <span class="co"># should be a - b*p</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>demand_buggy(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
 <pre><code>120</code></pre>
 </div>
 </div>
 <p>The defense is to test a case you can do in your head. An <code>assert</code> stops with an error if its condition is false, so a wrong function can’t slip by. PS self-check cells work this way.</p>
-<div id="c045" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> demand_buggy(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">100</span>              <span class="co"># passes: at P = 0 the sign doesn't matter</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> demand_buggy(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">80</span>, <span class="st">"demand should fall as price rises"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c045" class="cell" data-tags="[&quot;raises-exception&quot;]" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> demand_buggy(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">100</span>              <span class="co"># passes: at P = 0 the sign doesn't matter</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> demand_buggy(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">80</span>, <span class="st">"demand should fall as price rises"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">AssertionError</span>                            Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[21]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[22]</span><span class="ansi-green-fg">, line 2</span>
 <span class="ansi-green-fg">      1</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> demand_buggy(<span class="ansi-green-fg">0</span>, <span class="ansi-green-fg">100</span>, <span class="ansi-green-fg">2</span>) == <span class="ansi-green-fg">100</span>              <span style="font-style:italic;color:rgb(95,135,135)"># passes: at P = 0 the sign doesn't matter</span>
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> demand_buggy(<span class="ansi-green-fg">10</span>, <span class="ansi-green-fg">100</span>, <span class="ansi-green-fg">2</span>) == <span class="ansi-green-fg">80</span>, <span class="ansi-yellow-fg">"demand should fall as price rises"</span>
 
