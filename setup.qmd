@@ -24,7 +24,7 @@ Edge, Firefox, or Safari), and your phone for GitHub's sign-in codes.
 
 ## One-time setup
 
-1. **GitHub**: the website that stores your course work online. Each student gets a private repository ("repo") there, a folder only you and the instructor can see. New problem sets arrive in it. To hand in work, you use Git to save it to your repo, then submit the link to it in Canvas.
+1. **GitHub**: the website that stores your course work online. Each student gets a private repository ("repo") there, a folder only you and the instructor can see. New problem sets arrive in it. To hand in work, you use Git to save it to your repo and push it to GitHub. The push is your submission.
    - Sign up at [github.com](https://github.com) with any username (it doesn't need to be your real name), and add your WSU email to the account.
    - Apply for GitHub Education student benefits: see [Get GitHub student benefits](#student-benefits) below. It takes about 10 minutes, and approval can take a few days, so start in Week 1. Your codespace works while you wait.
    - GitHub will ask you to set up two-factor sign-in. Keep that phone or app handy: you'll need a code when you sign in on a lab computer.
@@ -64,8 +64,9 @@ Edge, Firefox, or Safari), and your phone for GitHub's sign-in codes.
    - Click **Sync Changes** to push it to GitHub. Labs have nothing to submit in Canvas.
 
 6. **Then do Problem Set 1 (probset01),** also already in your repo. It's due Monday of
-   Week 2 at 11:59:59 pm: commit, push, then open the commit on your repo's GitHub page,
-   copy its URL, and paste it into the Problem Set 1 assignment in Canvas.
+   Week 2 at 11:59:59 pm: commit and push. Your push is your submission: there is nothing to upload to
+   Canvas. Follow [Submitting from your editor](workflow.qmd#submit) and check that your
+   commit shows on GitHub.
 
 ## Get GitHub student benefits {#student-benefits}
 

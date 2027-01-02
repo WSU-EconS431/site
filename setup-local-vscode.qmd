@@ -1,0 +1,97 @@
+---
+title: "Own computer: VS Code"
+subtitle: "Optional setup with Visual Studio Code"
+---
+
+This page sets up the course environment on your own computer with **Visual Studio
+Code** (VS Code), a free editor from Microsoft that many programmers use. It is the same
+editor you see in your browser in Codespaces, and the same one Positron is built on. It
+works for every part of this course. (Prefer Positron, which is built for data science?
+Use the [Positron guide](setup-local-positron.qmd). Not sure why you'd do this at all?
+See [Work on your own computer](setup-local.qmd).)
+
+You can use Codespaces and your own computer together. Your repo on GitHub is the same
+either way: **pull when you sit down, and push when you get up**, whichever computer
+you're on.
+
+**Before you start:** finish steps 1 and 2 of the [Setup guide](setup.qmd)
+(GitHub account and repo invitation). You'll also need about 5 GB of free disk
+space. If you get stuck, see the [FAQ](setup-faq.qmd); you can always keep
+working in Codespaces in the meantime.
+
+## Steps
+
+1. **Git**: version-control software. It saves snapshots ("commits") of your work and syncs them with your private course repo on GitHub. You'll use it to get each new problem set (pull) and to hand in your work (commit and push), mostly through buttons in VS Code. You'll type Git commands in VS Code's terminal only during setup and for the occasional fix.
+   - *Windows:* install "Git for Windows" from [git-scm.com](https://git-scm.com) and accept every default. It includes the sign-in helper Git needs for GitHub.
+   - *Mac:* open Terminal, type `git --version`, and accept the prompt to install the Command Line Tools. Then install the GitHub CLI from
+     [cli.github.com](https://cli.github.com) and run `gh auth login` (choose the web-browser login) and `gh auth setup-git`, so Git can sign in to GitHub.
+
+2. **VS Code** (free): the program where you'll do all your coding. Download and install it from [code.visualstudio.com](https://code.visualstudio.com). Then:
+   - **Add two extensions.** Click the **Extensions** icon on the left (four squares, or **Ctrl+Shift+X**; **Cmd+Shift+X** on a Mac), search for each name, and click **Install**: **Python** and **Jupyter** (both published by Microsoft). They let VS Code run Python and open `.ipynb` notebooks.
+   - When you first open your course folder, VS Code asks whether you trust the authors of the files. Click **Yes, I trust the authors**; it's your own repo.
+   - If VS Code offers to create a Python environment, decline. Step 6 builds the course environment instead.
+   - If VS Code asks "Would you like Code to periodically run git fetch?", click **Yes**. It checks GitHub for new problem sets without changing your files; a small down-arrow count in the status bar means something new is ready to pull.
+   - The first time you commit, VS Code may ask whether to stage all your changes and commit them directly. Click **Yes** (or **Always**).
+   - The first time you click **Sync Changes**, VS Code asks you to confirm pulling and pushing. Click **OK** (or **OK, Don't Ask Again**).
+   - If VS Code asks you to sign in to GitHub, your browser will show "Authorize Visual-Studio-Code". That's expected. If VS Code then says sign-in failed, see the [FAQ](setup-faq.qmd).
+   - **Turn off AI autocomplete for now.** Recent versions of VS Code include GitHub Copilot and may offer to sign you in to use it. Skip that, and if grey "ghost text" suggestions appear as you type, turn them off: open **Settings** (**Ctrl+,**; **Cmd+,** on a Mac), search for `disable AI features`, and tick it. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)).
+
+3. **uv**: a free tool that installs Python and the course packages, so everyone's setup is identical. To install it, open a terminal: in VS Code, choose **Terminal > New Terminal** (on Windows this opens PowerShell; on a Mac, a regular terminal). Then paste the command for your system and press Enter:
+   - *Windows:*
+
+     ```powershell
+     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+     ```
+
+   - *Mac:*
+
+     ```bash
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+     ```
+   - When it finishes, quit and reopen VS Code (or close and reopen the terminal) so it can find uv. Check with `uv --version`, which should print a version number.
+
+4. **Tell Git who you are.** In a terminal, paste each command, replace the text in quotes with your own name and the email on your GitHub account, then press Enter:
+
+   ```bash
+   git config --global user.name "First Last"
+   ```
+
+   ```bash
+   git config --global user.email "your-github-email@example.com"
+   ```
+
+5. **Clone your repo.** Make a folder such as `EconS431` directly in your home
+   folder (`C:\Users\<you>\EconS431` or `/Users/<you>/EconS431`). **Not in
+   OneDrive, Dropbox, or iCloud, and not on your Desktop or in Documents**, which
+   many laptops sync automatically. Then, in a VS Code terminal:
+
+   ```
+   cd ~/EconS431
+   git clone https://github.com/WSU-EconS431/2027sp-<your-username>.git
+   ```
+
+   The first clone opens a GitHub sign-in window; choose the browser option.
+   Then open the new folder: **File > Open Folder** > `EconS431/2027sp-<your-username>`.
+
+6. **Build the environment.** In a VS Code terminal inside your repo (it opens in the
+   folder you have open), run `uv sync`. Then tell VS Code to use it: press
+   **Ctrl+Shift+P** (**Cmd+Shift+P** on a Mac), type **Python: Select Interpreter**,
+   press Enter, and choose the one inside `.venv` (it may be labeled **econs431**).
+   If VS Code offers to create an environment, decline: `uv sync` builds the course one.
+
+7. **Check it.** Run `uv run python check_setup.py`. Every line should start with
+   `[OK]`. Then open `lab01/lab01.ipynb`, click **Select Kernel** at the top right of the
+   notebook, choose **Python Environments**, then the one in `.venv` (**econs431**),
+   complete the notebook, commit, and push. Problem Set 1 (`probset01`) is next.
+
+## Every problem set and lab in VS Code
+
+1. **Pull** in VS Code (Source Control > **...** > Pull). The new `probsetNN/` or `labNN/` folder appears (numbered by week).
+2. **Work** in the notebook inside it, and commit whenever something works.
+3. **Labs:** commit and push before class ends. Nothing goes to Canvas.
+4. **Problem sets:** Restart & Run All, fill in the AI usage note, then commit and push
+   (**Sync Changes**) before the deadline. **The push is your submission**, and there is
+   nothing to upload to Canvas. The exact steps, including how to confirm on GitHub
+   that it arrived, are in [Submitting from your editor](workflow.qmd#submit).
+
+The [rules of the road](workflow.qmd#rules) are the same as in Codespaces.

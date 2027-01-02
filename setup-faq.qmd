@@ -85,7 +85,7 @@ start of the next month. Your pushed work is safe, and it is all still in your r
 2. **Check student benefits.** If your GitHub Education application is approved, your
    allowance rises from about 60 to about 90 hours. See
    [Get GitHub student benefits](setup.qmd#student-benefits).
-3. **Work on your own computer** with [Positron](setup-local.qmd). It's free, has no time
+3. **Work on your own computer** with Positron or VS Code ([setup options](setup-local.qmd)). It's free, has no time
    limit, and uses the same repo: pull before you start, and push when you finish.
 4. **No computer of your own?** Post on
    [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) right
@@ -107,6 +107,8 @@ when you get up. If a pull still fails, don't force anything; post the message o
 [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions).
 
 ## Your own computer: installing
+
+*Using VS Code instead of Positron? These entries apply to you too: wherever one says Positron, read VS Code. The two are built on the same editor and their menus match.*
 
 ### "uv is not recognized" (or "command not found")
 
@@ -252,6 +254,26 @@ git config --global user.email "you@example.com"
 above **Commit** in Source Control (for example, "Problem Set 2 Q1-Q3 done"), then click
 **Commit**. If Positron opens a `COMMIT_EDITMSG` tab instead, type the message on
 its first line, then save and close the tab.
+
+## Submitting
+
+### How do I know my problem set was submitted? {#submitted}
+
+Your submission is whatever is on GitHub at the deadline, so check there. Open
+`https://github.com/WSU-EconS431/2027sp-<your-username>`, click your `probsetNN`
+folder, and look at the newest commit at the top: its message and time should be your
+last one. If the time is old, your latest work didn't arrive. Common causes:
+
+- You **committed but didn't push.** In Source Control, click **Sync Changes** (or
+  **Push**). The sync icon at the bottom should then show no numbers.
+- You **saved but didn't commit.** Changed files are listed under **Changes** in Source
+  Control. Type a message and click **Commit**, then sync.
+- The push **failed with an error** (often a sign-in problem or a pull conflict). Read
+  the message, then see the entries on this page, or post on Discussions with a
+  screenshot.
+
+If you can't get it pushed before the deadline, post on Discussions right away and say
+what you see. Pushes are timestamped by GitHub, so a later push is a late submission.
 
 ## Notebooks
 

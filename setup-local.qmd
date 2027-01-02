@@ -2,91 +2,42 @@
 title: "Work on your own computer (optional)"
 ---
 
-The course's default is [GitHub Codespaces](setup.qmd), which runs in your web
-browser with nothing to install. This page sets up the same environment on your
-own laptop instead, so you can work offline and use Positron, a desktop editor.
-It's optional, and you can do it any time.
+**Codespaces is the course's default**, and you can do every assignment in it. It is the
+default because it works on a campus lab computer or any laptop with a web browser,
+with nothing to install and no setup on a personal computer. Its one limit is time:
+GitHub gives you a monthly allowance of Codespaces hours (about 60 free, or 90 with
+[GitHub student benefits](setup.qmd#student-benefits)). Careful use gets most students
+through the month (see [Make your hours last](workflow.qmd#conserve)), but it is
+a limit.
 
-You can use both. Your repo on GitHub is the same either way: **pull when you
-sit down, and push when you get up**, whichever computer you're on.
+Working on your own computer is optional. Consider it if you have a laptop and want any of these:
 
-**Before you start:** finish steps 1 and 2 of the [Setup guide](setup.qmd)
-(GitHub account and repo invitation). You'll also need about 5 GB of free disk
-space. If you get stuck, see the [FAQ](setup-faq.qmd); you can always keep
-working in Codespaces in the meantime.
+- **No hour limit.** Nothing counts against a monthly allowance, and you can't be locked out mid-problem-set. If you run out of Codespaces hours, this is your free backup plan.
+- **Faster to start.** You open your editor and go; there is no waiting for a codespace to start or wake up.
+- **Works offline.** Once set up, you can work on a plane, on the bus, or with a bad connection, then push when you're back online.
+- **More power.** Codespaces uses the smallest machine to make your hours last. Your laptop may be faster for bigger simulations in the later weeks.
+- **Your own files and settings.** The folder sits on your computer, and you keep your own editor settings and shortcuts.
+- **It lasts after the course.** The same tools (Git, an editor, Python managed by uv) are what economists and data analysts use in research and jobs, and they keep working after the semester ends.
 
-## Steps
+It costs about 30 minutes of setup, about 5 GB of disk space, and you'll do your own
+troubleshooting (the [FAQ](setup-faq.qmd) covers the common problems). You can use both:
+your repo on GitHub is the same either way, so **pull when you sit down, and push when
+you get up**, whichever computer you're on. If you work in both places, push before you
+switch.
 
-1. **Git**: version-control software. It saves snapshots ("commits") of your work and syncs them with your private course repo on GitHub. You'll use it to get each new problem set (pull) and to hand in your work (commit and push), mostly through buttons in Positron. You'll type Git commands in Positron's terminal only during setup and for the occasional fix.
-   - *Windows:* install "Git for Windows" from [git-scm.com](https://git-scm.com) and accept every default. It includes the sign-in helper Git needs for GitHub.
-   - *Mac:* open Terminal, type `git --version`, and accept the prompt to install the Command Line Tools. Then install the GitHub CLI from
-     [cli.github.com](https://cli.github.com) and run `gh auth login` (choose the web-browser login) and `gh auth setup-git`, so Git can sign in to GitHub.
+## Choose an editor
 
-2. **Positron** (free, from Posit): the program where you'll do all your coding. It opens your course repo, runs Python notebooks and scripts, shows your data and plots, and has Git built in. Download and install it from [positron.posit.co](https://positron.posit.co).
-   - When you first open your course folder, Positron asks whether you trust the authors of the files. Click **Yes, I trust the authors**; it's your own repo.
-   - If Positron offers to create a Python environment, decline. Step 6 builds the course environment instead.
-   - If Positron asks "Would you like Positron to periodically run git fetch?", click **Yes**. It checks GitHub for new problem sets without changing your files; a small down-arrow count in the status bar means something new is ready to pull.
-   - The first time you commit, Positron may ask whether to stage all your changes and commit them directly. Click **Yes** (or **Always**).
-   - The first time you click **Sync Changes**, Positron asks you to confirm pulling and pushing. Click **OK** (or **OK, Don't Ask Again**).
-   - If Positron asks you to sign in to GitHub, your browser will show "Authorize Visual-Studio-Code". That's expected: Positron is built on VS Code. If Positron then says sign-in failed, see the [FAQ](setup-faq.qmd).
-   - If Positron offers to turn on an AI assistant or code completions, skip it for now. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)).
+Both are free, both give you the same course environment, and both submit your work the
+same way. You can change your mind later.
 
-3. **uv**: a free tool that installs Python and the course packages, so everyone's setup is identical. To install it, open a terminal: in Positron, choose **Terminal > New Terminal** (on Windows this opens PowerShell; on a Mac, a regular terminal). Then paste the command for your system and press Enter:
-   - *Windows:*
+| | **Positron** | **VS Code** |
+|---|---|---|
+| What it is | A data-science editor from Posit, built on VS Code | A general-purpose editor from Microsoft; the one you already see in Codespaces |
+| Good for | A variables pane, data viewer, and plots pane that feel like a data-analysis program | The most common editor; you'll find the most help and tutorials online. Looks like your Codespace |
+| Setup guide | [Positron setup](setup-local-positron.qmd) | [VS Code setup](setup-local-vscode.qmd) |
 
-     ```powershell
-     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-     ```
+Not sure? Choose **Positron** if you want a data-analysis feel, or **VS Code** if you
+want the editor you'll meet everywhere else and the one that matches Codespaces.
 
-   - *Mac:*
-
-     ```bash
-     curl -LsSf https://astral.sh/uv/install.sh | sh
-     ```
-   - Not using Positron's terminal? On Windows, click Start, type **PowerShell**, and open **Windows PowerShell**. On a Mac, press **Cmd+Space**, type **Terminal**, and press Return.
-   - When it finishes, quit and reopen Positron (or close and reopen the terminal) so it can find uv. Check with `uv --version`, which should print a version number.
-
-4. **Tell Git who you are.** In a terminal, paste each command, replace the text in quotes with your own name and the email on your GitHub account, then press Enter:
-
-   ```bash
-   git config --global user.name "First Last"
-   ```
-
-   ```bash
-   git config --global user.email "your-github-email@example.com"
-   ```
-   
-
-5. **Clone your repo.** Make a folder such as `EconS431` directly in your home
-   folder (`C:\Users\<you>\EconS431` or `/Users/<you>/EconS431`). **Not in
-   OneDrive, Dropbox, or iCloud, and not on your Desktop or in Documents**, which
-   many laptops sync automatically. Then, in a Positron terminal:
-
-   ```
-   cd ~/EconS431
-   git clone https://github.com/WSU-EconS431/2027sp-<your-username>.git
-   ```
-
-   The first clone opens a GitHub sign-in window; choose the browser option.
-   Then open the new folder: **File > Open Folder** > `EconS431/2027sp-<your-username>`.
-
-6. **Build the environment.** In a Positron terminal inside your repo, run
-   `uv sync`. Then click the interpreter name at the top right and choose the
-   Python from `.venv` (labeled **econs431**). If Positron offers to create an
-   environment, decline: `uv sync` builds the course one.
-
-7. **Check it.** Run `uv run python check_setup.py`. Every line should start with
-   `[OK]`. Then open `lab01/lab01.ipynb`, choose the same **econs431** kernel at the
-   top right of the notebook, complete it, commit, and push. Problem Set 1
-   (`probset01`) is next.
-
-## Every problem set and lab in Positron
-
-1. **Pull** in Positron (Source Control > **...** > Pull). The new `probsetNN/` or `labNN/` folder appears (numbered by week).
-2. **Work** in the notebook inside it, and commit whenever something works. For a lab, commit and push before class ends; the steps below are for problem sets.
-3. **Restart & Run All.** If it doesn't run from top to bottom, it isn't finished.
-4. **Fill in the AI usage note** at the bottom.
-5. **Push, copy the commit URL** from GitHub, and **paste it into Canvas** before
-   the deadline.
-
-The [rules of the road](workflow.qmd#rules) are the same as in Codespaces.
+Whichever you pick, you submit a problem set the same way: commit and push from the editor.
+See [Submitting from your editor](workflow.qmd#submit). There is nothing to upload to Canvas.

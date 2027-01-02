@@ -49,13 +49,18 @@ Every problem-set notebook ends with this cell. "None" is a fine answer.
 - How I checked it (tests run, numbers compared, errors I fixed):
 ```
 
-## Submitting work
+## Submitting work {#submitting}
+
+You submit by pushing to your course repo on GitHub, from your code editor. There is no
+upload to Canvas.
 
 1. Restart & Run All. The notebook must run from top to bottom.
 2. Fill in the AI usage note.
-3. Commit and push.
-4. Copy the commit URL from GitHub and paste it into the Canvas assignment before
-   the deadline. **The Canvas submission time is the official time.**
+3. Commit and push (Sync Changes) before the deadline, and check on GitHub that your
+   commit arrived. Step-by-step instructions: [Submitting from your editor](workflow.qmd#submit).
+4. I grade the newest version of the assignment folder pushed by the deadline.
+   **The time GitHub records for your push is the official time.** Changes pushed after the
+   deadline are late.
 
 ## In-class labs and the midterm
 
