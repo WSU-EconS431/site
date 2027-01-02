@@ -73,7 +73,7 @@ Do these, in this order of importance:
 **If you run out of hours,** GitHub won't let you start or reopen a codespace
 until the month resets. Your work is safe. Don't add a credit card to keep going
 (you could be charged). Instead, [work on your own computer](setup-local.qmd) with
-Positron, which is free and has no time limit, and post on
+Positron or VS Code, which is free and has no time limit, and post on
 [Discussions](https://github.com/WSU-EconS431/econs431-discussions/discussions) if you
 get stuck. Also check that your GitHub Education benefits are approved: they raise
 the limit by half. See [the FAQ](setup-faq.qmd#out-of-hours) for what to do on a lab
@@ -91,8 +91,39 @@ Problem sets and labs arrive in your repo as folders numbered by week: Week 4 br
    submit in Canvas.
 4. **Problem sets:** click **Restart**, then **Run All**. If it doesn't run from top to
    bottom, it isn't finished. Fill in the **AI usage note** at the bottom.
-5. **Problem sets:** commit, push (Sync Changes), **copy the commit URL** from GitHub,
-   and **paste it into Canvas** before the deadline.
+5. **Problem sets:** commit and push (Sync Changes) before the deadline. **Your push is
+   your submission**; there is nothing to upload to Canvas. See
+   [Submitting from your editor](#submit) just below.
+
+## Submitting from your editor {#submit}
+
+You hand in a problem set by pushing it to your GitHub repo, from the same editor you
+work in (Codespaces, Positron, or VS Code). The steps are the same in all three, because
+they all use the **Source Control** panel (the branching icon on the left, or
+**Ctrl+Shift+G**, **Cmd+Shift+G** on a Mac).
+
+1. **Restart & Run All.** Click **Restart**, then **Run All**, at the top of the
+   notebook. If it doesn't run from top to bottom, it isn't finished.
+2. **Fill in the AI usage note** at the bottom, then **save** the notebook
+   (**Ctrl+S**, **Cmd+S** on a Mac).
+3. **Commit.** In Source Control, type a short message such as "Submit probset04" in the
+   box and click **Commit**. If it asks whether to stage all your changes, click **Yes**.
+4. **Push.** Click **Sync Changes** (it may be labeled **Push**). If it asks you to confirm,
+   click **OK**.
+5. **Check that it went through.** The number next to the sync icon at the bottom of the
+   window should be gone, or 0. For certainty, open your repo on GitHub
+   (`github.com/WSU-EconS431/2027sp-<your-username>`), open your `probsetNN` folder, and
+   check that your newest commit is at the top with a time from today. If it isn't
+   there, your work is not submitted yet: see the [FAQ](setup-faq.qmd).
+
+**What counts.** I grade the newest version of the `probsetNN/` folder that you pushed
+by the deadline (Monday at 11:59:59 pm). You can push again before the deadline to
+replace an earlier version. Changes pushed after the deadline are late (see
+[Policies](policies.qmd#submitting)). **The time GitHub shows for your push is the
+official time**, so don't wait for the last minute: it takes a minute to confirm.
+
+There is no Canvas step for a problem set, a lab, or the midterm. Canvas shows due dates
+and your grades.
 
 ## Rules of the road for managing your repository {#rules}
 

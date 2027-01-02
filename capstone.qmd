@@ -21,8 +21,9 @@ The [Syllabus](syllabus.qmd) is the official statement of the capstone's weights
 | 16 | **Final repository and written summary** (`project.ipynb`, `summary.md`, `AI_DISCLOSURE.md`) | 12% |
 | Finals week | **Presentation**, in the course's final exam slot | 8% |
 
-Each deliverable is submitted the usual way: commit and push, then paste the commit link into
-the Canvas assignment. Capstone deliverables aren't accepted late without an arrangement made
+Each deliverable is submitted the usual way: commit and push from your editor (see
+[Submitting from your editor](workflow.qmd#submit)). Your team's newest push by the
+deadline is graded. Capstone deliverables aren't accepted late without an arrangement made
 in advance.
 
 ## Choosing a question
