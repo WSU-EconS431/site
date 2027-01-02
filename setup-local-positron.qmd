@@ -31,7 +31,7 @@ working in Codespaces in the meantime.
    - The first time you commit, Positron may ask whether to stage all your changes and commit them directly. Click **Yes** (or **Always**).
    - The first time you click **Sync Changes**, Positron asks you to confirm pulling and pushing. Click **OK** (or **OK, Don't Ask Again**).
    - If Positron asks you to sign in to GitHub, your browser will show "Authorize Visual-Studio-Code". That's expected: Positron is built on VS Code. If Positron then says sign-in failed, see the [FAQ](setup-faq.qmd).
-   - If Positron offers to turn on an AI assistant or code completions, skip it for now. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)).
+   - If Positron offers to turn on an AI assistant or code completions, skip it for now. AI autocomplete stays off through Week 5 (see [Policies](policies.qmd)). Your course repo includes a `.vscode/settings.json` file that turns off gray-text AI suggestions for you, so open the repo *folder* (File > Open Folder) for it to apply. If gray suggestions still appear as you type, open **Settings** (**Ctrl+,**; **Cmd+,** on a Mac), search for `inline suggest`, and untick **Editor > Inline Suggest: Enabled**. You can't break anything by trying; Lab 6 shows how to turn it back on.
 
 3. **uv**: a free tool that installs Python and the course packages, so everyone's setup is identical. To install it, open a terminal: in Positron, choose **Terminal > New Terminal** (on Windows this opens PowerShell; on a Mac, a regular terminal). Then paste the command for your system and press Enter:
    - *Windows:*
