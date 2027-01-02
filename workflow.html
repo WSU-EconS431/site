@@ -158,6 +158,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#each-time" id="toc-each-time" class="nav-link active" data-scroll-target="#each-time">Each time you work</a></li>
   <li><a href="#conserve" id="toc-conserve" class="nav-link" data-scroll-target="#conserve">Make your hours last</a></li>
   <li><a href="#every-problem-set-and-lab" id="toc-every-problem-set-and-lab" class="nav-link" data-scroll-target="#every-problem-set-and-lab">Every problem set and lab</a></li>
+  <li><a href="#submit" id="toc-submit" class="nav-link" data-scroll-target="#submit">Submitting from your editor</a></li>
   <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules">Rules of the road for managing your repository</a></li>
   </ul>
 </nav>
@@ -212,7 +213,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Check your usage</strong> now and then: click your profile picture &gt; <strong>Settings &gt; Billing and licensing &gt; Usage</strong> (the wording changes a little over time). If you’re past about 40 of your 60 hours before the end of the month, stop after every session without exception.</li>
 <li><strong>Don’t leave a codespace running while you do something else</strong>, such as a break, class, or sleep. Stop it, then reopen it afterward.</li>
 </ol>
-<p><strong>If you run out of hours,</strong> GitHub won’t let you start or reopen a codespace until the month resets. Your work is safe. Don’t add a credit card to keep going (you could be charged). Instead, <a href="./setup-local.html">work on your own computer</a> with Positron, which is free and has no time limit, and post on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a> if you get stuck. Also check that your GitHub Education benefits are approved: they raise the limit by half. See <a href="./setup-faq.html#out-of-hours">the FAQ</a> for what to do on a lab computer.</p>
+<p><strong>If you run out of hours,</strong> GitHub won’t let you start or reopen a codespace until the month resets. Your work is safe. Don’t add a credit card to keep going (you could be charged). Instead, <a href="./setup-local.html">work on your own computer</a> with Positron or VS Code, which is free and has no time limit, and post on <a href="https://github.com/WSU-EconS431/econs431-discussions/discussions">Discussions</a> if you get stuck. Also check that your GitHub Education benefits are approved: they raise the limit by half. See <a href="./setup-faq.html#out-of-hours">the FAQ</a> for what to do on a lab computer.</p>
 </section>
 <section id="every-problem-set-and-lab" class="level2">
 <h2 class="anchored" data-anchor-id="every-problem-set-and-lab">Every problem set and lab</h2>
@@ -222,8 +223,21 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Work</strong> in the notebook inside it (<code>probsetNN/probsetNN.ipynb</code> or <code>labNN/labNN.ipynb</code>), and commit whenever something works.</li>
 <li><strong>Labs:</strong> commit and push (Sync Changes) before class ends. There is nothing to submit in Canvas.</li>
 <li><strong>Problem sets:</strong> click <strong>Restart</strong>, then <strong>Run All</strong>. If it doesn’t run from top to bottom, it isn’t finished. Fill in the <strong>AI usage note</strong> at the bottom.</li>
-<li><strong>Problem sets:</strong> commit, push (Sync Changes), <strong>copy the commit URL</strong> from GitHub, and <strong>paste it into Canvas</strong> before the deadline.</li>
+<li><strong>Problem sets:</strong> commit and push (Sync Changes) before the deadline. <strong>Your push is your submission</strong>; there is nothing to upload to Canvas. See <a href="#submit">Submitting from your editor</a> just below.</li>
 </ol>
+</section>
+<section id="submit" class="level2">
+<h2 class="anchored" data-anchor-id="submit">Submitting from your editor</h2>
+<p>You hand in a problem set by pushing it to your GitHub repo, from the same editor you work in (Codespaces, Positron, or VS Code). The steps are the same in all three, because they all use the <strong>Source Control</strong> panel (the branching icon on the left, or <strong>Ctrl+Shift+G</strong>, <strong>Cmd+Shift+G</strong> on a Mac).</p>
+<ol type="1">
+<li><strong>Restart &amp; Run All.</strong> Click <strong>Restart</strong>, then <strong>Run All</strong>, at the top of the notebook. If it doesn’t run from top to bottom, it isn’t finished.</li>
+<li><strong>Fill in the AI usage note</strong> at the bottom, then <strong>save</strong> the notebook (<strong>Ctrl+S</strong>, <strong>Cmd+S</strong> on a Mac).</li>
+<li><strong>Commit.</strong> In Source Control, type a short message such as “Submit probset04” in the box and click <strong>Commit</strong>. If it asks whether to stage all your changes, click <strong>Yes</strong>.</li>
+<li><strong>Push.</strong> Click <strong>Sync Changes</strong> (it may be labeled <strong>Push</strong>). If it asks you to confirm, click <strong>OK</strong>.</li>
+<li><strong>Check that it went through.</strong> The number next to the sync icon at the bottom of the window should be gone, or 0. For certainty, open your repo on GitHub (<code>github.com/WSU-EconS431/2027sp-&lt;your-username&gt;</code>), open your <code>probsetNN</code> folder, and check that your newest commit is at the top with a time from today. If it isn’t there, your work is not submitted yet: see the <a href="./setup-faq.html">FAQ</a>.</li>
+</ol>
+<p><strong>What counts.</strong> I grade the newest version of the <code>probsetNN/</code> folder that you pushed by the deadline (Monday at 11:59:59 pm). You can push again before the deadline to replace an earlier version. Changes pushed after the deadline are late (see <a href="./policies.html#submitting">Policies</a>). <strong>The time GitHub shows for your push is the official time</strong>, so don’t wait for the last minute: it takes a minute to confirm.</p>
+<p>There is no Canvas step for a problem set, a lab, or the midterm. Canvas shows due dates and your grades.</p>
 </section>
 <section id="rules" class="level2">
 <h2 class="anchored" data-anchor-id="rules">Rules of the road for managing your repository</h2>
